@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin POS & Dashboard — Evoline Event Supplies</title>
+  <link rel="stylesheet" href="admin.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <section id="auth-screen" class="auth-container">
+    <div class="auth-orb auth-orb-1"></div>
+    <div class="auth-orb auth-orb-2"></div>
+
+    <div class="auth-card">
+      <div class="auth-brand" style="flex-direction:column; align-items:flex-start; gap:6px; background:#111827; padding:16px; border-radius:14px; margin-bottom:1.5rem;">
+        <img src="logo-evoline.png" alt="Evoline Event Supplies" style="height:28px; width:auto; object-fit:contain;" />
+        <p style="font-size:12px; color:#cbd5e1;">Admin POS & Operational Dashboard</p>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-user">Email / Username Seven&Co</label>
+          <input type="text" id="login-user" class="form-input" placeholder="cth. rizaltiger@sevenco.pro" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-pass">Password</label>
+          <input type="password" id="login-pass" class="form-input" placeholder="Masukkan password akun" required />
+        </div>
+        <div id="login-error" class="hidden" style="color:#dc2626; font-size:12.5px; font-weight:600; margin-bottom:10px;"></div>
+        <button type="submit" id="btn-login-submit" class="btn btn-primary" style="width:100%; padding:11px;">
+          <span class="material-symbols-rounded" style="font-size:18px;">login</span>
+          Masuk ke Dashboard
+        </button>
+      </form>
+
+      <div style="margin-top:16px; padding-top:12px; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#64748b;">
+        <span>Login menggunakan akun <code>sevenco_users</code></span>
+        <a href="index.html" style="color:#111827; font-weight:700; text-decoration:none;">Form Order →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ADMIN APP SHELL ==================== -->
+  <div id="app-shell" class="app-container hidden">
+    <aside class="sidebar no-print">
+      <div class="sidebar-header" style="background:#111827; color:#ffffff; flex-direction:column; align-items:flex-start; gap:4px;">
+        <img src="logo-evoline.png" alt="Evoline Event Supplies" style="height:22px; width:auto; object-fit:contain;" />
+        <div style="font-size:11px; color:#cbd5e1;">Admin POS</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="tab-analytics" type="button">
+          <span class="material-symbols-rounded">bar_chart</span>
+          <span>Analisis Bisnis & BEP</span>
+        </button>
+        <button class="nav-item" data-tab="tab-pos" type="button">
+          <span class="material-symbols-rounded">point_of_sale</span>
+          <span>POS & Invoice Kasir</span>
+        </button>
+        <button class="nav-item" data-tab="tab-orders" type="button">
+          <span class="material-symbols-rounded">receipt_long</span>
+          <span>Order & Transaksi</span>
+        </button>
+        <button class="nav-item" data-tab="tab-inventory" type="button">
+          <span class="material-symbols-rounded">inventory_2</span>
+          <span>Inventaris, QR & K3</span>
+        </button>
+        <button class="nav-item" data-tab="tab-packing" type="button">
+          <span class="material-symbols-rounded">fact_check</span>
+          <span>Item Kerja (Packing List)</span>
+        </button>
+        <button class="nav-item" data-tab="tab-pricelist" type="button">
+          <span class="material-symbols-rounded">sell</span>
+          <span>Database Pricelist</span>
+        </button>
+        <button class="nav-item" data-tab="tab-settings" type="button">
+          <span class="material-symbols-rounded">settings</span>
+          <span>Koneksi Supabase & Data</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-logout" class="btn btn-outline" style="width:100%; color:#dc2626; border-color:#fecaca;" type="button">
+          <span class="material-symbols-rounded" style="font-size:18px;">logout</span>
+          Keluar
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content no-print">
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button id="btn-sync-now" class="sync-pill" type="button" title="Klik untuk sinkronisasi dengan Supabase Seven&Co">
+            <span id="sync-dot" class="sync-dot local"></span>
+            <span class="material-symbols-rounded" style="font-size:16px;">cloud_sync</span>
+            <span id="sync-label">Mode Lokal (Klik atur Supabase)</span>
+          </button>
+          <a href="index.html" target="_blank" class="btn btn-outline btn-sm">
+            <span class="material-symbols-rounded" style="font-size:16px;">open_in_new</span>
+            Buka Web Form Pemesanan (HP)
+          </a>
+        </div>
+
+        <div class="user-profile">
+          <div class="avatar" id="topbar-avatar">R</div>
+          <div>
+            <div id="topbar-username" style="font-size:13.5px; font-weight:700;">Owner</div>
+            <div id="topbar-role" style="font-size:11.5px; color:var(--text-muted);">Admin Evoline</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- TAB 1: ANALISIS BISNIS & BEP -->
+      <section id="tab-analytics" class="admin-tab">
+        <div class="glass-panel" style="padding:12px 18px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div style="font-size:13px;">
+            <strong>Skema Pembagian Omzet:</strong>
+            <span style="color:var(--text-muted);">Operasional (Fee Crew, Makan, Transport) + 15% Kas + Sisa Profit (60:40 Pre-BEP → 50:50 Post-BEP per barang)</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="analytics-ops-pct" style="font-size:12.5px; font-weight:700;">Biaya Operasional:</label>
+            <select id="analytics-ops-pct" class="form-select" style="width:120px; padding:6px 10px;">
+              <option value="0.25" selected>25% Omzet</option>
+              <option value="0.275">27.5% Omzet</option>
+              <option value="0.30">30% Omzet</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="kpi-grid" class="grid-4" style="margin-bottom:18px;"></div>
+
+        <!-- Rincian Pembagian Per Event -->
+        <div class="glass-panel" style="padding:20px; margin-bottom:18px;">
+          <div style="margin-bottom:12px;">
+            <h2 style="font-size:16.5px; font-weight:800;">Rincian Pembagian Per Event (Operasional, Kas & Profit Split)</h2>
+            <p style="font-size:12px; color:var(--text-muted);">Detail alokasi biaya operasional (crew, makan, transport), 15% kas, dan pembagian investor/pengelola per transaksi.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event / Klien</th>
+                  <th>Omzet</th>
+                  <th>Operasional</th>
+                  <th>Kas (15%)</th>
+                  <th>Sisa Profit</th>
+                  <th>Investor</th>
+                  <th>Pengelola</th>
+                  <th>Status BEP Barang</th>
+                </tr>
+              </thead>
+              <tbody id="event-split-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Status BEP Per Barang -->
+        <div class="glass-panel" style="padding:20px; margin-bottom:18px;">
+          <div style="margin-bottom:12px;">
+            <h2 style="font-size:16.5px; font-weight:800;">Status BEP Per Barang (60:40 Pre-BEP → 50:50 Post-BEP)</h2>
+            <p style="font-size:12px; color:var(--text-muted);">Perhitungan balik modal (BEP) dihitung terpisah untuk setiap jenis barang/unit berdasarkan modal CapEx masing-masing.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Barang</th>
+                  <th>Modal (CapEx)</th>
+                  <th>Terkumpul (Investor)</th>
+                  <th>Sisa ke BEP</th>
+                  <th>Progress</th>
+                  <th>Status Split</th>
+                </tr>
+              </thead>
+              <tbody id="item-bep-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-panel" style="padding:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <div>
+                <h2 style="font-size:16.5px; font-weight:800;">Investor BEP Tracker</h2>
+                <p style="font-size:12px; color:var(--text-muted);">CapEx Rp 34.000.000 • Split 60:40 (Pre-BEP) → 50:50 (Post-BEP)</p>
+              </div>
+              <span id="bep-badge" class="badge badge-dp">Pre-BEP (60:40)</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; margin-bottom:6px;">
+              <span id="bep-progress-text">Rp 0 / Rp 34.000.000</span>
+              <span id="bep-pct-text">0%</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:14px;">
+              <div id="bep-fill" class="progress-fill" style="width:0%;"></div>
+            </div>
+
+            <div id="bep-stats" class="grid-2" style="gap:10px;"></div>
+          </div>
+
+          <div class="glass-panel" style="padding:20px;">
+            <h2 style="font-size:16.5px; font-weight:800; margin-bottom:4px;">Simulasi "What-If" BEP & Profit</h2>
+            <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Ubah asumsi event/bulan, harga paket, dan HPP untuk melihat proyeksi BEP.</p>
+
+            <div class="grid-3" style="gap:10px; margin-bottom:12px;">
+              <div>
+                <label class="form-label" for="sim-events">Event / Bulan</label>
+                <input type="number" id="sim-events" class="form-input" value="6" min="1" />
+              </div>
+              <div>
+                <label class="form-label" for="sim-price">Avg Omzet / Event</label>
+                <input type="number" id="sim-price" class="form-input" value="4000000" step="100000" />
+              </div>
+              <div>
+                <label class="form-label" for="sim-hpp">Avg HPP / Event</label>
+                <input type="number" id="sim-hpp" class="form-input" value="1050000" step="50000" />
+              </div>
+            </div>
+            <div id="sim-output" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; font-size:13px;"></div>
+          </div>
+        </div>
+
+        <!-- SMART BUSINESS AUDIT & FORECASTING -->
+        <div class="glass-panel" style="padding:20px; margin-top:18px;">
+          <div style="margin-bottom:14px;">
+            <div style="font-size:11px; font-weight:800; color:#2563eb; text-transform:uppercase; letter-spacing:0.04em;">SMART BUSINESS AUDIT & FORECASTING</div>
+            <h2 style="font-size:17.5px; font-weight:800;">Analisa Transaksi, Efisiensi Profit & Forecasting</h2>
+            <p style="font-size:12.5px; color:var(--text-muted);">Mengungkap alat paling laris, rasio HPP, proyeksi omzet 30 hari & 3 bulan ke depan, serta langkah efisiensi konkret.</p>
+          </div>
+          <div id="smart-audit-kpis" class="grid-4" style="margin-bottom:16px;"></div>
+          <div id="smart-audit-grid" class="audit-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: POS & INVOICE KASIR -->
+      <section id="tab-pos" class="admin-tab hidden">
+        <div class="pos-split">
+          <!-- Left: Catalog Click-to-Add (Kasir Mode) -->
+          <div class="glass-panel" style="padding:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+              <h2 style="font-size:16.5px; font-weight:800;">Pilih Item Rental (Klik untuk tambah)</h2>
+              <button id="btn-pos-custom" class="btn btn-outline btn-sm" type="button">+ Item Custom</button>
+            </div>
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+              <input type="search" id="pos-search" class="form-input" placeholder="Cari alat, tenda, sound, lighting, SFX..." />
+              <select id="pos-cat-filter" class="form-select" style="width:170px;"></select>
+            </div>
+            <div id="pos-catalog-grid" class="pos-catalog-grid"></div>
+          </div>
+
+          <!-- Right: Invoice Builder -->
+          <div class="glass-panel" style="padding:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+              <h2 style="font-size:16.5px; font-weight:800;">Keranjang & Invoice</h2>
+              <button id="btn-pos-new" class="btn btn-outline btn-sm" type="button">+ Invoice Baru</button>
+            </div>
+
+            <div class="grid-3" style="gap:8px;">
+              <div class="form-group">
+                <label class="form-label">No. Invoice</label>
+                <input type="text" id="pos-inv-id" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tanggal Acara</label>
+                <input type="date" id="pos-date" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status</label>
+                <select id="pos-status" class="form-select">
+                  <option value="Draft">Draft</option>
+                  <option value="DP">DP</option>
+                  <option value="Paid">Paid (Lunas)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group">
+                <label class="form-label">Nama Klien / PIC</label>
+                <input type="text" id="pos-client" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">No. WhatsApp</label>
+                <input type="text" id="pos-phone" class="form-input" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Alamat Venue</label>
+              <input type="text" id="pos-address" class="form-input" />
+            </div>
+
+            <div class="table-wrap" style="max-height:210px; overflow-y:auto; margin-bottom:12px; border:1px solid #e2e8f0; border-radius:10px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="min-width:165px;">Item</th>
+                    <th style="width:52px; text-align:center;">Qty</th>
+                    <th style="width:54px; text-align:center;">Hari</th>
+                    <th style="width:110px;">Harga (Rp)</th>
+                    <th style="width:36px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="pos-cart-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group">
+                <label class="form-label">Diskon</label>
+                <div style="display:flex; gap:4px;">
+                  <select id="pos-disc-type" class="form-select" style="width:82px;">
+                    <option value="nominal">Rp</option>
+                    <option value="percent">%</option>
+                  </select>
+                  <input type="number" id="pos-disc-val" class="form-input" value="0" min="0" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Transport & Crew (Rp)</label>
+                <input type="number" id="pos-transport" class="form-input" value="250000" step="50000" />
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; gap:10px; font-size:12.5px; margin-bottom:10px;">
+              <label><input type="checkbox" id="pos-cleaning" /> Cleaning Fee (+Rp 250rb)</label>
+              <label><input type="checkbox" id="pos-deposit" /> Security Deposit (+Rp 500rb)</label>
+            </div>
+
+            <div id="pos-totals-summary" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; margin-bottom:12px;"></div>
+
+            <div class="grid-2" style="gap:8px;">
+              <button id="btn-pos-save" class="btn btn-primary" type="button">💾 Simpan & Sync</button>
+              <button id="btn-pos-print" class="btn btn-yellow" type="button">🖨️ Preview / Print PDF</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ORDER & TRANSAKSI -->
+      <section id="tab-orders" class="admin-tab hidden">
+        <div class="glass-panel" style="padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 style="font-size:17px; font-weight:800;">Daftar Order Masuk & Riwayat Invoice</h2>
+            <select id="orders-filter-status" class="form-select" style="width:160px;">
+              <option value="all">Semua Status</option>
+              <option value="Draft">Draft</option>
+              <option value="DP">DP</option>
+              <option value="Paid">Paid</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Invoice / Tgl</th>
+                  <th>Klien & Lokasi</th>
+                  <th>Item Sewa</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: INVENTARIS, QR & K3 -->
+      <section id="tab-inventory" class="admin-tab hidden">
+        <div class="glass-panel" style="padding:20px; margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <h2 style="font-size:17px; font-weight:800;">Inventaris Gudang, Kondisi & Cetak Stiker QR (10x3 cm)</h2>
+              <p style="font-size:12px; color:var(--text-muted);">Generate nomor barang otomatis, pantau kondisi layak/rusak, dan cetak label stiker QR ukuran 10x3 cm.</p>
+            </div>
+            <button id="btn-print-all-qr" class="btn btn-yellow btn-sm" type="button">🏷️ Cetak Semua Stiker Terfilter (10x3 cm)</button>
+          </div>
+
+          <!-- Add New Asset Form -->
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:14px; display:grid; grid-template-columns:2fr 1fr 1fr 1fr auto; gap:8px; align-items:end;">
+            <div>
+              <label class="form-label" for="new-asset-name">Nama Barang Baru</label>
+              <input type="text" id="new-asset-name" class="form-input" placeholder="cth. Kabel Power 20m / Flooring Besi" />
+            </div>
+            <div>
+              <label class="form-label" for="new-asset-qty">Jumlah Modul/Unit</label>
+              <input type="number" id="new-asset-qty" class="form-input" value="1" min="1" max="100" />
+            </div>
+            <div>
+              <label class="form-label" for="new-asset-cat">Kategori</label>
+              <select id="new-asset-cat" class="form-select">
+                <option value="sfx">Special Effect</option>
+                <option value="decor">Photobooth & Decor</option>
+                <option value="tenda">Flooring & Tenda</option>
+                <option value="sound">Sound System</option>
+                <option value="lighting">Lighting & Genset</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="new-asset-capex">Nilai/Unit (Rp)</label>
+              <input type="number" id="new-asset-capex" class="form-input" value="500000" step="50000" />
+            </div>
+            <button id="btn-add-asset" class="btn btn-primary" type="button">+ Generate Kode</button>
+          </div>
+
+          <!-- Filter Bar -->
+          <div style="display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+            <input type="search" id="inv-search" class="form-input" style="max-width:280px;" placeholder="Cari kode atau nama barang..." />
+            <select id="inv-cond-filter" class="form-select" style="width:180px;">
+              <option value="all">Semua Kondisi</option>
+              <option value="Layak Pakai">Layak Pakai</option>
+              <option value="Perlu Perbaikan">Perlu Perbaikan</option>
+              <option value="Rusak">Rusak</option>
+            </select>
+            <span id="inv-summary-badge" style="font-size:12.5px; color:var(--text-muted); align-self:center; font-weight:600;"></span>
+          </div>
+
+          <div class="table-wrap" style="max-height:360px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode Barang</th>
+                  <th>Nama Barang</th>
+                  <th>Modul</th>
+                  <th>Kondisi</th>
+                  <th>Status</th>
+                  <th>Stiker QR</th>
+                </tr>
+              </thead>
+              <tbody id="inv-assets-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-panel" style="padding:18px;">
+            <h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">Monitor Tabung CO2</h3>
+            <div id="inv-tanks" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+          <div class="glass-panel" style="padding:18px;">
+            <h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">Stok Consumable</h3>
+            <div id="inv-consumables" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+          <div class="glass-panel" style="padding:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="font-size:15.5px; font-weight:800;">Checklist K3 Venue</h3>
+              <button id="btn-reset-k3" class="btn btn-outline btn-sm" type="button">Reset</button>
+            </div>
+            <div id="inv-k3" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ITEM KERJA / PACKING LIST -->
+      <section id="tab-packing" class="admin-tab hidden">
+        <div class="glass-panel" style="padding:20px;">
+          <div style="margin-bottom:14px;">
+            <h2 style="font-size:17px; font-weight:800;">Database Item Kerja / Barang Bawaan per Pesanan</h2>
+            <p style="font-size:12.5px; color:var(--text-muted);">Pilih barang/paket dari dropdown, ketik daftar perlengkapan yang harus dibawa crew, lalu klik Simpan. Tidak perlu mengetik ID manual.</p>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-bottom:16px; display:grid; grid-template-columns:1fr 1.6fr auto; gap:12px; align-items:end;">
+            <div>
+              <label class="form-label" for="new-packing-item">Pilih Barang / Paket Sewa</label>
+              <select id="new-packing-item" class="form-select"></select>
+            </div>
+            <div>
+              <label class="form-label" for="new-packing-list">Daftar Barang Bawaan (1 item per baris)</label>
+              <textarea id="new-packing-list" class="form-input" rows="2" placeholder="cth. 1x Unit Utama&#10;Kabel Power 15m&#10;Tools Pemasangan"></textarea>
+            </div>
+            <button id="btn-add-packing-rule" class="btn btn-primary" type="button">+ Tambah Aturan</button>
+          </div>
+
+          <div id="packing-rules-list" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: DATABASE PRICELIST -->
+      <section id="tab-pricelist" class="admin-tab hidden">
+        <div class="glass-panel" style="padding:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h2 style="font-size:17px; font-weight:800;">Database Pricelist & HPP Evoline</h2>
+              <p style="font-size:12px; color:var(--text-muted);">Sinkron otomatis ke Form Pemesanan HP & POS Kasir.</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button id="btn-sync-pricelist-sb" class="btn btn-primary btn-sm" type="button">☁️ Push Pricelist ke Supabase</button>
+              <button id="btn-reset-pricelist" class="btn btn-danger btn-sm" type="button">Reset Default Brosur</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kategori</th>
+                  <th>Nama Item</th>
+                  <th>Satuan</th>
+                  <th>Harga Sewa (Rp)</th>
+                  <th>Est. HPP (Rp)</th>
+                  <th>Stok Unit</th>
+                </tr>
+              </thead>
+              <tbody id="pricelist-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: PENGATURAN & SUPABASE SEVEN&CO -->
+      <section id="tab-settings" class="admin-tab hidden">
+        <div class="grid-2">
+          <div class="glass-panel" style="padding:20px;">
+            <h2 style="font-size:17px; font-weight:800; margin-bottom:6px;">Koneksi Database Supabase (Seven&Co)</h2>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">
+              Masukkan Project URL & Anon Public Key dari dashboard Supabase Seven&Co Anda. Jangan lupa jalankan file <code>supabase_evoline.sql</code> di SQL Editor Supabase.
+            </p>
+            <div class="form-group">
+              <label class="form-label" for="sb-url">Supabase Project URL</label>
+              <input type="url" id="sb-url" class="form-input" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sb-key">Supabase Anon Public Key</label>
+              <input type="text" id="sb-key" class="form-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button id="btn-save-sb" class="btn btn-primary" type="button">Simpan & Tes Koneksi</button>
+              <a href="supabase_evoline.sql" download class="btn btn-outline">⬇️ Download SQL Schema</a>
+            </div>
+          </div>
+
+          <div class="glass-panel" style="padding:20px;">
+            <h2 style="font-size:17px; font-weight:800; margin-bottom:6px;">Backup, Export CSV & Restore</h2>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">Export laporan transaksi & inventaris atau restore data JSON.</p>
+            <div style="display:flex; flex-direction:column; gap:9px; margin-bottom:14px;">
+              <button id="btn-exp-json" class="btn btn-outline" type="button">⬇️ Export Full Backup (.JSON)</button>
+              <button id="btn-exp-csv" class="btn btn-outline" type="button">📄 Export Transaksi (.CSV)</button>
+            </div>
+            <label class="form-label" for="imp-json">Restore dari Backup (.JSON)</label>
+            <input type="file" id="imp-json" accept=".json,application/json" class="form-input" />
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PRINT INVOICE MODAL -->
+  <div id="invoice-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">
+        <strong>Preview Invoice Evoline</strong>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-modal-print" class="btn btn-primary btn-sm" type="button">🖨️ Print / Save PDF</button>
+          <button id="btn-modal-close" class="btn btn-outline btn-sm" type="button">✕ Tutup</button>
+        </div>
+      </div>
+      <div id="invoice-print-area"></div>
+    </div>
+  </div>
+
+  <!-- PRINT QR STICKER MODAL (10x3 cm) -->
+  <div id="sticker-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">
+        <strong>Preview Stiker QR Inventaris (Ukuran 10 x 3 cm)</strong>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-sticker-print" class="btn btn-primary btn-sm" type="button">🖨️ Cetak Stiker</button>
+          <button id="btn-sticker-close" class="btn btn-outline btn-sm" type="button">✕ Tutup</button>
+        </div>
+      </div>
+      <div id="sticker-print-area" class="sticker-grid"></div>
+    </div>
+  </div>
+
+  <!-- PACKING LIST ORDER MODAL -->
+  <div id="packing-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">
+        <strong>Item Kerja / Packing List Barang Bawaan</strong>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-packing-print" class="btn btn-primary btn-sm" type="button">🖨️ Print Checklist</button>
+          <button id="btn-packing-close" class="btn btn-outline btn-sm" type="button">✕ Tutup</button>
+        </div>
+      </div>
+      <div id="packing-print-area"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container no-print"></div>
+
+  <script defer src="pricelist-data.js"></script>
+  <script defer src="supabase-client.js"></script>
+  <script defer src="admin.js"></script>
+</body>
+</html>

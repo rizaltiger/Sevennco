@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Form Pemesanan Sewa Barang — Evoline Event Supplies</title>
+  <link rel="stylesheet" href="booking.css" />
+</head>
+<body>
+  <div class="mobile-shell">
+    <!-- Mobile Header -->
+    <header class="m-header">
+      <div class="m-brand">
+        <img src="logo-evoline.png" alt="Evoline Event Supplies" class="m-logo-img" />
+        <div class="m-brand-sub">Form Pemesanan Sewa Barang</div>
+      </div>
+      <a class="m-wa-pill" href="https://wa.me/6285641402440" target="_blank" rel="noopener">
+        <span class="material-symbols-rounded" style="font-size:15px;">chat</span>
+        Admin WA
+      </a>
+    </header>
+
+    <!-- Step 1: Tanggal & Kalender 1 Bulan -->
+    <section class="m-section">
+      <div class="m-card">
+        <div class="m-section-title">
+          <span>1. Pilih Tanggal Acara</span>
+          <span style="font-size:11px; color:var(--ink-muted); font-weight:600;">1 Shift = 8 Jam</span>
+        </div>
+
+        <button type="button" id="cal-trigger-btn" class="cal-trigger">
+          <span id="cal-selected-label">Pilih Tanggal...</span>
+          <span class="material-symbols-rounded" style="font-size:20px;">calendar_month</span>
+        </button>
+
+        <div id="cal-box" class="cal-box hidden">
+          <div class="cal-header">
+            <button type="button" id="cal-prev-month" class="cal-nav-btn">
+              <span class="material-symbols-rounded" style="font-size:18px;">chevron_left</span>
+            </button>
+            <strong id="cal-month-title" style="font-size:13.5px;"></strong>
+            <button type="button" id="cal-next-month" class="cal-nav-btn">
+              <span class="material-symbols-rounded" style="font-size:18px;">chevron_right</span>
+            </button>
+          </div>
+          <div class="cal-weekdays">
+            <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+          </div>
+          <div id="cal-days" class="cal-days"></div>
+        </div>
+
+        <div id="soldout-summary" class="soldout-box"></div>
+      </div>
+    </section>
+
+    <!-- Step 2: Katalog Pricelist (List / Icon Mode) -->
+    <section class="m-section">
+      <div class="m-section-title" style="padding:0 2px;">
+        <span>2. Pilih Alat & Paket</span>
+        <div class="view-toggle" role="group" aria-label="Tampilan Barang">
+          <button type="button" id="btn-view-list" class="view-btn active">
+            <span class="material-symbols-rounded" style="font-size:15px;">view_list</span>
+            List
+          </button>
+          <button type="button" id="btn-view-icon" class="view-btn">
+            <span class="material-symbols-rounded" style="font-size:15px;">grid_view</span>
+            Icon
+          </button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span class="material-symbols-rounded">search</span>
+        <input type="search" id="cust-search" class="m-input" placeholder="Cari confetti, genset, sound, tenda, photobooth..." />
+      </div>
+
+      <div id="cat-pills" class="cat-pills"></div>
+      <div id="item-list" class="item-list"></div>
+    </section>
+
+    <!-- Step 3: Form Data Pemesan -->
+    <section class="m-section">
+      <div class="m-card">
+        <div class="m-section-title">3. Data Pemesan & Lokasi</div>
+
+        <div class="f-group">
+          <label class="f-label" for="cust-name">Nama PIC / Pemesan *</label>
+          <input type="text" id="cust-name" class="m-input" placeholder="cth. Arman / AR Organizer" />
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="cust-phone">No. WhatsApp Aktif *</label>
+          <input type="tel" id="cust-phone" class="m-input" placeholder="cth. 08123456789" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="f-group">
+            <label class="f-label" for="cust-venue">Tipe Venue</label>
+            <select id="cust-venue" class="m-select">
+              <option value="Indoor">Indoor</option>
+              <option value="Outdoor">Outdoor</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label class="f-label" for="cust-time">Jam Load-In / Show</label>
+            <input type="time" id="cust-time" class="m-input" value="15:00" />
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="cust-address">Alamat Lengkap Venue *</label>
+          <textarea id="cust-address" class="m-textarea" rows="2" placeholder="Nama gedung / jalan / kecamatan..."></textarea>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="cust-notes">Catatan Tambahan (Opsional)</label>
+          <textarea id="cust-notes" class="m-textarea" rows="2" placeholder="cth. Request warna confetti, akses loading lewat pintu belakang, dll..."></textarea>
+        </div>
+
+        <label class="smoke-box">
+          <input type="checkbox" id="cust-smoke" style="margin-top:2px; width:16px; height:16px; accent-color:#111827;" />
+          <span>
+            <strong>Konfirmasi Smoke Detector (Khusus SFX Indoor):</strong> Pihak venue mengizinkan penggunaan SFX & menonaktifkan smoke detector panggung saat show.
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Keterangan, Catatan & Pembayaran -->
+    <section class="m-section">
+      <div class="m-card" style="font-size:12.5px;">
+        <div class="m-section-title" style="margin-bottom:8px;">Ketentuan & Pembayaran</div>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; margin-bottom:8px;">
+          <div style="font-weight:800; margin-bottom:4px;">Note & Catatan:</div>
+          <ul style="padding-left:16px; color:#334155; display:flex; flex-direction:column; gap:3px;">
+            <li>Harga belum termasuk pajak bila diperlukan</li>
+            <li>DP 30% maksimal H-7 Acara</li>
+            <li>Pelunasan maksimal H-1 Acara</li>
+            <li>Kerusakan / kehilangan merupakan tanggungjawab penyewa</li>
+          </ul>
+        </div>
+        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:10px 12px;">
+          <div style="font-weight:800; margin-bottom:2px;">Metode Pembayaran:</div>
+          <div style="color:#111827;">Cash / Transfer ke <strong>Bank Jago (542)</strong></div>
+          <div style="font-size:14px; font-weight:800; color:#111827; margin-top:2px;">1052 7010 8589</div>
+          <div style="color:#475569;">a/n <strong>Rizal Aditya R.M.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="m-footer">
+      Jl. Pudak 1, Pokoh, Wonoboyo, Wonogiri • @evoline.eventsupplies
+    </footer>
+  </div>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="sticky-checkout">
+    <div class="sticky-checkout-inner">
+      <div>
+        <div id="sticky-count" style="font-size:11.5px; color:var(--ink-muted); font-weight:700;">0 item dipilih</div>
+        <div id="sticky-total" style="font-size:17px; font-weight:800; color:#111827;">Rp 0</div>
+      </div>
+      <button id="btn-submit-booking" class="btn-submit-order" type="button">
+        <span>Kirim Pesanan</span>
+        <span class="material-symbols-rounded" style="font-size:18px;">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Photobooth Size Picker Sheet -->
+  <div id="photobooth-sheet" class="sheet-backdrop hidden">
+    <div class="sheet-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <span style="font-size:11px; font-weight:800; color:#b45309; text-transform:uppercase;">Pilih Ukuran</span>
+          <h3 style="font-size:18px; font-weight:800;">Photobooth</h3>
+        </div>
+        <button id="btn-close-pb-sheet" type="button" style="border:none; background:#f1f5f9; width:34px; height:34px; border-radius:999px; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <div id="pb-size-list"></div>
+      <button id="btn-done-pb-sheet" type="button" class="btn-submit-order" style="width:100%; justify-content:center; margin-top:8px;">
+        Selesai Pilih Ukuran
+      </button>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Bottom Sheet -->
+  <div id="confirm-sheet" class="sheet-backdrop hidden">
+    <div class="sheet-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <span style="font-size:11.5px; font-weight:800; color:var(--green); text-transform:uppercase;">Pesanan Tercatat</span>
+          <h3 id="sheet-inv-id" style="font-size:18px; font-weight:800;">INV-2027-XXX</h3>
+        </div>
+        <button id="btn-close-sheet" type="button" style="border:none; background:#f1f5f9; width:34px; height:34px; border-radius:999px; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+
+      <div id="sheet-summary" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; font-size:13px; margin-bottom:14px;"></div>
+
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button id="btn-sheet-wa" class="btn-action btn-wa" type="button">
+          <span class="material-symbols-rounded" style="font-size:18px;">chat</span>
+          Konfirmasi via WhatsApp (0856-4140-2440)
+        </button>
+        <a id="btn-sheet-gcal" class="btn-action" href="#" target="_blank" rel="noopener">
+          <span class="material-symbols-rounded" style="font-size:18px;">calendar_add_on</span>
+          Simpan ke Google Calendar
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="pricelist-data.js"></script>
+  <script defer src="supabase-client.js"></script>
+  <script defer src="booking.js"></script>
+</body>
+</html>
