@@ -21,7 +21,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./evoline/
           server-dir: /public_html/evoline/
-          security: loose
+          protocol: ftp
           dangerous-clean-slate: false
           exclude: |
             **/.git*
