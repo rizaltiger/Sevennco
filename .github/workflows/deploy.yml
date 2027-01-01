@@ -7,29 +7,24 @@ on:
 
 jobs:
   web-deploy:
-    name: Deploy via FTP (lftp)
+    name: Deploy via FTP (curl)
     runs-on: ubuntu-latest
     steps:
       - name: Get latest code
         uses: actions/checkout@v4
 
-      - name: Install lftp
-        run: sudo apt-get update && sudo apt-get install -y lftp
-
-      - name: Sync evoline to public_html/evoline
+      - name: Upload evoline files to public_html/evoline
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
-            set ftp:ssl-allow yes;
-            set ssl:verify-certificate no;
-            set ftp:passive-mode on;
-            set ftp:use-epsv no;
-            set net:timeout 20;
-            set net:max-retries 2;
-            mkdir -p /public_html/evoline;
-            mirror -R --no-perms --verbose ./evoline /public_html/evoline;
-            bye
-          "
+          for f in evoline/* evoline/.htaccess; do
+            [ -f "$f" ] || continue
+            name=$(basename "$f")
+            echo "Uploading $name..."
+            curl --fail --silent --show-error --ftp-create-dirs --ssl-reqd -k \
+              --user "$FTP_USERNAME:$FTP_PASSWORD" \
+              -T "$f" "ftp://$FTP_SERVER/public_html/evoline/$name"
+          done
+          echo "All evoline files uploaded successfully!"
