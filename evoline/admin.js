@@ -77,8 +77,23 @@ document.getElementById('btn-logout').addEventListener('click', () => {
   checkAuth();
 });
 
-/* ==================== SIDEBAR NAVIGATION & ROLE GUARD ==================== */
+/* ==================== SIDEBAR DRAWER (AUTO-HIDE) & NAVIGATION ==================== */
+const adminSidebar = document.getElementById('admin-sidebar');
+const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+
+function toggleSidebar(forceOpen) {
+  if (!adminSidebar || !sidebarBackdrop) return;
+  const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !adminSidebar.classList.contains('open');
+  adminSidebar.classList.toggle('open', willOpen);
+  sidebarBackdrop.classList.toggle('hidden', !willOpen);
+}
+
+document.getElementById('btn-toggle-sidebar')?.addEventListener('click', () => toggleSidebar(true));
+document.getElementById('btn-close-sidebar')?.addEventListener('click', () => toggleSidebar(false));
+sidebarBackdrop?.addEventListener('click', () => toggleSidebar(false));
+
 function openTab(tabId) {
+  toggleSidebar(false);
   if (currentUser && currentUser.accessRole !== 'owner' && (tabId === 'tab-analytics' || tabId === 'tab-settings')) {
     tabId = 'tab-pos';
   }
