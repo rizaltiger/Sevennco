@@ -77,20 +77,35 @@ document.getElementById('btn-logout').addEventListener('click', () => {
   checkAuth();
 });
 
-/* ==================== SIDEBAR DRAWER (AUTO-HIDE) & NAVIGATION ==================== */
+/* ==================== SIDEBAR DRAWER (AUTO-HIDE + HOVER EDGE) ==================== */
 const adminSidebar = document.getElementById('admin-sidebar');
 const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+const sidebarHoverZone = document.getElementById('sidebar-hover-zone');
+const sidebarEdgePill = document.getElementById('sidebar-edge-pill');
 
 function toggleSidebar(forceOpen) {
   if (!adminSidebar || !sidebarBackdrop) return;
   const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !adminSidebar.classList.contains('open');
   adminSidebar.classList.toggle('open', willOpen);
   sidebarBackdrop.classList.toggle('hidden', !willOpen);
+  if (sidebarEdgePill) sidebarEdgePill.classList.toggle('hidden', willOpen);
 }
 
 document.getElementById('btn-toggle-sidebar')?.addEventListener('click', () => toggleSidebar(true));
 document.getElementById('btn-close-sidebar')?.addEventListener('click', () => toggleSidebar(false));
 sidebarBackdrop?.addEventListener('click', () => toggleSidebar(false));
+sidebarEdgePill?.addEventListener('click', () => toggleSidebar(true));
+
+// Desktop hover: geser mouse ke kiri memunculkan menu, keluar dari sidebar menutup menu
+sidebarHoverZone?.addEventListener('mouseenter', () => {
+  if (window.innerWidth > 768) toggleSidebar(true);
+});
+sidebarEdgePill?.addEventListener('mouseenter', () => {
+  if (window.innerWidth > 768) toggleSidebar(true);
+});
+adminSidebar?.addEventListener('mouseleave', () => {
+  if (window.innerWidth > 768) toggleSidebar(false);
+});
 
 function openTab(tabId) {
   toggleSidebar(false);

@@ -129,6 +129,41 @@ body {
   backdrop-filter: blur(2px);
 }
 
+/* Edge Hover Zone & Tonjolan Kecil (Baur Style) */
+.sidebar-hover-zone {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 18px;
+  z-index: 45;
+}
+
+.sidebar-edge-pill {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  z-index: 46;
+  width: 22px;
+  height: 54px;
+  border: 1px solid rgba(250, 204, 21, 0.6);
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+  background: #111827;
+  color: #facc15;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 3px 0 14px rgba(15, 23, 42, 0.18);
+  transition: width 0.18s ease, background 0.18s ease;
+}
+
+.sidebar-edge-pill:hover {
+  width: 28px;
+  background: #1f2937;
+}
+
 .sidebar-header {
   padding: 1.25rem 1.15rem;
   border-bottom: 1px solid #f1f5f9;
