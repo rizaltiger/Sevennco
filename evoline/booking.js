@@ -256,7 +256,9 @@ function renderItemList() {
 
   listEl.innerHTML = items
     .map((item) => {
-      const thumbHtml = `<div class="item-thumb">${getItemThumbnailSvg(item)}</div>`;
+      const thumbHtml = item.customImage
+        ? `<div class="item-thumb" style="padding:0; background:#fff;"><img src="${item.customImage}" alt="${item.name}" style="width:100%; height:100%; object-fit:cover;" /></div>`
+        : `<div class="item-thumb">${getItemThumbnailSvg(item)}</div>`;
 
       if (item.isPhotoboothGroup) {
         const pbQty = getPhotoboothTotalQty();

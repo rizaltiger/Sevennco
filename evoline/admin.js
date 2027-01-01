@@ -1465,12 +1465,71 @@ document.getElementById('btn-packing-print')?.addEventListener('click', () => {
   window.print();
 });
 
+/* ==================== AUTO-COMPRESS GAMBAR (MAKS 300 KB) ==================== */
+async function compressImageUnder300KB(file, initialMaxDim = 640) {
+  const MAX_BYTES = 300 * 1024;
+  const img = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = reject;
+      im.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+
+  let maxDim = initialMaxDim;
+  let quality = 0.86;
+  let dataUrl = '';
+
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+    const w = Math.max(64, Math.round(img.width * scale));
+    const h = Math.max(64, Math.round(img.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+
+    dataUrl = canvas.toDataURL('image/webp', quality);
+    if (!dataUrl.startsWith('data:image/webp')) {
+      dataUrl = canvas.toDataURL('image/jpeg', quality);
+    }
+
+    const approxBytes = Math.round((dataUrl.length * 3) / 4);
+    if (approxBytes <= MAX_BYTES) {
+      return { dataUrl, sizeKB: Math.round(approxBytes / 1024), origKB: Math.round(file.size / 1024) };
+    }
+    quality = Math.max(0.35, quality - 0.1);
+    if (attempt >= 4) maxDim = Math.max(160, Math.round(maxDim * 0.78));
+  }
+  const approxBytes = Math.round((dataUrl.length * 3) / 4);
+  return { dataUrl, sizeKB: Math.round(approxBytes / 1024), origKB: Math.round(file.size / 1024) };
+}
+
 /* ==================== PRICELIST DB ==================== */
 function renderPricelistDb() {
   document.getElementById('pricelist-tbody').innerHTML = state.pricelist
     .map(
       (p, idx) => `
       <tr>
+        <td style="min-width:130px;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            ${
+              p.customImage
+                ? `<img src="${p.customImage}" alt="${p.name}" style="width:36px; height:36px; border-radius:8px; object-fit:cover; border:1px solid #cbd5e1;" />`
+                : `<div style="width:36px; height:36px; border-radius:8px; background:#fef9c3; display:grid; place-items:center; font-size:16px; border:1px solid #fde047;">📦</div>`
+            }
+            <label class="btn btn-outline btn-sm" style="cursor:pointer; padding:4px 7px; font-size:11px;">
+              📷 Ganti
+              <input type="file" accept="image/*" style="display:none;" onchange="uploadItemIcon(${idx}, this)" />
+            </label>
+            ${p.customImage ? `<button type="button" class="btn btn-danger btn-sm" style="padding:4px 6px; font-size:11px;" onclick="resetItemIcon(${idx})">✕</button>` : ''}
+          </div>
+        </td>
         <td><span class="badge badge-draft">${p.category}</span></td>
         <td><strong>${p.name}</strong></td>
         <td>${p.unit}</td>
@@ -1481,6 +1540,27 @@ function renderPricelistDb() {
     )
     .join('');
 }
+
+window.uploadItemIcon = async function (idx, inputEl) {
+  const file = inputEl.files?.[0];
+  if (!file) return;
+  try {
+    const res = await compressImageUnder300KB(file, 520);
+    state.pricelist[idx].customImage = res.dataUrl;
+    window.EvolineStore.saveLocalState(state);
+    renderPricelistDb();
+    showToast(`Icon dikompres otomatis (${res.origKB} KB → ${res.sizeKB} KB) & disimpan!`);
+  } catch (err) {
+    showToast('Gagal memproses gambar: ' + err.message);
+  }
+};
+
+window.resetItemIcon = function (idx) {
+  delete state.pricelist[idx].customImage;
+  window.EvolineStore.saveLocalState(state);
+  renderPricelistDb();
+  showToast('Icon dikembalikan ke default.');
+};
 
 window.editPrice = function (idx, field, val) {
   state.pricelist[idx][field] = val;
@@ -1610,6 +1690,22 @@ document.getElementById('imp-json').addEventListener('change', (e) => {
   reader.readAsText(file);
 });
 
+document.getElementById('imp-favicon')?.addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const res = await compressImageUnder300KB(file, 192);
+    localStorage.setItem('evoline_custom_favicon', res.dataUrl);
+    document.getElementById('preview-favicon').src = res.dataUrl;
+    document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach((lk) => {
+      lk.href = res.dataUrl;
+    });
+    showToast(`Favicon diperbarui (${res.origKB} KB → ${res.sizeKB} KB)!`);
+  } catch (err) {
+    showToast('Gagal mengganti favicon: ' + err.message);
+  }
+});
+
 function bootAdminApp() {
   const isOwner = currentUser && currentUser.accessRole === 'owner';
   const analyticsNav = document.querySelector('.nav-item[data-tab="tab-analytics"]');
@@ -1628,7 +1724,7 @@ function bootAdminApp() {
 
 // Auto-sync antar tab (ketika ada order baru dari index.html) & saat tab admin difokuskan
 window.addEventListener('storage', (e) => {
-  if (e.key === 'evoline_sfx_pos_v2') {
+  if (e.key === 'evoline_sfx_pos_v3') {
     state = window.EvolineStore.loadLocalState();
     if (currentUser?.accessRole === 'owner') renderAnalytics();
     renderOrders();

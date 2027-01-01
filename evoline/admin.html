@@ -545,6 +545,7 @@
             <table>
               <thead>
                 <tr>
+                  <th>Icon / Foto</th>
                   <th>Kategori</th>
                   <th>Nama Item</th>
                   <th>Satuan</th>
@@ -589,7 +590,15 @@
               <button id="btn-exp-csv" class="btn btn-outline" type="button">📄 Export Transaksi (.CSV)</button>
             </div>
             <label class="form-label" for="imp-json">Restore dari Backup (.JSON)</label>
-            <input type="file" id="imp-json" accept=".json,application/json" class="form-input" />
+            <input type="file" id="imp-json" accept=".json,application/json" class="form-input" style="margin-bottom:14px;" />
+
+            <div style="border-top:1px solid #e2e8f0; padding-top:12px;">
+              <label class="form-label" for="imp-favicon">Ganti Favicon Tab Evoline (Auto-Compress Maks 300 KB)</label>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <img id="preview-favicon" src="favicon-evoline.png" alt="Favicon" style="width:34px; height:34px; border-radius:8px; border:1px solid #cbd5e1; object-fit:cover;" />
+                <input type="file" id="imp-favicon" accept="image/*" class="form-input" />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -668,8 +677,8 @@
 
   <div id="toast-container" class="toast-container no-print"></div>
 
-  <script defer src="pricelist-data.js?v=20270102c"></script>
-  <script defer src="supabase-client.js?v=20270102c"></script>
-  <script defer src="admin.js?v=20270102c"></script>
+  <script defer src="pricelist-data.js?v=20270102d"></script>
+  <script defer src="supabase-client.js?v=20270102d"></script>
+  <script defer src="admin.js?v=20270102d"></script>
 </body>
 </html>
