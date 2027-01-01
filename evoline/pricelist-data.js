@@ -148,9 +148,9 @@ window.EVOLINE_DEFAULT_PACKING_RULES = [
     matchPrefix: 'dec_pb_',
     title: 'Photobooth (Sistem Modul 1,22 x 2,44 m)',
     items: [
-      'Modul Photobooth (1,22 x 2,44 m) sesuai jumlah modul ukuran',
-      'Besi Penyangga (2N + 1 pcs sesuai jumlah modul)',
-      'Pemberat (sesuai banyak modul)',
+      'Modul Photobooth (1,22 x 2,44 m)',
+      'Besi Penyangga',
+      'Pemberat',
       'Plat Besi Sambungan Modul ke Penyangga',
       'Baut & Mur Set',
       'Gun Tacker + Isi Staples (Stepless)',

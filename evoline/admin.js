@@ -1418,22 +1418,22 @@ window.openOrderPackingList = function (orderId) {
     const rule = (state.packingRules || []).find((r) => (it.id || '').startsWith(r.matchPrefix));
     let checklist = rule ? [...rule.items] : [`${it.qty}x ${it.name} + kelengkapan standar`];
 
-    // Hitung otomatis modul Photobooth (1.22 x 2.44 m per modul)
+    // Hitung otomatis jumlah modul Photobooth sesuai ukuran di invoice (1,22=1 modul, 2,44=2 modul, 3,66=3 modul, dst)
     if ((it.id || '').startsWith('dec_pb_')) {
       const pbNum = Number(it.id.replace('dec_pb_', '')) || 1;
       const totalModuls = pbNum * (Number(it.qty) || 1);
-      const penyangga = 2 * totalModuls + 1;
+      const penyangga = totalModuls + 1;
       checklist = [
-        `${totalModuls}x Modul Photobooth (per modul 1,22 x 2,44 m)`,
-        `${penyangga}x Besi Penyangga (Rumus 2N+1)`,
-        `${totalModuls}x Pemberat (sesuai banyak modul)`,
-        `Plat Besi Sambungan Modul ke Penyangga`,
-        `Baut & Mur Set`,
-        `Gun Tacker + Isi Staples (Stepless)`,
-        `Hot Gun`,
-        `Impact Drill`,
-        `Kain Hitam Penutup Belakang`,
-        `Cetak MMT sesuai ukuran (${it.name})`,
+        `${totalModuls}x Modul Photobooth (1,22 x 2,44 m)`,
+        `${penyangga}x Besi Penyangga`,
+        `${totalModuls}x Pemberat`,
+        `${totalModuls * 2}x Plat Besi Sambungan Modul ke Penyangga`,
+        `1 Set Baut & Mur`,
+        `1x Gun Tacker + Isi Staples (Stepless)`,
+        `1x Hot Gun`,
+        `1x Impact Drill`,
+        `1x Kain Hitam Penutup Belakang`,
+        `1x Cetak MMT (${it.name})`,
       ];
     }
 
