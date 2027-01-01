@@ -102,19 +102,23 @@ body {
 }
 
 .sidebar {
-  width: 260px;
-  background: #ffffff;
-  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  height: calc(100vh - 24px);
+  width: 264px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14), 0 4px 16px rgba(15, 23, 42, 0.06);
   display: flex;
   flex-direction: column;
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
   z-index: 60;
-  transform: translateX(-100%);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  transform: translateX(calc(-100% - 24px));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sidebar.open {
@@ -124,18 +128,18 @@ body {
 .sidebar-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(15, 23, 42, 0.35);
   z-index: 50;
   backdrop-filter: blur(2px);
 }
 
-/* Edge Hover Zone & Tonjolan Kecil (Baur Style) */
+/* Edge Hover Zone & Tonjolan Putih Glassmorphic (Persis Baur) */
 .sidebar-hover-zone {
   position: fixed;
   top: 0;
   bottom: 0;
   left: 0;
-  width: 18px;
+  width: 24px;
   z-index: 45;
 }
 
@@ -146,22 +150,31 @@ body {
   transform: translateY(-50%);
   z-index: 46;
   width: 22px;
-  height: 54px;
-  border: 1px solid rgba(250, 204, 21, 0.6);
+  height: 76px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.95);
   border-left: none;
-  border-radius: 0 12px 12px 0;
-  background: #111827;
-  color: #facc15;
-  display: grid;
-  place-items: center;
+  border-radius: 0 14px 14px 0;
+  box-shadow: 4px 0 18px rgba(15, 23, 42, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111827;
   cursor: pointer;
-  box-shadow: 3px 0 14px rgba(15, 23, 42, 0.18);
-  transition: width 0.18s ease, background 0.18s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease, width 0.2s ease;
 }
 
 .sidebar-edge-pill:hover {
-  width: 28px;
-  background: #1f2937;
+  background: #ffffff;
+  width: 26px;
+}
+
+.sidebar-edge-pill.hidden-pill {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-10px, -50%);
 }
 
 .sidebar-header {

@@ -77,18 +77,23 @@ document.getElementById('btn-logout').addEventListener('click', () => {
   checkAuth();
 });
 
-/* ==================== SIDEBAR DRAWER (AUTO-HIDE + HOVER EDGE) ==================== */
+/* ==================== SIDEBAR DRAWER (BAUR-STYLE AUTO-HIDE + HOVER EDGE) ==================== */
 const adminSidebar = document.getElementById('admin-sidebar');
 const sidebarBackdrop = document.getElementById('sidebar-backdrop');
 const sidebarHoverZone = document.getElementById('sidebar-hover-zone');
 const sidebarEdgePill = document.getElementById('sidebar-edge-pill');
+let sidebarCloseTimer = null;
 
 function toggleSidebar(forceOpen) {
   if (!adminSidebar || !sidebarBackdrop) return;
+  if (sidebarCloseTimer) {
+    clearTimeout(sidebarCloseTimer);
+    sidebarCloseTimer = null;
+  }
   const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !adminSidebar.classList.contains('open');
   adminSidebar.classList.toggle('open', willOpen);
   sidebarBackdrop.classList.toggle('hidden', !willOpen);
-  if (sidebarEdgePill) sidebarEdgePill.classList.toggle('hidden', willOpen);
+  if (sidebarEdgePill) sidebarEdgePill.classList.toggle('hidden-pill', willOpen);
 }
 
 document.getElementById('btn-toggle-sidebar')?.addEventListener('click', () => toggleSidebar(true));
@@ -96,15 +101,23 @@ document.getElementById('btn-close-sidebar')?.addEventListener('click', () => to
 sidebarBackdrop?.addEventListener('click', () => toggleSidebar(false));
 sidebarEdgePill?.addEventListener('click', () => toggleSidebar(true));
 
-// Desktop hover: geser mouse ke kiri memunculkan menu, keluar dari sidebar menutup menu
+// Desktop hover: geser mouse ke kiri memunculkan menu, keluar dari sidebar menutup menu dengan grace delay
 sidebarHoverZone?.addEventListener('mouseenter', () => {
   if (window.innerWidth > 768) toggleSidebar(true);
 });
 sidebarEdgePill?.addEventListener('mouseenter', () => {
   if (window.innerWidth > 768) toggleSidebar(true);
 });
+adminSidebar?.addEventListener('mouseenter', () => {
+  if (sidebarCloseTimer) {
+    clearTimeout(sidebarCloseTimer);
+    sidebarCloseTimer = null;
+  }
+});
 adminSidebar?.addEventListener('mouseleave', () => {
-  if (window.innerWidth > 768) toggleSidebar(false);
+  if (window.innerWidth > 768) {
+    sidebarCloseTimer = setTimeout(() => toggleSidebar(false), 180);
+  }
 });
 
 function openTab(tabId) {
