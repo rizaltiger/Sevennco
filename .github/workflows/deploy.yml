@@ -29,7 +29,7 @@ jobs:
             set ftp:use-epsv no;
             set net:timeout 20;
             set net:max-retries 2;
-            mkdir -f /public_html/evoline;
-            mirror -R --verbose ./evoline /public_html/evoline;
+            mkdir -p /public_html/evoline;
+            mirror -R --no-perms --verbose ./evoline /public_html/evoline;
             bye
           "
