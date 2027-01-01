@@ -247,6 +247,38 @@
     };
   }
 
+  async function listSevencoUsers() {
+    const res = await sbRequest('sevenco_users', 'GET', null, '?select=email,name,divisi,role&order=email.asc');
+    if (!res.ok) return { ok: false, error: res.error || 'Gagal memuat daftar akun' };
+    return { ok: true, users: res.data || [] };
+  }
+
+  async function updateSevencoPassword(emailInput, newPassword) {
+    const raw = (emailInput || '').trim().toLowerCase();
+    const email = raw.includes('@') ? raw : `${raw}@sevenco.pro`;
+    const res = await sbRequest('sevenco_users', 'PATCH', { password: newPassword }, `?email=eq.${encodeURIComponent(email)}`);
+    if (!res.ok) return { ok: false, error: res.error || 'Gagal memperbarui password' };
+    return { ok: true };
+  }
+
+  async function verifyOwnerAuthCode(code) {
+    const trimmed = (code || '').trim();
+    if (!trimmed) return false;
+    const savedPin = localStorage.getItem('evoline_owner_reset_pin') || 'EVOLINE2027';
+    if (trimmed === savedPin) return true;
+    // Juga izinkan otorisasi menggunakan password salah satu akun Owner di sevenco_users
+    const res = await sbRequest(
+      'sevenco_users',
+      'GET',
+      null,
+      `?email=in.(reza@sevenco.pro,rizaltiger@sevenco.pro)&select=email,password`
+    );
+    if (res.ok && Array.isArray(res.data)) {
+      return res.data.some((u) => String(u.password || '') === trimmed);
+    }
+    return false;
+  }
+
   window.EvolineStore = {
     getSupabaseConfig,
     saveSupabaseConfig,
@@ -260,5 +292,8 @@
     deleteBookingFromSupabase,
     syncPricelistToSupabase,
     loginWithSevencoUser,
+    listSevencoUsers,
+    updateSevencoPassword,
+    verifyOwnerAuthCode,
   };
 })();

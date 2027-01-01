@@ -77,6 +77,69 @@ document.getElementById('btn-logout').addEventListener('click', () => {
   checkAuth();
 });
 
+// Lupa Password (Opsi 1: Kode Otorisasi Owner)
+const loginFormEl = document.getElementById('login-form');
+const forgotFormEl = document.getElementById('forgot-form');
+
+document.getElementById('btn-open-forgot')?.addEventListener('click', () => {
+  loginFormEl.classList.add('hidden');
+  forgotFormEl.classList.remove('hidden');
+  document.getElementById('forgot-msg').classList.add('hidden');
+});
+
+document.getElementById('btn-back-login')?.addEventListener('click', () => {
+  forgotFormEl.classList.add('hidden');
+  loginFormEl.classList.remove('hidden');
+});
+
+document.getElementById('btn-wa-owner-code')?.addEventListener('click', () => {
+  const email = document.getElementById('forgot-user').value.trim() || '(isi email akun)';
+  const msg = `Halo Owner Evoline, saya lupa password akun Admin POS (${email}). Mohon kirimkan Kode Otorisasi untuk reset password. Terima kasih.`;
+  window.open(`https://wa.me/6285641402440?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+});
+
+forgotFormEl?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const user = document.getElementById('forgot-user').value.trim();
+  const newPass = document.getElementById('forgot-new-pass').value;
+  const ownerCode = document.getElementById('forgot-owner-code').value;
+  const msgEl = document.getElementById('forgot-msg');
+  const btn = document.getElementById('btn-forgot-submit');
+
+  btn.disabled = true;
+  btn.textContent = 'Memproses...';
+  msgEl.classList.add('hidden');
+
+  const isAuthValid = await window.EvolineStore.verifyOwnerAuthCode(ownerCode);
+  if (!isAuthValid) {
+    btn.disabled = false;
+    btn.textContent = 'Simpan Password';
+    msgEl.style.color = '#dc2626';
+    msgEl.textContent = 'Kode Otorisasi Owner tidak valid.';
+    msgEl.classList.remove('hidden');
+    return;
+  }
+
+  const res = await window.EvolineStore.updateSevencoPassword(user, newPass);
+  btn.disabled = false;
+  btn.textContent = 'Simpan Password';
+
+  if (res.ok) {
+    msgEl.style.color = '#16a34a';
+    msgEl.textContent = 'Password berhasil diperbarui! Silakan login kembali.';
+    msgEl.classList.remove('hidden');
+    setTimeout(() => {
+      forgotFormEl.classList.add('hidden');
+      loginFormEl.classList.remove('hidden');
+      document.getElementById('login-user').value = user;
+    }, 1300);
+  } else {
+    msgEl.style.color = '#dc2626';
+    msgEl.textContent = res.error || 'Gagal memperbarui password.';
+    msgEl.classList.remove('hidden');
+  }
+});
+
 /* ==================== SIDEBAR DRAWER (BAUR-STYLE AUTO-HIDE + HOVER EDGE) ==================== */
 const adminSidebar = document.getElementById('admin-sidebar');
 const sidebarBackdrop = document.getElementById('sidebar-backdrop');
@@ -1437,12 +1500,67 @@ document.getElementById('btn-sync-pricelist-sb').addEventListener('click', async
   showToast(res.ok ? 'Seluruh pricelist berhasil di-push ke Supabase!' : 'Atur koneksi Supabase terlebih dahulu di menu Pengaturan.');
 });
 
-/* ==================== SETTINGS & EXPORT ==================== */
-function renderSettings() {
+/* ==================== SETTINGS, USER RESET & EXPORT ==================== */
+async function renderSettings() {
   const cfg = window.EvolineStore.getSupabaseConfig();
   document.getElementById('sb-url').value = cfg.url || '';
   document.getElementById('sb-key').value = cfg.anonKey || '';
+
+  const pinEl = document.getElementById('owner-reset-pin');
+  if (pinEl) pinEl.value = localStorage.getItem('evoline_owner_reset_pin') || 'EVOLINE2027';
+
+  const tbody = document.getElementById('users-mgmt-tbody');
+  if (tbody) {
+    tbody.innerHTML = `<tr><td colspan="4" style="color:#64748b;">Memuat daftar akun...</td></tr>`;
+    const res = await window.EvolineStore.listSevencoUsers();
+    if (!res.ok) {
+      tbody.innerHTML = `<tr><td colspan="4" style="color:#dc2626;">Gagal memuat akun sevenco_users.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = res.users
+      .map((u, idx) => {
+        const isOwner = u.email === 'reza@sevenco.pro' || u.email === 'rizaltiger@sevenco.pro';
+        return `
+          <tr>
+            <td><strong>${u.name || '-'}</strong></td>
+            <td><code>${u.email}</code></td>
+            <td><span class="badge ${isOwner ? 'badge-paid' : 'badge-draft'}">${isOwner ? 'Owner' : 'Admin'}</span></td>
+            <td>
+              <div style="display:flex; gap:6px;">
+                <input type="password" id="reset-pass-${idx}" class="form-input" style="max-width:170px;" placeholder="Password baru..." />
+                <button type="button" class="btn btn-primary btn-sm" onclick="ownerResetUserPass('${u.email}', 'reset-pass-${idx}')">Reset</button>
+              </div>
+            </td>
+          </tr>`;
+      })
+      .join('');
+  }
 }
+
+document.getElementById('btn-save-reset-pin')?.addEventListener('click', () => {
+  const val = document.getElementById('owner-reset-pin').value.trim();
+  if (!val) {
+    showToast('Kode Otorisasi tidak boleh kosong.');
+    return;
+  }
+  localStorage.setItem('evoline_owner_reset_pin', val);
+  showToast('Kode Otorisasi Lupa Password disimpan!');
+});
+
+window.ownerResetUserPass = async function (email, inputId) {
+  const newPass = document.getElementById(inputId)?.value || '';
+  if (newPass.length < 4) {
+    showToast('Password baru minimal 4 karakter.');
+    return;
+  }
+  const res = await window.EvolineStore.updateSevencoPassword(email, newPass);
+  if (res.ok) {
+    document.getElementById(inputId).value = '';
+    showToast(`Password untuk ${email} berhasil di-reset!`);
+  } else {
+    showToast(res.error || 'Gagal reset password.');
+  }
+};
 
 document.getElementById('btn-save-sb').addEventListener('click', async () => {
   const url = document.getElementById('sb-url').value;
