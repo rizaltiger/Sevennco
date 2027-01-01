@@ -4,7 +4,7 @@
    ========================================================================== */
 
 (function () {
-  const STATE_KEY = 'evoline_sfx_pos_v2';
+  const STATE_KEY = 'evoline_sfx_pos_v3';
   const SUPABASE_CFG_KEY = 'evoline_supabase_cfg_v1';
 
   // Koneksi default ke Supabase Seven&Co
@@ -136,7 +136,7 @@
         return { synced: false, error: bRes.error || pRes.error };
       }
 
-      if (bRes.ok && Array.isArray(bRes.data) && bRes.data.length > 0) {
+      if (bRes.ok && Array.isArray(bRes.data)) {
         state.bookings = bRes.data.map((row) => ({
           id: row.id,
           date: row.event_date,

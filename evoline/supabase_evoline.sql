@@ -44,8 +44,12 @@ CREATE TABLE IF NOT EXISTS evoline_inventory (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Enable Row Level Security (RLS) dengan policy publik untuk web POS & Booking Form
--- (Sesuaikan policy auth jika ingin membatasi akses tulis hanya untuk authenticated user)
+-- Enable Row Level Security (RLS) & Grant akses untuk role anon/authenticated
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL ON TABLE public.evoline_pricelist TO anon, authenticated;
+GRANT ALL ON TABLE public.evoline_bookings TO anon, authenticated;
+GRANT ALL ON TABLE public.evoline_inventory TO anon, authenticated;
+
 ALTER TABLE evoline_pricelist ENABLE ROW LEVEL SECURITY;
 ALTER TABLE evoline_bookings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE evoline_inventory ENABLE ROW LEVEL SECURITY;
