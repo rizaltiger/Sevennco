@@ -389,7 +389,10 @@
               <h2 style="font-size:17px; font-weight:800;">Inventaris Gudang, Kondisi & Cetak Stiker QR (10x3 cm)</h2>
               <p style="font-size:12px; color:var(--text-muted);">Generate nomor barang otomatis, pantau kondisi layak/rusak, dan cetak label stiker QR ukuran 10x3 cm.</p>
             </div>
-            <button id="btn-print-all-qr" class="btn btn-yellow btn-sm" type="button">🏷️ Cetak Semua Stiker Terfilter (10x3 cm)</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="btn-print-selected-qr" class="btn btn-yellow btn-sm" type="button">🏷️ Preview / Cetak Stiker (<span id="qr-sel-count">Semua</span>)</button>
+              <button id="btn-download-qr-png" class="btn btn-primary btn-sm" type="button">⬇️ Download QR (.PNG)</button>
+            </div>
           </div>
 
           <!-- Add New Asset Form -->
@@ -435,6 +438,7 @@
             <table>
               <thead>
                 <tr>
+                  <th style="width:34px; text-align:center;"><input type="checkbox" id="inv-select-all" title="Pilih Semua" /></th>
                   <th>Kode Barang</th>
                   <th>Nama Barang</th>
                   <th>Modul</th>
@@ -579,6 +583,7 @@
       <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">
         <strong>Preview Stiker QR Inventaris (Ukuran 10 x 3 cm)</strong>
         <div style="display:flex; gap:8px;">
+          <button id="btn-sticker-download-png" class="btn btn-yellow btn-sm" type="button">⬇️ Download PNG</button>
           <button id="btn-sticker-print" class="btn btn-primary btn-sm" type="button">🖨️ Cetak Stiker</button>
           <button id="btn-sticker-close" class="btn btn-outline btn-sm" type="button">✕ Tutup</button>
         </div>

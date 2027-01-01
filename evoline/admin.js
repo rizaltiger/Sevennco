@@ -960,8 +960,10 @@ function renderInventory() {
     .map((a) => {
       const realIdx = state.assets.findIndex((x) => x.id === a.id);
       const cond = a.condition || 'Layak Pakai';
+      const isChecked = selectedAssetIds.has(a.id);
       return `
       <tr>
+        <td style="text-align:center;"><input type="checkbox" class="inv-row-check" ${isChecked ? 'checked' : ''} onchange="toggleAssetCheck('${a.id}', this.checked)" /></td>
         <td><code style="font-weight:800; font-size:12px;">${a.id}</code></td>
         <td><strong>${a.name}</strong></td>
         <td><span class="badge badge-draft">${a.moduleInfo || '1/1'}</span></td>
@@ -1035,7 +1037,35 @@ document.getElementById('btn-add-asset')?.addEventListener('click', () => {
   showToast(`${qty} unit "${name}" berhasil digenerate kodenya!`);
 });
 
+let currentStickerIds = [];
+const selectedAssetIds = new Set();
+
+function updateQrSelectionCount() {
+  const el = document.getElementById('qr-sel-count');
+  if (el) el.textContent = selectedAssetIds.size > 0 ? `${selectedAssetIds.size} dipilih` : 'Semua';
+}
+
+window.toggleAssetCheck = function (id, checked) {
+  if (checked) selectedAssetIds.add(id);
+  else selectedAssetIds.delete(id);
+  updateQrSelectionCount();
+};
+
+document.getElementById('inv-select-all')?.addEventListener('change', (e) => {
+  const filtered = getFilteredAssets();
+  if (e.target.checked) filtered.forEach((a) => selectedAssetIds.add(a.id));
+  else filtered.forEach((a) => selectedAssetIds.delete(a.id));
+  renderInventory();
+  updateQrSelectionCount();
+});
+
+function getTargetQrAssetIds() {
+  if (selectedAssetIds.size > 0) return Array.from(selectedAssetIds);
+  return getFilteredAssets().map((a) => a.id);
+}
+
 window.openQrStickers = function (assetIds) {
+  currentStickerIds = assetIds;
   const items = state.assets.filter((a) => assetIds.includes(a.id));
   const area = document.getElementById('sticker-print-area');
   area.innerHTML = items
@@ -1071,13 +1101,114 @@ window.openQrStickers = function (assetIds) {
   });
 };
 
-document.getElementById('btn-print-all-qr')?.addEventListener('click', () => {
-  const ids = getFilteredAssets().map((a) => a.id);
+document.getElementById('btn-print-selected-qr')?.addEventListener('click', () => {
+  const ids = getTargetQrAssetIds();
   if (ids.length === 0) {
     showToast('Tidak ada barang untuk dicetak.');
     return;
   }
   openQrStickers(ids);
+});
+
+async function downloadQrStickersPng(assetIds) {
+  const items = state.assets.filter((a) => assetIds.includes(a.id));
+  if (items.length === 0) {
+    showToast('Tidak ada barang untuk didownload.');
+    return;
+  }
+
+  // Render high-res canvas: 1000x300 px per sticker (rasio 10x3 cm), 2 kolom per baris
+  const stW = 1000;
+  const stH = 300;
+  const gap = 28;
+  const cols = items.length === 1 ? 1 : 2;
+  const rows = Math.ceil(items.length / cols);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = cols * stW + (cols + 1) * gap;
+  canvas.height = rows * stH + (rows + 1) * gap;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Load white Evoline logo
+  const logoImg = await new Promise((resolve) => {
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = () => resolve(null);
+    im.src = 'logo-evoline.png';
+  });
+
+  // Helper to generate QR canvas via QRCode
+  for (let i = 0; i < items.length; i++) {
+    const a = items[i];
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = gap + col * (stW + gap);
+    const y = gap + row * (stH + gap);
+
+    // Black card + yellow border & left stripe
+    ctx.fillStyle = '#111827';
+    ctx.fillRect(x, y, stW, stH);
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(x + 4, y + 4, stW - 8, stH - 8);
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(x, y, 36, stH);
+
+    // White QR box
+    const qrBoxSize = 230;
+    const qrX = x + 58;
+    const qrY = y + 35;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(qrX, qrY, qrBoxSize, qrBoxSize);
+
+    if (typeof QRCode !== 'undefined') {
+      const tmp = document.createElement('div');
+      new QRCode(tmp, { text: `${a.id} | ${a.name} (${a.moduleInfo || '1/1'})`, width: 206, height: 206, correctLevel: QRCode.CorrectLevel.M });
+      const qrCanvas = tmp.querySelector('canvas');
+      if (qrCanvas) ctx.drawImage(qrCanvas, qrX + 12, qrY + 12, 206, 206);
+    }
+
+    // Text & Logo
+    const tx = qrX + qrBoxSize + 30;
+    if (logoImg) {
+      const lh = 34;
+      const lw = (logoImg.width / logoImg.height) * lh;
+      ctx.drawImage(logoImg, tx, y + 40, lw, lh);
+    }
+
+    // Modul badge
+    const modTxt = `Modul ${a.moduleInfo || '1/1'}`;
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(x + stW - 185, y + 38, 155, 38);
+    ctx.fillStyle = '#111827';
+    ctx.font = 'bold 21px Arial, sans-serif';
+    ctx.fillText(modTxt, x + stW - 172, y + 64);
+
+    // Asset ID
+    ctx.fillStyle = '#facc15';
+    ctx.font = '900 38px Arial, sans-serif';
+    ctx.fillText(a.id, tx, y + 145);
+
+    // Asset Name
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 26px Arial, sans-serif';
+    ctx.fillText(a.name.slice(0, 34), tx, y + 205);
+  }
+
+  const link = document.createElement('a');
+  link.download = `evoline-qr-stiker-${items.length}item.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast(`Berhasil download ${items.length} stiker QR (.PNG)!`);
+}
+
+document.getElementById('btn-download-qr-png')?.addEventListener('click', () => {
+  downloadQrStickersPng(getTargetQrAssetIds());
+});
+document.getElementById('btn-sticker-download-png')?.addEventListener('click', () => {
+  downloadQrStickersPng(currentStickerIds.length ? currentStickerIds : getTargetQrAssetIds());
 });
 
 document.getElementById('btn-sticker-close')?.addEventListener('click', () => {
