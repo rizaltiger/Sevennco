@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Connect | Seven&amp;Co</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#f5bd6a",
+            "error-container": "#ffdad6",
+            "tertiary-container": "#282a2a",
+            "outline": "#76777b",
+            "secondary-fixed": "#ffddb2",
+            "on-error": "#ffffff",
+            "inverse-primary": "#c7c6ca",
+            "surface-container": "#eeedf1",
+            "on-secondary-container": "#785002",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "background": "#faf9fd",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#1a1c1e",
+            "on-tertiary-container": "#909191",
+            "surface-dim": "#dad9dd",
+            "error": "#ba1a1a",
+            "surface-tint": "#5e5e61",
+            "on-tertiary-fixed-variant": "#454747",
+            "secondary": "#5757ed",
+            "primary-container": "#292a2d",
+            "on-secondary-fixed-variant": "#624000",
+            "on-secondary": "#ffffff",
+            "on-background": "#1a1c1e",
+            "surface-bright": "#faf9fd",
+            "primary-fixed": "#e3e2e6",
+            "surface-container-low": "#f4f3f7",
+            "primary-fixed-dim": "#c7c6ca",
+            "surface": "#faf9fd",
+            "primary": "#151618",
+            "on-secondary-fixed": "#291800",
+            "on-primary-fixed-variant": "#46474a",
+            "on-primary-container": "#919194",
+            "tertiary-fixed": "#e2e2e2",
+            "surface-container-high": "#e9e7eb",
+            "on-tertiary-fixed": "#1a1c1c",
+            "on-surface-variant": "#45474a",
+            "outline-variant": "#c6c6ca",
+            "inverse-on-surface": "#f1f0f4",
+            "on-primary-fixed": "#1a1c1e",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#fec572",
+            "tertiary": "#141616",
+            "surface-variant": "#e3e2e6",
+            "surface-container-highest": "#e3e2e6",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#2f3033",
+            "brand-blue": "#0047FF"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .connect-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(87, 87, 237, 0.1);
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body selection:bg-secondary/20">
+  <!-- TopNavBar (Replaced with Header from SCREEN_19) -->
+  <nav class="sticky top-0 w-full z-50 bg-white shadow-sm shadow-neutral-200/50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<img loading="lazy" alt="Seven&amp;Co" class="h-8 w-auto" src="logo/sevennco-logo-blue.png" style="">
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="index.html" style="">Home</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="service.html" style="">Services</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="portfolio.html" style="">Portfolio</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="news.html" style="">News</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="about.html" style="">About</a>
+                <a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="career.html" style="">Careers</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="contact.html" style="">Contact</a>
+</div>
+<a href="connect.html" class="bg-[#0047FF] text-white px-6 py-2.5 rounded-lg font-bold text-sm hover:opacity-90 active:scale-95 transition-all duration-200 flex items-center justify-center" style="">
+            Book Now
+        </a>
+</div>
+</nav>
+  <main class="pt-32 pb-24 min-h-screen flex flex-col items-center justify-start bg-surface-container-low">
+    <!-- Profile Section -->
+    <div class="flex flex-col items-center mb-12">
+      <div class="w-24 h-24 rounded-full overflow-hidden mb-6 ring-4 ring-white shadow-lg bg-white flex items-center justify-center p-2">
+        <img loading="lazy" alt="Seven&amp;Co" class="w-full h-full object-contain"
+          src="logo/sevennco-logo-blue.png"
+          style="">
+      </div>
+      <h1 class="font-headline text-3xl font-extrabold tracking-tight text-primary mb-2" style="">Seven&amp;Co</h1>
+      <p class="text-on-surface-variant font-medium text-sm" style="">Wonogiri | Yogyakarta </p> Event Organizer • Tour
+      Organizer
+    </div>
+    <!-- Links Container -->
+    <div class="w-full max-w-md px-6 space-y-4">
+      <!-- Link 1: WhatsApp -->
+      <a class="connect-pill flex items-center p-4 bg-surface-container-lowest rounded-xl transition-all duration-300 group"
+        href="https://wa.me/6281324345577" target="_blank" rel="noopener noreferrer" style="">
+        <div
+          class="w-12 h-12 flex items-center justify-center bg-secondary/10 rounded-lg text-secondary mr-4 transition-colors group-hover:bg-secondary group-hover:text-white">
+          <span class="material-symbols-outlined" data-icon="chat" style="">chat</span>
+        </div>
+        <div class="flex-1">
+          <span class="font-headline font-bold text-primary block" style="">WhatsApp</span>
+          <span class="text-xs text-on-surface-variant" style="">Chat with our consultants</span>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors"
+          style="">arrow_forward</span>
+      </a>
+      <!-- Link 2: Instagram -->
+      <a class="connect-pill flex items-center p-4 bg-surface-container-lowest rounded-xl transition-all duration-300 group"
+        href="https://instagram.com/seven.co.pro" target="_blank" rel="noopener noreferrer" style="">
+        <div
+          class="w-12 h-12 flex items-center justify-center bg-secondary/10 rounded-lg text-secondary mr-4 transition-colors group-hover:bg-secondary group-hover:text-white">
+          <span class="material-symbols-outlined" data-icon="photo_camera" style="">photo_camera</span>
+        </div>
+        <div class="flex-1">
+          <span class="font-headline font-bold text-primary block" style="">Instagram</span>
+          <span class="text-xs text-on-surface-variant" style="">Behind the scenes &amp; visual stories</span>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors"
+          style="">arrow_forward</span>
+      </a>
+      <!-- Link 3: TikTok -->
+      <a class="connect-pill flex items-center p-4 bg-surface-container-lowest rounded-xl transition-all duration-300 group"
+        href="https://www.tiktok.com/@seven.co.pro" target="_blank" rel="noopener noreferrer" style="">
+        <div
+          class="w-12 h-12 flex items-center justify-center bg-secondary/10 rounded-lg text-secondary mr-4 transition-colors group-hover:bg-secondary group-hover:text-white">
+          <span class="material-symbols-outlined" data-icon="movie" style="">movie</span>
+        </div>
+        <div class="flex-1">
+          <span class="font-headline font-bold text-primary block" style="">TikTok</span>
+          <span class="text-xs text-on-surface-variant" style="">Quick design tips &amp; trends</span>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors"
+          style="">arrow_forward</span>
+      </a>
+      <!-- Link 4: YouTube -->
+      <a class="connect-pill flex items-center p-4 bg-surface-container-lowest rounded-xl transition-all duration-300 group"
+        href="https://www.youtube.com/@seven.co.pro.eventorganizer" target="_blank" rel="noopener noreferrer" style="">
+        <div
+          class="w-12 h-12 flex items-center justify-center bg-secondary/10 rounded-lg text-secondary mr-4 transition-colors group-hover:bg-secondary group-hover:text-white">
+          <span class="material-symbols-outlined" data-icon="play_circle" style="">play_circle</span>
+        </div>
+        <div class="flex-1">
+          <span class="font-headline font-bold text-primary block" style="">YouTube</span>
+          <span class="text-xs text-on-surface-variant" style="">Case studies &amp; deep dives</span>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors"
+          style="">arrow_forward</span>
+      </a>
+      <!-- Link 5: Threads -->
+      <a class="connect-pill flex items-center p-4 bg-surface-container-lowest rounded-xl transition-all duration-300 group"
+        href="https://www.threads.com/@seven.co.pro" target="_blank" rel="noopener noreferrer" style="">
+        <div
+          class="w-12 h-12 flex items-center justify-center bg-secondary/10 rounded-lg text-secondary mr-4 transition-colors group-hover:bg-secondary group-hover:text-white">
+          <span class="material-symbols-outlined" data-icon="alternate_email" style="">alternate_email</span>
+        </div>
+        <div class="flex-1">
+          <span class="font-headline font-bold text-primary block" style="">Threads</span>
+          <span class="text-xs text-on-surface-variant" style="">Join the conversation</span>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors"
+          style="">arrow_forward</span>
+      </a>
+      <!-- Link 6: Facebook -->
+      <a class="connect-pill flex items-center p-4 bg-surface-container-lowest rounded-xl transition-all duration-300 group"
+        href="https://www.facebook.com/profile.php?id=61584859583324" target="_blank" rel="noopener noreferrer"
+        style="">
+        <div
+          class="w-12 h-12 flex items-center justify-center bg-secondary/10 rounded-lg text-secondary mr-4 transition-colors group-hover:bg-secondary group-hover:text-white">
+          <span class="material-symbols-outlined" data-icon="thumb_up" style="">thumb_up</span>
+        </div>
+        <div class="flex-1">
+          <span class="font-headline font-bold text-primary block" style="">Facebook</span>
+          <span class="text-xs text-on-surface-variant" style="">Connect with our community</span>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors"
+          style="">arrow_forward</span>
+      </a>
+    </div>
+    <!-- Featured Section -->
+    <div class="mt-16 w-full max-w-4xl px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-primary-container p-8 rounded-xl text-white relative overflow-hidden group">
+          <div class="relative z-10">
+            <h3 class="font-headline text-2xl font-bold mb-2" style="">Our Portfolio</h3>
+            <p class="text-on-primary-container text-sm mb-6" style="">Explore our curated collection of award-winning
+              digital experiences.</p>
+            <a class="inline-flex items-center text-sm font-bold text-secondary group-hover:translate-x-1 transition-transform"
+              href="https://drive.google.com/drive/u/1/folders/1ghDWQJvS0qSB9AWqQO1Qb84Zy2WVroeX" target="_blank" rel="noopener noreferrer" style="">
+              View Work <span class="material-symbols-outlined ml-2 text-sm" style="">north_east</span>
+            </a>
+          </div>
+          <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-secondary/10 rounded-full blur-3xl"></div>
+        </div>
+        <div class="bg-white p-8 rounded-xl border border-outline-variant/30 group">
+          <h3 class="font-headline text-2xl font-bold mb-2 text-primary" style="">Services</h3>
+          <p class="text-on-surface-variant text-sm mb-6" style="">From identity design to high-end development, we
+            build for the future.</p>
+          <a class="inline-flex items-center text-sm font-bold text-secondary group-hover:translate-x-1 transition-transform"
+            href="https://sevenco.pro/service.html" style="">
+            How we help <span class="material-symbols-outlined ml-2 text-sm" style="">north_east</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-neutral-50 py-12 border-t border-zinc-100">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col items-start gap-4">
+<img loading="lazy" alt="Seven&amp;Co" class="h-8 w-auto" src="logo/sevennco-logo-blue.png" style="">
+<p class="font-['Inter'] text-sm text-neutral-500" style="">© 2026 Seven&amp;Co. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</body>
+
+</html>

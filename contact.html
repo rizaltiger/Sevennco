@@ -1,0 +1,267 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#faf9fd",
+                        "surface-bright": "#faf9fd",
+                        "surface-tint": "#5e5e61",
+                        "primary-fixed-dim": "#c7c6ca",
+                        "inverse-surface": "#2f3033",
+                        "inverse-on-surface": "#f1f0f4",
+                        "tertiary-fixed": "#e2e2e2",
+                        "outline": "#76777b",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-surface-variant": "#45474a",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#ffddb2",
+                        "surface-container-high": "#e9e7eb",
+                        "tertiary-container": "#282a2a",
+                        "on-primary-fixed-variant": "#46474a",
+                        "tertiary": "#141616",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dad9dd",
+                        "on-primary-fixed": "#1a1c1e",
+                        "on-error-container": "#93000a",
+                        "secondary": "#805609",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#f5bd6a",
+                        "secondary-container": "#fec572",
+                        "on-secondary-container": "#785002",
+                        "surface-container-low": "#f4f3f7",
+                        "surface-container": "#eeedf1",
+                        "surface": "#faf9fd",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#291800",
+                        "on-surface": "#1a1c1e",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#292a2d",
+                        "on-tertiary-container": "#909191",
+                        "on-background": "#1a1c1e",
+                        "surface-variant": "#e3e2e6",
+                        "on-secondary-fixed-variant": "#624000",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e3e2e6",
+                        "outline-variant": "#c6c6ca",
+                        "primary-fixed": "#e3e2e6",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#919194",
+                        "inverse-primary": "#c7c6ca",
+                        "primary": "#151618",
+                        "brand-indigo": "#5757ed",
+                        "brand-blue": "#0047FF"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-effect { backdrop-filter: blur(12px); background-color: rgba(255, 255, 255, 0.8); }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface selection:bg-primary-container selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 bg-white shadow-sm shadow-neutral-200/50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<img loading="lazy" alt="Seven&amp;Co" class="h-8 w-auto" src="logo/sevennco-logo.png" style="">
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="index.html" style="">Home</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="service.html" style="">Services</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="portfolio.html" style="">Portfolio</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="news.html" style="">News</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="about.html" style="">About</a>
+                <a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="career.html" style="">Careers</a>
+<a class="text-[#0047FF] border-b-2 border-[#0047FF] pb-1 transition-colors text-sm font-medium tracking-wide" href="contact.html" style="">Contact</a>
+</div>
+<a href="connect.html" class="bg-[#0047FF] text-white px-6 py-2.5 rounded-lg font-bold text-sm hover:opacity-90 active:scale-95 transition-all duration-200 flex items-center justify-center" style="">
+            Book Now
+        </a>
+</div>
+</nav>
+<main class="pt-24 pb-32">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-6 mb-20">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div>
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-primary mb-6 leading-[1.1]" style="">
+                    Let's Curate Your <br> <span class="text-brand-indigo" style="">Next Event.</span>
+</h1>
+<p class="text-on-surface-variant text-lg max-w-md leading-relaxed mb-8" style="">
+                    Whether it's a private tour or a large-scale event, our dedicated team is here to bring your vision to life with precision and style.
+                </p>
+<div class="flex items-center gap-4">
+<div class="flex -space-x-3">
+<img loading="lazy" alt="" class="w-10 h-10 rounded-full border-2 border-background object-cover" data-alt="portrait of a smiling professional female event curator in a bright modern office" src="logo/foto/FIN02677.webp" style="">
+<img loading="lazy" alt="" class="w-10 h-10 rounded-full border-2 border-background object-cover" data-alt="portrait of a confident male tour guide in a professional setting" src="logo/foto/IMG_9662.webp" style="">
+<img loading="lazy" alt="" class="w-10 h-10 rounded-full border-2 border-background object-cover" data-alt="portrait of a professional female coordinator in a minimalist luxury environment" src="logo/foto/DSC00193.webp" style="">
+</div>
+<span class="text-sm font-semibold text-on-surface-variant" style="">Talk to our experts</span>
+</div>
+</div>
+<div class="relative rounded-xl overflow-hidden aspect-video lg:aspect-square bg-surface-container shadow-2xl">
+<img loading="lazy" class="w-full h-full object-cover" data-alt="a beautifully decorated luxury event space with elegant table settings and soft ambient lighting" src="logo/foto/IMG_9995.webp" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 p-6 glass-effect rounded-lg">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-brand-indigo mb-1" style="">Success Story</p>
+<p class="text-primary font-headline font-bold" style="">HUT SMA N 1 Wonogiri ke- 62</p>
+</div>
+<span class="material-symbols-outlined text-brand-indigo" style="">verified</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Connect With Us: Interactive Bento Grid -->
+<section class="max-w-7xl mx-auto px-6 mb-24">
+<h2 class="font-headline text-3xl font-bold mb-10" style="">Connect With Us</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+<!-- Instagram -->
+<a class="group flex flex-col items-center justify-center p-8 bg-surface-container-lowest rounded-xl hover:bg-brand-indigo transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl shadow-black/5" href="https://instagram.com/seven.co.pro" target="_blank" style="">
+<span class="material-symbols-outlined text-4xl mb-4 text-brand-indigo group-hover:text-white transition-colors" data-icon="photo_camera" style="">photo_camera</span>
+<span class="font-headline font-bold text-sm tracking-tight group-hover:text-white transition-colors" style="">Instagram</span>
+</a>
+<!-- TikTok -->
+<a class="group flex flex-col items-center justify-center p-8 bg-surface-container-lowest rounded-xl hover:bg-brand-indigo transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl shadow-black/5" href="https://www.tiktok.com/@seven.co.pro" target="_blank" style="">
+<span class="material-symbols-outlined text-4xl mb-4 text-brand-indigo group-hover:text-white transition-colors" data-icon="play_circle" style="">play_circle</span>
+<span class="font-headline font-bold text-sm tracking-tight group-hover:text-white transition-colors" style="">TikTok</span>
+</a>
+<!-- YouTube -->
+<a class="group flex flex-col items-center justify-center p-8 bg-surface-container-lowest rounded-xl hover:bg-brand-indigo transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl shadow-black/5" href="https://www.youtube.com/@seven.co.pro.eventorganizer" target="_blank" style="">
+<span class="material-symbols-outlined text-4xl mb-4 text-brand-indigo group-hover:text-white transition-colors" data-icon="movie" style="">movie</span>
+<span class="font-headline font-bold text-sm tracking-tight group-hover:text-white transition-colors" style="">YouTube</span>
+</a>
+<!-- Threads -->
+<a class="group flex flex-col items-center justify-center p-8 bg-surface-container-lowest rounded-xl hover:bg-brand-indigo transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl shadow-black/5" href="https://www.threads.com/@seven.co.pro" target="_blank" style="">
+<span class="material-symbols-outlined text-4xl mb-4 text-brand-indigo group-hover:text-white transition-colors" data-icon="alternate_email" style="">alternate_email</span>
+<span class="font-headline font-bold text-sm tracking-tight group-hover:text-white transition-colors" style="">Threads</span>
+</a>
+<!-- WhatsApp -->
+<a class="group flex flex-col items-center justify-center p-8 bg-surface-container-lowest rounded-xl hover:bg-brand-indigo transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl shadow-black/5 col-span-2 md:col-span-1" href="https://wa.me/6281324345577" target="_blank" style="">
+<span class="material-symbols-outlined text-4xl mb-4 text-brand-indigo group-hover:text-white transition-colors" data-icon="chat_bubble" style="">chat_bubble</span>
+<span class="font-headline font-bold text-sm tracking-tight group-hover:text-white transition-colors" style="">WhatsApp</span>
+</a>
+</div>
+</section>
+<!-- Contact Form & Details -->
+<section class="max-w-7xl mx-auto px-6 mb-24">
+<div class="bg-surface-container-low rounded-xl overflow-hidden grid lg:grid-cols-2">
+<div class="p-8 md:p-12">
+<div class="mb-10">
+<h3 class="font-headline text-2xl font-bold mb-4" style="">Send a Message</h3>
+<p class="text-on-surface-variant" style="">Complete the form below and our curation team will contact you within 24 hours.</p>
+</div>
+<form class="space-y-6" onsubmit="sendEmail(event)">
+<div class="grid md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant" style="">Full Name</label>
+<input id="curate-name" class="w-full bg-surface-container-lowest border-none border-b-2 border-outline-variant focus:border-[#0047FF] focus:ring-0 px-4 py-3 rounded-lg transition-all" placeholder="John Doe" type="text" required>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant" style="">Email Address</label>
+<input id="curate-email" class="w-full bg-surface-container-lowest border-none border-b-2 border-outline-variant focus:border-[#0047FF] focus:ring-0 px-4 py-3 rounded-lg transition-all" placeholder="john@example.com" type="email" required>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant" style="">Event Type</label>
+<select id="curate-event" class="w-full bg-surface-container-lowest border-none border-b-2 border-outline-variant focus:border-[#0047FF] focus:ring-0 px-4 py-3 rounded-lg transition-all appearance-none cursor-pointer">
+<option>Event Organizer (Concert)</option>
+<option>MICE</option>
+<option>Corporate Gathering</option>
+<option>Tour Organizer</option>
+<option>Event Production</option>
+<option>Artist Handling</option>
+<option>Others</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant" style="">Message</label>
+<textarea id="curate-message" class="w-full bg-surface-container-lowest border-none border-b-2 border-outline-variant focus:border-[#0047FF] focus:ring-0 px-4 py-3 rounded-lg transition-all" placeholder="How can we help you create something extraordinary?" rows="4" required></textarea>
+</div>
+<button type="submit" class="w-full bg-primary text-white font-headline font-bold py-4 rounded-lg hover:bg-[#0047FF] transition-colors flex items-center justify-center gap-2" style="">
+                        Curate My Event
+                        <span class="material-symbols-outlined text-sm" style="">arrow_forward</span>
+</button>
+</form>
+
+<script>
+function sendEmail(e) {
+    e.preventDefault();
+    const name = document.getElementById('curate-name').value;
+    const email = document.getElementById('curate-email').value;
+    const eventType = document.getElementById('curate-event').value;
+    const message = document.getElementById('curate-message').value;
+
+    const subject = encodeURIComponent(`Event Inquiry: ${eventType} from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nEvent Type: ${eventType}\n\nMessage:\n${message}`);
+
+    window.location.href = `mailto:marketing@sevenco.pro?subject=${subject}&body=${body}`;
+}
+</script>
+</div>
+<div class="relative h-[400px] lg:h-auto bg-surface-container-highest flex flex-col">
+<div class="flex-grow relative min-h-[300px]">
+<iframe allowfullscreen="" class="absolute inset-0 w-full h-full grayscale hover:grayscale-0 transition-all duration-500 border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-7.8155659,110.9360783&t=&z=15&ie=UTF8&iwloc=&output=embed">
+</iframe>
+</div>
+<div class="p-8 relative z-10">
+<div class="glass-effect p-8 rounded-xl w-full">
+<h4 class="font-headline font-bold text-xl mb-6" style="">Our Studio</h4>
+<div class="space-y-4">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-brand-indigo" style="">location_on</span>
+<p class="text-sm leading-relaxed" style="">Jl. Pudak 1, Pokoh, Wonoboyo<br>Wonogiri 57615</p>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-brand-indigo" style="">mail</span>
+<p class="text-sm" style="">sapta.adinatasakti@gmail.com</p>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-brand-indigo" style="">call</span>
+<p class="text-sm" style="">+62 813 2434 5577</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-neutral-50 py-12 border-t border-zinc-100">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col items-start gap-4">
+<img loading="lazy" alt="Seven&amp;Co" class="h-8 w-auto" src="logo/sevennco-logo.png" style="">
+<p class="font-['Inter'] text-sm text-neutral-500" style="">© 2026 Seven&amp;Co. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</body></html>

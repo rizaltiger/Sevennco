@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop OSIS - Seven&Co</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ws-bg: #133774;
+            --ws-yellow: #F3A712;
+            --ws-white: #FFFFFF;
+            --ws-text: #F8F9FA;
+        }
+
+        body {
+            background-color: var(--ws-bg);
+            color: var(--ws-text);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .checkerboard {
+            width: 100%;
+            height: 40px;
+            background-image: 
+                linear-gradient(45deg, var(--ws-yellow) 25%, transparent 25%), 
+                linear-gradient(-45deg, var(--ws-yellow) 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, var(--ws-yellow) 75%), 
+                linear-gradient(-45deg, transparent 75%, var(--ws-yellow) 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+            background-color: var(--ws-white);
+        }
+
+        .header-bar {
+            background: var(--ws-yellow);
+            color: var(--ws-white);
+            text-align: center;
+            padding: 10px 0;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 1.2rem;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+        }
+
+        .hero-workshop {
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Stars / Sparkles background decorations */
+        .hero-workshop::before, .hero-workshop::after {
+            content: '\2728';
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.3;
+            color: var(--ws-yellow);
+        }
+        .hero-workshop::before { top: 20%; left: 10%; }
+        .hero-workshop::after { top: 40%; right: 10%; }
+
+        .title-3d {
+            font-family: 'Paytone One', sans-serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            color: var(--ws-yellow);
+            text-transform: uppercase;
+            margin: 0;
+            line-height: 1;
+            text-shadow: 
+                -2px -2px 0 #000,  
+                 2px -2px 0 #000,
+                -2px  2px 0 #000,
+                 2px  2px 0 #000,
+                 4px  4px 0 #000,
+                 6px  6px 0 #000,
+                 8px  8px 0 #000,
+                 10px 10px 0 #000;
+            transform: rotate(-3deg);
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 900;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto 60px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--ws-yellow);
+            border-radius: 20px;
+            padding: 20px 30px;
+            text-align: left;
+            flex: 1;
+            min-width: 250px;
+            backdrop-filter: blur(5px);
+        }
+        .info-card h4 {
+            color: var(--ws-yellow);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .speaker-box {
+            background: var(--ws-yellow);
+            color: var(--c-black);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            border: 3px solid #000;
+            transform: rotate(-1deg);
+        }
+        .speaker-box span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 400;
+        }
+
+        /* Form Styling */
+        .form-section {
+            background: var(--ws-white);
+            color: var(--c-black);
+            padding: 80px 20px;
+            border-top: 10px solid var(--ws-yellow);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--ws-bg);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 20px 20px 0px var(--ws-yellow);
+            border: 4px solid #000;
+        }
+
+        .form-container h2 {
+            color: var(--ws-white);
+            font-family: 'Paytone One', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group label {
+            color: var(--ws-yellow);
+            font-weight: 700;
+        }
+        .form-control {
+            border: 2px solid var(--ws-yellow);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .participant-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--ws-yellow);
+            color: var(--c-black);
+            font-family: 'Paytone One', sans-serif;
+            font-size: 1.5rem;
+            padding: 15px;
+            border: 3px solid #000;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+        .btn-submit:hover {
+            transform: scale(1.02);
+        }
+
+    </style>
+    <link rel="icon" type="image/png" href="/favicon.png?v=2">
+    <link rel="shortcut icon" href="/favicon.png?v=2">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
+</head>
+<body>
+
+    <!-- NAVBAR (Linked back to main site) -->
+    <nav class="navbar-brutal" style="background: var(--ws-bg); border-bottom: 2px solid rgba(255,255,255,0.1);">
+        <a href="index.html" class="logo" style="color: var(--ws-white);">SEVEN<span style="color: var(--ws-yellow);">&</span>CO.</a>
+        <div class="nav-links">
+            <a href="index.html" style="color: var(--ws-white);">Kembali ke Beranda</a>
+        </div>
+    </nav>
+
+    <!-- Top Pattern -->
+    <div class="header-bar">The Art of Show Management</div>
+    <div class="checkerboard"></div>
+
+    <!-- HERO -->
+    <section class="hero-workshop">
+        <h1 class="title-3d">WORKSHOP</h1>
+        <p class="subtitle">"Workshop Ekonomi Kreatif : Menyelami Manajemen Panggung Konser dan Tata Kelola Pameran"</p>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <h4><i class="fas fa-calendar-alt"></i> Pelaksanaan</h4>
+                <p style="font-size: 1.5rem; font-weight: 900; margin: 5px 0;">11 Agustus 2026</p>
+                <p>Pukul 07.45 WIB - Selesai</p>
+                <hr style="border-color: rgba(255,255,255,0.2); margin: 15px 0;">
+                <h4><i class="fas fa-map-marker-alt"></i> Lokasi</h4>
+                <p><strong>Gedung MPP Nyawiji Wonogiri</strong><br>Lantai 2</p>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-users"></i> Pembicara</h4>
+                <div class="speaker-box">
+                    Jangkung Putra Pangestu, S.Pd., M.Sn.
+                    <span>Dosen Tata Kelola Seni, ISI Yogyakarta</span>
+                </div>
+                <div class="speaker-box">
+                    Reza Ginandha Sakti, S.Pd., M.Sn.
+                    <span>Dosen Pendidikan Musik, ISI Yogyakarta</span>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4><i class="fas fa-star"></i> Benefit :</h4>
+                <ul style="padding-left: 20px; line-height: 1.6;">
+                    <li>Makan Siang</li>
+                    <li>Kaos Eksklusif bagi 10 peserta ter-aktif</li>
+                    <li>Insight Eksklusif & Relasi Baru</li>
+                    <li>Games Menarik</li>
+                </ul>
+                <p style="margin-top: 15px; font-size: 0.95rem; font-weight: bold; color: var(--ws-yellow);">Dan Keseruan lainnya!</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 50px;">
+            <img src="/flyer.jpg?v=3" alt="Workshop Flyer" style="width: 100%; max-width: 600px; border-radius: 20px; border: 4px solid var(--ws-yellow); box-shadow: 10px 10px 0px rgba(0,0,0,0.5); margin-bottom: 40px;">
+            <br>
+            <a href="register.html" class="btn-submit" style="display: inline-block; max-width: 400px; text-decoration: none;">DAFTAR SEKARANG!</a>
+        </div>
+    </section>
+
+
+
+    <footer style="background: var(--c-black); padding: 40px 0; text-align: center; color: var(--ws-white);">
+        <img src="/logo_sportainment.png" alt="Seven&Co Event & Tour Organizer" style="max-width: 250px;">
+    </footer>
+
+
+</body>
+</html>

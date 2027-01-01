@@ -1,0 +1,472 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Montserrat:wght@500;700;900&family=Roboto:wght@300;400;500;700;900&display=swap');
+
+:root {
+  /* Hybrid Palette */
+  --c-blue-dark: #172A5A; /* Dark Navy */
+  --c-blue-vivid: #1A448A; /* Vivid Blue */
+  --c-neon-lime: #DDE618; /* High Contrast Accent */
+  --c-light-blue: #D6E4F0;
+  --c-white: #FFFFFF;
+  --c-black: #050A15;
+  --c-bg: #F9FBFC;
+  --c-text: #4A4A4A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Roboto', sans-serif;
+    color: var(--c-text);
+    background-color: var(--c-bg);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-center { text-align: center; }
+
+/* -------------------------------------
+   1. BRUTALIST HERO & NAVBAR (V2 Style)
+   ------------------------------------- */
+
+.navbar-brutal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    height: 100px;
+    box-sizing: border-box;
+    border-bottom: 4px solid var(--c-black);
+    background: var(--c-white);
+    position: fixed; /* Fixed so it doesn't take up document flow height */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar-brutal .logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--c-blue-dark);
+}
+
+.navbar-brutal .nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar-brutal .nav-links a {
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.navbar-brutal .nav-links a:hover {
+    background: var(--c-neon-lime);
+    color: var(--c-black);
+    border: 2px solid var(--c-black);
+}
+
+/* Brutalist Button */
+.btn-brutal {
+    display: inline-block;
+    padding: 14px 36px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--c-white);
+    background: var(--c-blue-vivid);
+    border: 4px solid var(--c-black);
+    box-shadow: 6px 6px 0px var(--c-black);
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.btn-brutal:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0px var(--c-black);
+    background: var(--c-neon-lime);
+    color: var(--c-black);
+}
+
+.btn-brutal:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0px 0px 0px var(--c-black);
+}
+
+/* Hero Section (Fits 1 screen exactly) */
+.hero-brutal {
+    height: 100vh; /* Exactly 1 screen height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 20px; /* Padding top to account for fixed navbar */
+    background: url('footer-bg.png') center/cover;
+    position: relative;
+    border-bottom: 4px solid var(--c-black);
+}
+
+.hero-brutal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #F4F4F4;
+    opacity: 0.95;
+    z-index: 0;
+}
+
+.hero-brutal-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-date-box {
+    background: var(--c-blue-dark);
+    color: var(--c-neon-lime);
+    display: inline-block;
+    padding: 8px 16px;
+    font-weight: 900;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    border: 4px solid var(--c-black);
+    transform: rotate(-3deg);
+    margin-bottom: 15px;
+    box-shadow: 4px 4px 0px var(--c-black);
+}
+
+.text-huge {
+    /* Responsive sizing so it never cuts off. max 6.5rem on large screens, scales down on small */
+    font-size: clamp(2.5rem, 8vw, 6.5rem);
+    font-weight: 900;
+    color: var(--c-blue-dark);
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.text-stroke-white {
+    color: var(--c-white);
+    -webkit-text-stroke: clamp(1px, 0.4vw, 3px) var(--c-black);
+}
+
+/* Marquee Tape Brutalist */
+.marquee-wrapper {
+    background: var(--c-neon-lime);
+    color: var(--c-black);
+    border-bottom: 4px solid var(--c-black);
+    padding: 12px 0;
+    overflow: hidden;
+    display: flex;
+    white-space: nowrap;
+}
+
+.marquee-content {
+    font-size: 1.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); } 
+}
+
+
+/* -------------------------------------
+   2. FRESH & DYNAMIC (V3 Style)
+   ------------------------------------- */
+
+.section-v3 {
+    padding: 80px 0;
+}
+
+.section-title-v3 {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--c-blue-dark);
+    text-align: center;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.text-outline-dark {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--c-blue-dark);
+    text-shadow: none;
+}
+
+/* Pill Buttons for Content Sections */
+.btn-pill-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 30px;
+    background-color: var(--c-blue-dark);
+    color: var(--c-white);
+    border: 2px solid var(--c-blue-dark);
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-pill-dark:hover {
+    background-color: transparent;
+    color: var(--c-blue-dark);
+    transform: translateY(-3px);
+}
+
+/* Overlapping Misi Section */
+.misi-overlap {
+    background: var(--c-white);
+    border-radius: 40px;
+    padding: 50px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-top: 40px;
+    position: relative;
+    z-index: 10;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.misi-content {
+    flex: 1;
+}
+
+.misi-image {
+    flex: 1;
+    height: 300px;
+    border-radius: 30px;
+    background: url('futsal-misi.jpg') center/cover;
+}
+
+/* Rounded Cards Grid */
+.card-grid-v3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.card-v3 {
+    background: var(--c-white);
+    border-radius: 30px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(23, 42, 90, 0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border: 1px solid rgba(0,0,0,0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-v3::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--c-blue-vivid);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    transform-origin: left;
+}
+
+.card-v3:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(23, 42, 90, 0.1);
+}
+
+.card-v3:hover::before {
+    transform: scaleX(1);
+}
+
+.card-icon-v3 {
+    width: 80px;
+    height: 80px;
+    background: var(--c-light-blue);
+    color: var(--c-blue-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 25px;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.card-v3:hover .card-icon-v3 {
+    background: var(--c-blue-dark);
+    color: var(--c-white);
+}
+
+.card-v3 h3 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+    color: var(--c-blue-dark);
+}
+
+/* Jadwal Floating Elements */
+.badge-floating {
+    display: inline-block;
+    background: rgba(23, 42, 90, 0.05);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    border: 1px solid var(--c-blue-dark);
+    color: var(--c-blue-dark);
+}
+
+.jadwal-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.jadwal-item {
+    background: var(--c-bg);
+    padding: 35px;
+    border-radius: 30px;
+    width: 100%;
+    max-width: 320px;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.jadwal-item.highlight {
+    background: var(--c-blue-dark);
+    color: var(--c-white);
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(23, 42, 90, 0.15);
+}
+
+.jadwal-item h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--c-blue-vivid);
+    font-weight: 900;
+}
+
+.jadwal-item.highlight h3 {
+    color: var(--c-neon-lime);
+}
+
+.jadwal-divider {
+    width: 50px;
+    height: 3px;
+    background: var(--c-blue-dark);
+    margin: 0 auto 15px;
+}
+
+.jadwal-item.highlight .jadwal-divider {
+    background: var(--c-white);
+}
+
+
+/* -------------------------------------
+   3. FOOTER (Mangkunegaran Style / V1)
+   ------------------------------------- */
+
+footer {
+    background-color: var(--c-blue-dark);
+    background-image: url('footer-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: overlay;
+    color: var(--c-white);
+    padding: 60px 0 30px;
+    text-align: center;
+    position: relative;
+    border-top: 4px solid var(--c-blue-vivid);
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(23, 42, 90, 0.9);
+    z-index: 1;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--c-white);
+}
+
+.footer-logo span {
+    color: var(--c-neon-lime);
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.social-links a {
+    color: var(--c-white);
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--c-neon-lime);
+}
+
+/* Responsive Rules */
+@media (max-width: 768px) {
+    .navbar-brutal .nav-links { display: none; }
+    .hero-brutal { padding-top: 100px; }
+    .text-huge { font-size: clamp(2rem, 10vw, 3.5rem); }
+    .misi-overlap { flex-direction: column; padding: 30px; gap: 20px; border-radius: 20px; }
+    .misi-image { width: 100%; height: 200px; }
+    .jadwal-item.highlight { transform: scale(1); }
+}

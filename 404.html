@@ -1,0 +1,200 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#151618",
+                        "on-primary-container": "#919194",
+                        "inverse-primary": "#c7c6ca",
+                        "outline-variant": "#c6c6ca",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#e3e2e6",
+                        "on-secondary-fixed-variant": "#624000",
+                        "surface-container-highest": "#e3e2e6",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#909191",
+                        "on-background": "#1a1c1e",
+                        "surface-variant": "#e3e2e6",
+                        "on-surface": "#1a1c1e",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#291800",
+                        "primary-container": "#292a2d",
+                        "surface-container-low": "#f4f3f7",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eeedf1",
+                        "surface": "#faf9fd",
+                        "on-secondary-container": "#785002",
+                        "secondary-fixed-dim": "#f5bd6a",
+                        "secondary-container": "#fec572",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#805609",
+                        "surface-dim": "#dad9dd",
+                        "tertiary": "#141616",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#1a1c1e",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#46474a",
+                        "surface-container-high": "#e9e7eb",
+                        "secondary-fixed": "#ffddb2",
+                        "tertiary-container": "#282a2a",
+                        "on-surface-variant": "#45474a",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "tertiary-fixed": "#e2e2e2",
+                        "outline": "#76777b",
+                        "primary-fixed-dim": "#c7c6ca",
+                        "inverse-surface": "#2f3033",
+                        "inverse-on-surface": "#f1f0f4",
+                        "surface-bright": "#faf9fd",
+                        "background": "#faf9fd",
+                        "surface-tint": "#5e5e61",
+                        "brand-blue": "#0047FF"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-shadow-sm {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .bg-mesh {
+            background-color: #faf9fd;
+            background-image: radial-gradient(at 0% 0%, hsla(240, 80%, 95%, 1) 0, transparent 50%),
+                              radial-gradient(at 100% 0%, hsla(250, 80%, 95%, 1) 0, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(240, 80%, 98%, 1) 0, transparent 50%),
+                              radial-gradient(at 0% 100%, hsla(260, 80%, 96%, 1) 0, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar Shell (Updated to match SCREEN_19) -->
+<nav class="sticky top-0 w-full z-50 bg-white shadow-sm shadow-neutral-200/50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<img loading="lazy" alt="Seven&amp;Co" class="h-8 w-auto" src="logo/sevennco-logo.png" style="">
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="index.html" style="">Home</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="service.html" style="">Services</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="portfolio.html" style="">Portfolio</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="news.html" style="">News</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="about.html" style="">About</a>
+                <a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="career.html" style="">Careers</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="contact.html" style="">Contact</a>
+</div>
+<a href="connect.html" class="bg-[#0047FF] text-white px-6 py-2.5 rounded-lg font-bold text-sm hover:opacity-90 active:scale-95 transition-all duration-200 flex items-center justify-center" style="">
+            Book Now
+        </a>
+</div>
+</nav>
+<!-- Main Canvas: 404 Experience (Unchanged) -->
+<main class="flex-grow flex flex-col items-center justify-center relative overflow-hidden bg-mesh">
+<!-- Background Decorative Element (Abstract 3D Visual) -->
+<div class="absolute inset-0 z-0 opacity-40 pointer-events-none">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-br from-[#5757ed]/20 to-transparent rounded-full blur-[120px]"></div>
+</div>
+<section class="relative z-10 w-full max-w-7xl px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Content: High Impact Typography -->
+<div class="lg:col-span-6 space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-[#5757ed] font-bold text-xs tracking-widest uppercase" style="">
+                    Error Code: 404
+                </div>
+<h1 class="text-7xl md:text-9xl font-headline font-extrabold tracking-tighter text-primary leading-none" style="">
+                    404
+                </h1>
+<div class="space-y-4 max-w-lg">
+<h2 class="text-3xl md:text-4xl font-headline font-bold text-primary leading-tight" style="">
+                        It seems you've taken an unexpected detour.
+                    </h2>
+<p class="text-lg text-on-surface-variant font-medium" style="">
+                        The event you're looking for has moved to a new venue or the path has been curated out of existence. Let's get you back to the main stage.
+                    </p>
+</div>
+<div class="pt-4 flex flex-wrap gap-4">
+<a class="px-8 py-4 bg-[#5757ed] text-white font-headline font-bold rounded-lg shadow-xl shadow-[#5757ed]/20 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3" href="/" style="">
+                        Return Home
+                        <span class="material-symbols-outlined text-base" style="">arrow_forward</span>
+</a>
+<a class="px-8 py-4 bg-surface-container-lowest text-primary font-headline font-bold rounded-lg border border-outline-variant/15 hover:bg-surface-container-low transition-colors" href="#" style="">
+                        View Journal
+                    </a>
+</div>
+</div>
+<!-- Right Content: Asymmetric Bento Style Grid with Evocative Imagery -->
+<div class="lg:col-span-6 grid grid-cols-6 grid-rows-6 gap-4 h-[500px] md:h-[600px]">
+<!-- Main Focus Image -->
+<div class="col-span-4 row-span-4 bg-surface-container rounded-xl overflow-hidden shadow-2xl relative group">
+<img loading="lazy" alt="Abstract art installation" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" data-alt="Modern minimalist architectural staircase spiraling upwards into bright white light with soft shadows and sharp angles" src="logo/foto/FIN09992.webp" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+</div>
+<!-- Secondary Contextual Images -->
+<div class="col-span-2 row-span-3 bg-surface-container rounded-xl overflow-hidden shadow-lg">
+<img loading="lazy" alt="Blurred concert lights" class="w-full h-full object-cover" data-alt="Cinematic wide shot of a misty mountain road winding through dark pine forests at twilight with ethereal atmosphere" src="logo/foto/ADK02129.webp" style="">
+</div>
+<div class="col-span-2 row-span-3 bg-[#5757ed] rounded-xl flex flex-col items-center justify-center p-6 text-white text-center shadow-lg">
+<span class="material-symbols-outlined text-4xl mb-2" data-weight="fill" style="">explore</span>
+<span class="font-headline font-bold text-sm tracking-tight" style="">Explore curated tours</span>
+</div>
+<div class="col-span-4 row-span-2 bg-white rounded-xl shadow-lg flex items-center px-8 border border-outline-variant/10">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-[#5757ed] uppercase tracking-widest mb-1" style="">Status</span>
+<span class="text-xl font-headline font-bold text-primary" style="">Venue is currently offline</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Suggestions -->
+<section class="w-full max-w-7xl px-8 pb-24 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-8 bg-surface-container-lowest rounded-xl border border-outline-variant/10 hover:border-[#5757ed]/30 transition-colors group cursor-pointer">
+<span class="material-symbols-outlined text-[#5757ed] mb-4 text-3xl" style="">map</span>
+<h3 class="font-headline font-bold text-lg mb-2 group-hover:text-[#5757ed] transition-colors" style="">Our Latest Tours</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed" style="">Discover curated journeys designed for the modern soul across Europe and Asia.</p>
+</div>
+<div class="p-8 bg-surface-container-lowest rounded-xl border border-outline-variant/10 hover:border-[#5757ed]/30 transition-colors group cursor-pointer">
+<span class="material-symbols-outlined text-[#5757ed] mb-4 text-3xl" style="">event_upcoming</span>
+<h3 class="font-headline font-bold text-lg mb-2 group-hover:text-[#5757ed] transition-colors" style="">Upcoming Events</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed" style="">Exclusive access to art galleries, pop-up dinners, and underground acoustic sets.</p>
+</div>
+<div class="p-8 bg-surface-container-lowest rounded-xl border border-outline-variant/10 hover:border-[#5757ed]/30 transition-colors group cursor-pointer">
+<span class="material-symbols-outlined text-[#5757ed] mb-4 text-3xl" style="">article</span>
+<h3 class="font-headline font-bold text-lg mb-2 group-hover:text-[#5757ed] transition-colors" style="">The Journal</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed" style="">Read about travel philosophy, cultural trends, and interviews with visionaries.</p>
+</div>
+</section>
+</main>
+<!-- Footer Shell (Updated to match SCREEN_19) -->
+<footer class="bg-neutral-50 py-12 border-t border-zinc-100">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col items-start gap-4">
+<img loading="lazy" alt="Seven&amp;Co" class="h-8 w-auto" src="logo/sevennco-logo.png" style="">
+<p class="font-['Inter'] text-sm text-neutral-500" style="">© 2026 Seven&amp;Co. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</body></html>

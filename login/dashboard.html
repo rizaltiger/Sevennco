@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard Great Team Center — Akses kalkulator RAB dan laporan harian kinerja se7en&co.">
+    <title>Dashboard — Great Team Center</title>
+    <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+    <div class="page-bg"></div>
+
+    <div class="dashboard-wrapper">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <a href="dashboard.html" class="nav-brand">
+                <img src="great team.png" alt="se7en&co logo">
+                <div class="nav-brand-text">
+                    <span class="nav-brand-title">Great Team Center</span>
+                    <span class="nav-brand-sub">SE7EN&CO</span>
+                </div>
+            </a>
+
+            <div class="nav-right">
+                <div class="nav-user">
+                    <div class="nav-avatar" id="user-avatar">U</div>
+                    <span class="nav-username" id="nav-username">User</span>
+                </div>
+                <button class="btn-logout" id="change-pass-btn" style="background-color: var(--primary-light); color: var(--primary);">Ganti Password</button>
+                <button class="btn-logout" id="logout">Log Out</button>
+            </div>
+        </nav>
+
+        <!-- Change Password Modal -->
+        <div id="changePassModal" class="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999; justify-content:center; align-items:center;">
+            <div class="modal-content" style="background:white; padding:30px; border-radius:12px; width:100%; max-width:400px; box-shadow:0 10px 25px rgba(0,0,0,0.2);">
+                <h2 style="margin-bottom:20px; font-size:1.5rem; color:#1a1a1a;">Ganti Password</h2>
+                <div style="margin-bottom:15px;">
+                    <label style="display:block; margin-bottom:5px; font-size:0.9rem; color:#4b5563;">Password Lama</label>
+                    <input type="password" id="old-pass" style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:6px;" required>
+                </div>
+                <div style="margin-bottom:15px;">
+                    <label style="display:block; margin-bottom:5px; font-size:0.9rem; color:#4b5563;">Password Baru</label>
+                    <input type="password" id="new-pass" style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:6px;" required>
+                </div>
+                <div style="margin-bottom:20px;">
+                    <label style="display:block; margin-bottom:5px; font-size:0.9rem; color:#4b5563;">Konfirmasi Password Baru</label>
+                    <input type="password" id="confirm-pass" style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:6px;" required>
+                </div>
+                <div id="pass-msg" style="margin-bottom:15px; font-size:0.9rem; color:#ef4444; display:none;"></div>
+                <div style="display:flex; justify-content:flex-end; gap:10px;">
+                    <button id="cancel-pass-btn" style="padding:10px 15px; background:transparent; border:1px solid #d1d5db; border-radius:6px; cursor:pointer;">Batal</button>
+                    <button id="save-pass-btn" style="padding:10px 15px; background:var(--primary); color:white; border:none; border-radius:6px; cursor:pointer;">Simpan Password</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Management Modal -->
+        <div id="userMgmtModal" class="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999; justify-content:center; align-items:center;">
+            <div class="modal-content" style="background:white; padding:30px; border-radius:12px; width:100%; max-width:500px; box-shadow:0 10px 25px rgba(0,0,0,0.2); max-height:90vh; overflow-y:auto;">
+                <h2 style="margin-bottom:20px; font-size:1.5rem; color:#1a1a1a;">Manajemen User</h2>
+                
+                <h3 style="font-size:1rem; margin-bottom:10px;">Tambah User Baru</h3>
+                <div style="margin-bottom:15px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <div>
+                        <label style="display:block; margin-bottom:5px; font-size:0.9rem; color:#4b5563;">Nama Lengkap</label>
+                        <input type="text" id="new-user-name" style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:6px;" required>
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:5px; font-size:0.9rem; color:#4b5563;">Email</label>
+                        <input type="email" id="new-user-email" style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:6px;" required>
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:5px; font-size:0.9rem; color:#4b5563;">Password</label>
+                        <input type="text" id="new-user-password" style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:6px;" required>
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:5px; font-size:0.9rem; color:#4b5563;">Divisi</label>
+                        <select id="new-user-divisi" style="width:100%; padding:8px; border:1px solid #d1d5db; border-radius:6px; font-size:0.9rem;" onchange="if(this.value==='Lainnya') { document.getElementById('new-user-divisi-lain').style.display='block'; } else { document.getElementById('new-user-divisi-lain').style.display='none'; }">
+                            <option value="Manajemen">Manajemen</option>
+                            <option value="Content Creator">Content Creator</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Affiliate">Affiliate</option>
+                            <option value="Staff Administrasi">Staff Administrasi</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Lainnya">Lainnya (Tulis sendiri...)</option>
+                        </select>
+                        <input type="text" id="new-user-divisi-lain" placeholder="Ketik nama divisi..." style="width:100%; padding:8px; margin-top:5px; border:1px solid #d1d5db; border-radius:6px; font-size:0.9rem; display:none;">
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:5px; font-size:0.9rem; color:#4b5563;">Role</label>
+                        <select id="new-user-role" style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:6px;">
+                            <option value="team">Team</option>
+                            <option value="management">Management</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="add-user-btn" onclick="addNewUser()" style="padding:10px 15px; background:var(--primary); color:#1a1a1a; border:none; border-radius:6px; cursor:pointer; width:100%; margin-bottom:20px; font-weight:bold;">➕ Tambah User</button>
+                <div id="add-user-msg" style="margin-bottom:15px; font-size:0.9rem; text-align:center;"></div>
+
+                <h3 style="font-size:1rem; margin-bottom:10px; border-top:1px solid #e5e7eb; padding-top:15px;">Daftar User</h3>
+                <div id="user-list" style="max-height:200px; overflow-y:auto; border:1px solid #e5e7eb; border-radius:6px; padding:10px;">
+                    <!-- User list will be populated here -->
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                    <button onclick="document.getElementById('userMgmtModal').style.display='none'" style="padding:10px 20px; background:#1a1a1a; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">Selesai</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="dashboard-inner">
+                <div class="dashboard-greeting">GREAT TEAM CENTER</div>
+                <h1 class="dashboard-title">Pilih Alat Kerja Anda</h1>
+                <p class="dashboard-subtitle">
+                    Selamat datang kembali! Pilih modul yang ingin Anda gunakan untuk memulai pekerjaan hari ini.
+                </p>
+
+                <div class="feature-cards">
+                    <!-- RAB Calculator Card -->
+                    <a href="rab-calculator/" class="feature-card" id="card-rab">
+                        <div class="card-icon rab">📊</div>
+                        <div class="card-title">Kalkulator RAB</div>
+                        <p class="card-desc">
+                            Hitung Rencana Anggaran Biaya proyek dengan cepat, akurat, dan terstruktur secara otomatis.
+                        </p>
+                        <span class="card-action">
+                            Buka Kalkulator <span class="arrow">→</span>
+                        </span>
+                    </a>
+
+                    <!-- Laporan Harian Card -->
+                    <a href="kinerja-sevenco/" class="feature-card" id="card-report">
+                        <div class="card-icon report">📋</div>
+                        <div class="card-title">Laporan Harian</div>
+                        <p class="card-desc">
+                            Isi dan pantau progres laporan harian pekerjaan serta kinerja tim Anda setiap hari.
+                        </p>
+                        <span class="card-action">
+                            Buka Laporan <span class="arrow">→</span>
+                        </span>
+                    </a>
+
+                    <!-- Kalender Agenda Card -->
+                    <a href="agenda/" class="feature-card" id="card-agenda">
+                        <div class="card-icon" style="background-color: var(--warning-light); color: var(--warning);">📅</div>
+                        <div class="card-title">Kalender Agenda</div>
+                        <p class="card-desc">
+                            Kelola jadwal event, agenda rapat, dan tugas tim dalam satu board kalender terpusat.
+                        </p>
+                        <span class="card-action">
+                            Buka Kalender <span class="arrow">→</span>
+                        </span>
+                    </a>
+
+                    <!-- Digital Asset Bank Card -->
+                    <a href="asset-bank/" class="feature-card" id="card-asset">
+                        <div class="card-icon" style="background-color: var(--primary-light); color: var(--primary);">📂</div>
+                        <div class="card-title">Digital Asset Bank</div>
+                        <p class="card-desc">
+                            Akses sentral untuk semua aset digital perusahaan (Logo, Proposal, Dokumen, dan Portfolio).
+                        </p>
+                        <span class="card-action">
+                            Buka Asset Bank <span class="arrow">→</span>
+                        </span>
+                    </a>
+
+                    <!-- Product Knowledge Card -->
+                    <a href="product-knowledge/" class="feature-card" id="card-knowledge">
+                        <div class="card-icon" style="background-color: #e0e7ff; color: #4338ca;">📖</div>
+                        <div class="card-title">Product Knowledge</div>
+                        <p class="card-desc">
+                            Kamus digital berisi istilah-istilah Event Management dan standar operasional tim.
+                        </p>
+                        <span class="card-action">
+                            Buka Kamus <span class="arrow">→</span>
+                        </span>
+                    </a>
+
+                    <!-- Database Sekolah Card -->
+                    <a href="https://docs.google.com/spreadsheets/d/1PuZv8BdL1h27sCkBNdi1vXn48FQKFQVv0PjMQdKLBTI/edit?usp=sharing" target="_blank" class="feature-card" id="card-database">
+                        <div class="card-icon" style="background-color: #dcfce7; color: #16a34a;">🏫</div>
+                        <div class="card-title">Database Sekolah</div>
+                        <p class="card-desc">
+                            Akses langsung ke pusat data sekolah untuk kebutuhan relasi, marketing, dan database event.
+                        </p>
+                        <span class="card-action">
+                            Buka Database <span class="arrow">→</span>
+                        </span>
+                    </a>
+                    <!-- Content Creator KPI & Laporan Harian Card (Karyawan) -->
+                    <a href="creator-kpi/" class="feature-card" id="card-creator-kpi">
+                        <div class="card-icon" style="background-color: #e0f2fe; color: #0284c7;">🎬</div>
+                        <div class="card-title">KPI Konten &amp; Laporan Harian</div>
+                        <p class="card-desc">
+                            Satu platform terpadu untuk tracking konten harian, kalender upload, pipeline Kanban, dan laporan harian kerja.
+                        </p>
+                        <span class="card-action">
+                            Buka Platform <span class="arrow">→</span>
+                        </span>
+                    </a>
+
+                    <!-- Manajemen User Card -->
+                    <a href="javascript:void(0)" onclick="openUserMgmtModal()" class="feature-card" id="card-usermgmt">
+                        <div class="card-icon" style="background-color: #fef08a; color: #a16207;">👥</div>
+                        <div class="card-title">Manajemen User</div>
+                        <p class="card-desc">
+                            Tambah user baru untuk akses portal aplikasi Great Team Center.
+                        </p>
+                        <span class="card-action">
+                            Buka Manajemen <span class="arrow">→</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            &copy; 2012 — 2026 <a href="#">se7en&co</a> &middot; Great Team Center
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/main.js?v=8"></script>
+</body>
+</html>

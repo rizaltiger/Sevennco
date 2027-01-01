@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard - Seven&Co Sportainment</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: var(--c-bg);
+            padding-top: 100px;
+        }
+        .dashboard-header {
+            background: var(--c-blue-dark);
+            color: var(--c-white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .data-table-wrapper {
+            background: var(--c-white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th, td {
+            padding: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        th {
+            background: var(--c-light-blue);
+            color: var(--c-blue-dark);
+            font-weight: 800;
+        }
+        .btn-sm {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            background: var(--c-blue-dark);
+            color: white;
+            transition: 0.2s;
+        }
+        .btn-sm:hover {
+            background: var(--c-blue-vivid);
+        }
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+        .photo-preview {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            object-fit: cover;
+        }
+        @media(max-width: 768px){
+            .modal-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            border-bottom: 4px solid var(--c-blue-dark);
+        }
+        .stat-card h3 { font-size: 2rem; margin: 0; color: var(--c-black); }
+        .stat-card p { margin: 5px 0 0 0; color: #666; font-size: 0.9rem; font-weight:bold; text-transform:uppercase; }
+        
+        .recap-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .recap-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .recap-box h3 { margin-top:0; color: var(--c-blue-dark); border-bottom:2px solid #eee; padding-bottom:10px;}
+        .recap-table { width: 100%; border-collapse: collapse; }
+        .recap-table th, .recap-table td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
+        .recap-table th { color: #666; }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .status-pending { background: #f39c12; color: white; }
+        .status-diterima { background: #27ae60; color: white; }
+        .status-ditolak { background: #e74c3c; color: white; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar-brutal" style="border-bottom: 4px solid var(--c-black);">
+        <a href="#" class="logo"><img src="logo_sportainment.png" alt="SEVEN&CO" style="height:75px;"></a>
+        <div class="nav-links">
+            <a href="https://sevenco.pro/sportainment/dashboard.html">Data Peserta</a>
+            <a href="#" class="active" style="color: var(--c-blue-dark);">Data Volunteer</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <header class="dashboard-header">
+        <h1 style="font-size: 2.5rem; text-transform: uppercase;">DATA VOLUNTEER</h1>
+        <p style="font-size: 1.1rem; opacity: 0.8; margin-top: 10px;">Monitoring Pendaftaran Open Recruitment Volunteer</p>
+    </header>
+
+    <div class="dashboard-container">
+        
+        <!-- Summary Cards -->
+        <div class="stats-grid">
+            <div class="stat-card" style="border-color: #3498db;">
+                <h3 id="statTotal">0</h3>
+                <p>Total Pendaftar</p>
+            </div>
+            <div class="stat-card" style="border-color: #f39c12;">
+                <h3 id="statPending">0</h3>
+                <p>Menunggu Seleksi</p>
+            </div>
+            <div class="stat-card" style="border-color: #27ae60;">
+                <h3 id="statDiterima">0</h3>
+                <p>Diterima</p>
+            </div>
+            <div class="stat-card" style="border-color: #e74c3c;">
+                <h3 id="statDitolak">0</h3>
+                <p>Ditolak</p>
+            </div>
+        </div>
+
+        <!-- Rekapitulasi Khusus Diterima -->
+        <div class="recap-container">
+            <div class="recap-box">
+                <h3>Rekap Ukuran Kaos (Diterima)</h3>
+                <table class="recap-table">
+                    <tr><th>Ukuran</th><th>Jumlah</th></tr>
+                    <tr><td>S</td><td id="kaosS">0</td></tr>
+                    <tr><td>M</td><td id="kaosM">0</td></tr>
+                    <tr><td>L</td><td id="kaosL">0</td></tr>
+                    <tr><td>XL</td><td id="kaosXL">0</td></tr>
+                    <tr><td>XXL</td><td id="kaosXXL">0</td></tr>
+                    <tr><td>3XL</td><td id="kaos3XL">0</td></tr>
+                    <tr><td>4XL</td><td id="kaos4XL">0</td></tr>
+                    <tr><td>5XL</td><td id="kaos5XL">0</td></tr>
+                    <tr><td>6XL</td><td id="kaos6XL">0</td></tr>
+                    <tr><td>7XL</td><td id="kaos7XL">0</td></tr>
+                    <tr><td>8XL</td><td id="kaos8XL">0</td></tr>
+                    <tr style="font-weight:bold; background:#f9f9f9;"><td>TOTAL</td><td id="kaosTotal">0</td></tr>
+                </table>
+            </div>
+            <div class="recap-box">
+                <h3>Rekap Divisi (Diterima)</h3>
+                <table class="recap-table">
+                    <thead><tr><th>Divisi</th><th>Jumlah Anggota</th></tr></thead>
+                    <tbody id="rekapDivisiBody">
+                        <tr><td colspan="2" style="text-align:center;">Belum ada data</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="data-table-wrapper">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: var(--c-blue-dark);">Daftar Pendaftar Lengkap</h2>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <select id="filterDivisi" onchange="renderTable()" style="padding: 6px; border-radius: 5px; border: 1px solid #ccc; font-weight: bold; cursor: pointer; max-width: 200px;">
+                        <option value="ALL">Tampilkan Semua</option>
+                        <option value="PENDING">Menunggu Seleksi</option>
+                        <option value="DITERIMA_ALL">Semua Diterima</option>
+                        <optgroup label="Diterima per Divisi" id="filterDivisiOptGroup"></optgroup>
+                    </select>
+                    <button class="btn-sm" onclick="downloadCSV()" style="background: #27ae60; color: white;"><i class="fas fa-file-excel"></i> Download Excel/CSV</button>
+                    <button class="btn-sm" onclick="fetchVolunteers()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </div>
+            
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>Waktu Daftar</th>
+                        <th>Nama (Panggilan)</th>
+                        <th>Status & L/P</th>
+                        <th>Divisi Utama</th>
+                        <th>Divisi Opsional</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr><td colspan="6" style="text-align: center;">Loading data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal Detail -->
+    <div id="detailModal" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: white; padding: 30px; border-radius: 20px; max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px;">
+                <h2 style="color: var(--c-blue-dark); margin:0;">Detail Profil Volunteer</h2>
+                <div style="display:flex; gap:10px;">
+                    <button id="btnEditData" class="btn-sm" style="background: #3498db;"><i class="fas fa-edit"></i> Edit Data</button>
+                    <button id="btnDeleteData" class="btn-sm" style="background: #c0392b;"><i class="fas fa-trash"></i> Hapus</button>
+                    <button onclick="document.getElementById('detailModal').style.display='none'" class="btn-sm" style="background: #95a5a6;">Tutup</button>
+                </div>
+            </div>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        let volunteersData = [];
+
+        async function fetchVolunteers() {
+            document.getElementById('tableBody').innerHTML = '<tr><td colspan="6" style="text-align: center;">Loading data...</td></tr>';
+            
+            try {
+                const response = await fetch('/api/volunteer_get.php', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                let result;
+                try {
+                    result = await response.json();
+                } catch (e) {
+                    const text = await response.text();
+                    console.error("Failed to parse JSON. Response was:", text);
+                    alert('Gagal membaca data dari server. Pastikan file api/volunteer_get.php sudah terupload dengan benar. (HTTP ' + response.status + ')');
+                    return;
+                }
+                
+                if (result.success) {
+                    volunteersData = result.data;
+                    renderTable();
+                } else {
+                    if (response.status === 401) {
+                        alert('Sesi admin berakhir, silakan login kembali.');
+                        logout();
+                    } else {
+                        alert('Gagal mengambil data volunteer: ' + (result.message || 'Error tidak diketahui'));
+                    }
+                }
+            } catch (error) {
+                console.error(error);
+                alert('Terjadi kesalahan koneksi: ' + error.message);
+            }
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            
+            if (volunteersData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Belum ada pendaftar volunteer.</td></tr>';
+                updateRekap();
+                return;
+            }
+            
+            const filterVal = document.getElementById('filterDivisi') ? document.getElementById('filterDivisi').value : 'ALL';
+            let displayedCount = 0;
+
+            volunteersData.forEach((row, index) => {
+                if (filterVal === 'PENDING' && row.status_seleksi !== 'Pending' && row.status_seleksi !== null && row.status_seleksi !== '') return;
+                if (filterVal === 'DITERIMA_ALL' && row.status_seleksi !== 'Diterima') return;
+                if (filterVal.startsWith('DIV_') && (row.status_seleksi !== 'Diterima' || row.divisi_diterima !== filterVal.substring(4))) return;
+                
+                displayedCount++;
+                const tr = document.createElement('tr');
+                let statusBadge = '';
+                if (row.status_seleksi === 'Diterima') {
+                    statusBadge = `<span class="status-badge status-diterima">Diterima - ${row.divisi_diterima}</span>`;
+                } else if (row.status_seleksi === 'Ditolak') {
+                    statusBadge = `<span class="status-badge status-ditolak">Ditolak</span>`;
+                } else {
+                    statusBadge = `<span class="status-badge status-pending">Pending</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td>${new Date(row.timestamp).toLocaleString('id-ID')}</td>
+                    <td style="font-weight: 700;">${row.nama_lengkap} <span style="font-weight:400; color:#666;">(${row.nama_panggilan})</span><br>${statusBadge}</td>
+                    <td>${row.status}<br><small style="color:#888;">${row.jenis_kelamin}, ${row.usia} Thn</small></td>
+                    <td><span style="background: var(--c-neon-lime); color: var(--c-black); padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 700;">${row.divisi1}</span></td>
+                    <td>${row.divisi2 ? `<span style="background: #eee; color: var(--c-black); padding: 4px 8px; border-radius: 4px; font-size: 0.85rem;">${row.divisi2}</span>` : '-'}</td>
+                    <td>
+                        <button class="btn-sm" onclick="showDetail(${index})">Detail & Seleksi</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            if (displayedCount === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Tidak ada data yang sesuai filter.</td></tr>';
+            }
+            
+            updateRekap();
+        }
+
+        function updateRekap() {
+            let total = volunteersData.length;
+            let pending = 0;
+            let diterima = 0;
+            let ditolak = 0;
+            
+            let kaos = { 'S': 0, 'M': 0, 'L': 0, 'XL': 0, 'XXL': 0, '3XL': 0, '4XL': 0, '5XL': 0, '6XL': 0, '7XL': 0, '8XL': 0 };
+            let divisiCount = {};
+            
+            volunteersData.forEach(row => {
+                if (row.status_seleksi === 'Diterima') {
+                    diterima++;
+                    
+                    // Rekap Kaos
+                    let uk = row.ukuran_baju ? row.ukuran_baju.toUpperCase() : '';
+                    if (kaos[uk] !== undefined) kaos[uk]++;
+                    
+                    // Rekap Divisi
+                    let div = row.divisi_diterima;
+                    if (div) {
+                        divisiCount[div] = (divisiCount[div] || 0) + 1;
+                    }
+                } else if (row.status_seleksi === 'Ditolak') {
+                    ditolak++;
+                } else {
+                    pending++;
+                }
+            });
+            
+            document.getElementById('statTotal').innerText = total;
+            document.getElementById('statPending').innerText = pending;
+            document.getElementById('statDiterima').innerText = diterima;
+            document.getElementById('statDitolak').innerText = ditolak;
+            
+            document.getElementById('kaosS').innerText = kaos['S'];
+            document.getElementById('kaosM').innerText = kaos['M'];
+            document.getElementById('kaosL').innerText = kaos['L'];
+            document.getElementById('kaosXL').innerText = kaos['XL'];
+            document.getElementById('kaosXXL').innerText = kaos['XXL'];
+            document.getElementById('kaos3XL').innerText = kaos['3XL'];
+            document.getElementById('kaos4XL').innerText = kaos['4XL'];
+            document.getElementById('kaos5XL').innerText = kaos['5XL'];
+            document.getElementById('kaos6XL').innerText = kaos['6XL'];
+            document.getElementById('kaos7XL').innerText = kaos['7XL'];
+            document.getElementById('kaos8XL').innerText = kaos['8XL'];
+            document.getElementById('kaosTotal').innerText = diterima; // total kaos = total diterima
+            
+            const tbodyDivisi = document.getElementById('rekapDivisiBody');
+            tbodyDivisi.innerHTML = '';
+            const optGroup = document.getElementById('filterDivisiOptGroup');
+            if (optGroup) optGroup.innerHTML = '';
+            
+            let divKeys = Object.keys(divisiCount).sort();
+            if (divKeys.length === 0) {
+                tbodyDivisi.innerHTML = '<tr><td colspan="2" style="text-align:center;">Belum ada anggota yang diterima</td></tr>';
+            } else {
+                divKeys.forEach(k => {
+                    tbodyDivisi.innerHTML += `<tr><td>${k}</td><td>${divisiCount[k]} Orang</td></tr>`;
+                    if (optGroup) {
+                        const opt = document.createElement('option');
+                        opt.value = 'DIV_' + k;
+                        opt.text = k + ` (${divisiCount[k]})`;
+                        optGroup.appendChild(opt);
+                    }
+                });
+            }
+        }
+
+        function showDetail(index) {
+            const data = volunteersData[index];
+            const content = document.getElementById('modalContent');
+            
+            const photoUrl = data.pas_foto ? `/uploads/${data.pas_foto}` : 'https://via.placeholder.com/300x400?text=No+Photo';
+
+            content.innerHTML = `
+                <div class="modal-grid">
+                    <div>
+                        <a href="${photoUrl}" target="_blank">
+                            <img src="${photoUrl}" alt="Pas Foto" class="photo-preview">
+                        </a>
+                        <div style="margin-top: 15px; background: #f4f4f4; padding: 15px; border-radius: 10px;">
+                            <h4 style="margin-bottom: 5px; color: var(--c-blue-dark);">Kontak</h4>
+                            <p style="margin:5px 0;"><strong>WA:</strong> <span id="valWA"><a href="https://wa.me/${data.whatsapp.replace(/^0/, '62')}" target="_blank" style="color:#25D366;"><i class="fab fa-whatsapp"></i> ${data.whatsapp}</a></span></p>
+                            <p style="margin:5px 0;"><strong>IG/TikTok:</strong> <span id="valIG"><a href="https://instagram.com/${data.sosmed.replace('@', '')}" target="_blank" style="color:#e1306c;"><i class="fab fa-instagram"></i> ${data.sosmed}</a></span></p>
+                            <p style="margin:5px 0;"><strong>Ukuran Baju:</strong> <span id="valUkuranBaju">${data.ukuran_baju}</span></p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <table style="width: 100%;">
+                            <tr><td style="width: 30%; color: #666; font-weight: bold; padding: 5px;">Nama Lengkap</td><td style="font-weight:bold; font-size:1.1rem; padding: 5px;" id="valNama">${data.nama_lengkap}</td></tr>
+                            <tr><td style="color: #666; font-weight: bold; padding: 5px;">Panggilan</td><td style="padding: 5px;">${data.nama_panggilan}</td></tr>
+                            <tr><td style="color: #666; font-weight: bold; padding: 5px;">Data Diri</td><td style="padding: 5px;">${data.jenis_kelamin}, ${data.usia} Tahun</td></tr>
+                            <tr><td style="color: #666; font-weight: bold; padding: 5px;">Status</td><td style="padding: 5px;">${data.status}</td></tr>
+                            <tr><td style="color: #666; font-weight: bold; padding: 5px;">Asal/Instansi</td><td style="padding: 5px;" id="valInstansi">${data.instansi || '-'}</td></tr>
+                            <tr><td style="color: #666; font-weight: bold; padding: 5px;">Domisili</td><td style="padding: 5px;" id="valDomisili">${data.domisili}</td></tr>
+                            
+                            <tr><td colspan="2"><hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;"></td></tr>
+                            
+                            <tr><td style="color: #666; font-weight: bold; padding: 5px;">Divisi 1</td><td style="padding: 5px;"><span style="background: var(--c-neon-lime); padding: 3px 6px; border-radius: 4px; font-weight:bold;">${data.divisi1}</span></td></tr>
+                            <tr><td style="color: #666; font-weight: bold; padding: 5px;">Divisi 2</td><td style="padding: 5px;">${data.divisi2 || '-'}</td></tr>
+                            
+                            <tr><td colspan="2"><hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;"></td></tr>
+
+                            <tr><td colspan="2" style="color: #666; font-weight: bold; padding: 5px;">Pengalaman Organisasi/Volunteer:</td></tr>
+                            <tr><td colspan="2" style="padding: 5px; background: #f9f9f9; border-left: 3px solid var(--c-blue-dark); padding-left:10px; margin-bottom:10px;">${data.pengalaman || '-'}</td></tr>
+                            
+                            <tr><td colspan="2" style="color: #666; font-weight: bold; padding: 5px; margin-top:10px;">Motivasi:</td></tr>
+                            <tr><td colspan="2" style="padding: 5px; background: #f9f9f9; border-left: 3px solid var(--c-neon-lime); padding-left:10px; font-style:italic;">"${data.motivasi}"</td></tr>
+                            
+                            <tr><td colspan="2"><hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;"></td></tr>
+                            
+                            <tr><td style="color: #666; font-weight: bold; padding: 5px;">Portofolio</td><td style="padding: 5px; word-break: break-all;">${data.portofolio || '-'}</td></tr>
+                            <tr><td style="color: #666; font-weight: bold; padding: 5px;">Riwayat Penyakit</td><td style="padding: 5px; ${data.penyakit === 'Tidak ada' ? 'color: var(--c-red); font-weight:bold;' : ''}">${data.penyakit || '-'}</td></tr>
+                            <tr><td style="color: #666; font-weight: bold; padding: 5px;">Komitmen Rapat</td><td style="padding: 5px;">${data.komitmen_rapat}</td></tr>
+                            <tr><td style="color: #666; font-weight: bold; padding: 5px;">Komitmen Hadir</td><td style="padding: 5px;">${data.komitmen_hadir}</td></tr>
+                        </table>
+                        
+                        <div style="margin-top: 25px; padding: 20px; background: #eef2f5; border-radius: 10px; border: 2px solid #34495e;">
+                            <h3 style="margin-top:0; color: #34495e; text-align:center;">Keputusan Seleksi</h3>
+                            <div style="display:flex; flex-direction:column; gap:15px; margin-top:15px;">
+                                <div>
+                                    <label style="font-weight:bold; display:block; margin-bottom:5px;">Pilih Divisi Penempatan (Jika Diterima):</label>
+                                    <select id="selDivisi_${index}" style="width:100%; padding:10px; border-radius:5px; border:1px solid #ccc;">
+                                        <option value="">-- Pilih Divisi --</option>
+                                        <optgroup label="FUTSAL">
+                                            <option value="Futsal - Acara" ${data.divisi1 === 'Futsal - Acara' ? 'selected' : ''}>Acara</option>
+                                            <option value="Futsal - LO" ${data.divisi1 === 'Futsal - LO' ? 'selected' : ''}>LO (Liaison Officer)</option>
+                                            <option value="Futsal - Konsumsi & Kebersihan" ${data.divisi1 === 'Futsal - Konsumsi & Kebersihan' ? 'selected' : ''}>Konsumsi & Kebersihan</option>
+                                            <option value="Futsal - Sponsorship, Humas, Ticketing" ${data.divisi1 === 'Futsal - Sponsorship, Humas, Ticketing' ? 'selected' : ''}>Sponsorship, Humas, Ticketing</option>
+                                            <option value="Futsal - Logistik, Perkap, Ballboy" ${data.divisi1 === 'Futsal - Logistik, Perkap, Ballboy' ? 'selected' : ''}>Logistik, Perkap, Ballboy</option>
+                                            <option value="Futsal - Publikasi & Dokumentasi" ${data.divisi1 === 'Futsal - Publikasi & Dokumentasi' ? 'selected' : ''}>Publikasi & Dokumentasi</option>
+                                            <option value="Futsal - Keamanan & Teknis Lapangan" ${data.divisi1 === 'Futsal - Keamanan & Teknis Lapangan' ? 'selected' : ''}>Keamanan & Teknis Lapangan</option>
+                                        </optgroup>
+                                        <optgroup label="DANCE">
+                                            <option value="Dance - Acara" ${data.divisi1 === 'Dance - Acara' ? 'selected' : ''}>Acara</option>
+                                            <option value="Dance - LO" ${data.divisi1 === 'Dance - LO' ? 'selected' : ''}>LO (Liaison Officer)</option>
+                                        </optgroup>
+                                        <optgroup label="FUN RUN">
+                                            <option value="Fun Run - Acara" ${data.divisi1 === 'Fun Run - Acara' ? 'selected' : ''}>Acara</option>
+                                            <option value="Fun Run - LO" ${data.divisi1 === 'Fun Run - LO' ? 'selected' : ''}>LO (Liaison Officer)</option>
+                                            <option value="Fun Run - Marshall" ${data.divisi1 === 'Fun Run - Marshall' ? 'selected' : ''}>Marshall</option>
+                                            <option value="Fun Run - Pacer" ${data.divisi1 === 'Fun Run - Pacer' ? 'selected' : ''}>Pacer</option>
+                                            <option value="Fun Run - Refreshment" ${data.divisi1 === 'Fun Run - Refreshment' ? 'selected' : ''}>Refreshment</option>
+                                            <option value="Fun Run - Race Pack" ${data.divisi1 === 'Fun Run - Race Pack' ? 'selected' : ''}>Race Pack</option>
+                                            <option value="Fun Run - Perkap" ${data.divisi1 === 'Fun Run - Perkap' ? 'selected' : ''}>Perkap</option>
+                                            <option value="Fun Run - PDD" ${data.divisi1 === 'Fun Run - PDD' ? 'selected' : ''}>PDD</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                                <div style="display:flex; gap:10px;">
+                                    <button class="btn-sm" style="flex:1; background:#27ae60; padding:12px; font-size:1rem;" onclick="updateStatus(${index}, 'Diterima')"><i class="fas fa-check"></i> TERIMA</button>
+                                    <button class="btn-sm" style="flex:1; background:#e74c3c; padding:12px; font-size:1rem;" onclick="updateStatus(${index}, 'Ditolak')"><i class="fas fa-times"></i> TOLAK</button>
+                                    <button class="btn-sm" style="background:#95a5a6; padding:12px; font-size:1rem;" onclick="updateStatus(${index}, 'Pending')">Reset</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('btnDeleteData').onclick = () => deleteVolunteer(index);
+            document.getElementById('btnEditData').onclick = () => toggleEditVolunteer(index);
+            
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        async function updateStatus(index, status) {
+            const data = volunteersData[index];
+            const divSelect = document.getElementById('selDivisi_' + index);
+            const divisi = divSelect.value;
+            
+            if (status === 'Diterima' && !divisi) {
+                alert('Silakan pilih divisi penempatan terlebih dahulu!');
+                return;
+            }
+            
+            if (!confirm(`Yakin ingin mengubah status ${data.nama_lengkap} menjadi ${status}?`)) return;
+            
+            try {
+                const response = await fetch('/api/volunteer_status_update.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify({
+                        whatsapp: data.whatsapp,
+                        status_seleksi: status,
+                        divisi_diterima: (status === 'Diterima') ? divisi : ''
+                    })
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    alert('Status berhasil disimpan!');
+                    // Update local data
+                    volunteersData[index].status_seleksi = status;
+                    volunteersData[index].divisi_diterima = (status === 'Diterima') ? divisi : '';
+                    
+                    document.getElementById('detailModal').style.display = 'none';
+                    renderTable(); // This will also update the recap
+                } else {
+                    alert('Gagal menyimpan: ' + result.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Terjadi kesalahan jaringan.');
+            }
+        }
+
+        async function deleteVolunteer(index) {
+            const data = volunteersData[index];
+            if (!confirm(`PERINGATAN: Apakah Anda yakin ingin menghapus data volunteer ${data.nama_lengkap}? Data yang dihapus tidak bisa dikembalikan.`)) return;
+            
+            try {
+                const response = await fetch('/api/volunteer_delete.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ whatsapp: data.whatsapp })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    alert('Data berhasil dihapus.');
+                    document.getElementById('detailModal').style.display = 'none';
+                    fetchVolunteers();
+                } else {
+                    alert('Gagal menghapus: ' + result.message);
+                }
+            } catch(e) {
+                console.error(e);
+                alert('Kesalahan jaringan.');
+            }
+        }
+
+        let isEditing = false;
+        function toggleEditVolunteer(index) {
+            const data = volunteersData[index];
+            if (!isEditing) {
+                // Change to Edit Mode
+                isEditing = true;
+                const btn = document.getElementById('btnEditData');
+                btn.innerHTML = '<i class="fas fa-save"></i> Simpan Data';
+                btn.style.background = '#27ae60';
+                
+                // Replace fields with inputs
+                const tdNama = document.getElementById('valNama');
+                if(!tdNama) {
+                    alert("Tutup modal dan buka lagi untuk mengaktifkan mode edit secara bersih.");
+                    return;
+                }
+                
+                tdNama.innerHTML = `<input type="text" id="editNama" value="${data.nama_lengkap}" style="width:100%; padding:5px;">`;
+                document.getElementById('valWA').innerHTML = `<input type="text" id="editWA" value="${data.whatsapp}" style="width:100%; padding:5px;">`;
+                document.getElementById('valIG').innerHTML = `<input type="text" id="editIG" value="${data.sosmed}" style="width:100%; padding:5px;">`;
+                document.getElementById('valDomisili').innerHTML = `<input type="text" id="editDomisili" value="${data.domisili}" style="width:100%; padding:5px;">`;
+                document.getElementById('valInstansi').innerHTML = `<input type="text" id="editInstansi" value="${data.instansi || ''}" style="width:100%; padding:5px;">`;
+                
+                const sizes = ['S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL', '6XL', '7XL', '8XL'];
+                let sizeOptions = sizes.map(s => `<option value="${s}" ${(data.ukuran_baju || '').toUpperCase() === s ? 'selected' : ''}>${s}</option>`).join('');
+                document.getElementById('valUkuranBaju').innerHTML = `<select id="editUkuranBaju" style="width:100%; padding:5px;">${sizeOptions}</select>`;
+                
+            } else {
+                // Save Data
+                const newNama = document.getElementById('editNama').value;
+                const newWA = document.getElementById('editWA').value;
+                const newIG = document.getElementById('editIG').value;
+                const newDomisili = document.getElementById('editDomisili').value;
+                const newInstansi = document.getElementById('editInstansi').value;
+                const newUkuranBaju = document.getElementById('editUkuranBaju').value;
+                
+                if(!confirm("Simpan perubahan data ini?")) return;
+                
+                fetch('/api/volunteer_edit.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({
+                        original_whatsapp: data.whatsapp,
+                        nama_lengkap: newNama,
+                        whatsapp: newWA,
+                        sosmed: newIG,
+                        domisili: newDomisili,
+                        instansi: newInstansi,
+                        ukuran_baju: newUkuranBaju
+                    })
+                }).then(res => res.json()).then(result => {
+                    if (result.success) {
+                        alert('Data berhasil diperbarui.');
+                        isEditing = false;
+                        document.getElementById('detailModal').style.display = 'none';
+                        fetchVolunteers();
+                    } else {
+                        alert('Gagal menyimpan: ' + result.message);
+                    }
+                }).catch(e => {
+                    console.error(e);
+                    alert('Kesalahan jaringan.');
+                });
+            }
+        }
+
+        function downloadCSV() {
+            const filterVal = document.getElementById('filterDivisi') ? document.getElementById('filterDivisi').value : 'ALL';
+            let exportData = volunteersData.filter(row => {
+                if (filterVal === 'PENDING' && row.status_seleksi !== 'Pending' && row.status_seleksi !== null && row.status_seleksi !== '') return false;
+                if (filterVal === 'DITERIMA_ALL' && row.status_seleksi !== 'Diterima') return false;
+                if (filterVal.startsWith('DIV_') && (row.status_seleksi !== 'Diterima' || row.divisi_diterima !== filterVal.substring(4))) return false;
+                return true;
+            });
+
+            if (exportData.length === 0) {
+                alert("Tidak ada data yang sesuai filter untuk di-download.");
+                return;
+            }
+
+            const headers = [
+                "Waktu Daftar", "Nama Lengkap", "Nama Panggilan", "Jenis Kelamin", 
+                "Usia", "Status", "Domisili", "Ukuran Baju", 
+                "Divisi Utama", "Divisi Opsional", "No. WhatsApp", "Sosial Media", 
+                "Pengalaman", "Motivasi", "Portofolio", "Riwayat Penyakit", 
+                "Komitmen Rapat", "Komitmen Hadir", "Pas Foto", "Status Seleksi", "Divisi Penempatan"
+            ];
+
+            let csvContent = "\uFEFF" + headers.join(",") + "\n";
+
+            exportData.forEach(row => {
+                const escapeCsv = (str) => {
+                    if (str === null || str === undefined) return '""';
+                    // Escape double quotes and wrap in quotes
+                    const escaped = String(str).replace(/"/g, '""');
+                    return `"${escaped}"`;
+                };
+
+                const rowData = [
+                    row.timestamp ? new Date(row.timestamp).toLocaleString('id-ID') : "-",
+                    row.nama_lengkap,
+                    row.nama_panggilan,
+                    row.jenis_kelamin,
+                    row.usia,
+                    row.status,
+                    row.domisili,
+                    row.ukuran_baju,
+                    row.divisi1,
+                    row.divisi2,
+                    "'" + row.whatsapp, // Force string for phone numbers in Excel
+                    row.sosmed,
+                    row.pengalaman,
+                    row.motivasi,
+                    row.portofolio,
+                    row.riwayat_penyakit,
+                    row.komitmen_rapat,
+                    row.komitmen_hadir,
+                    "https://sevenco.pro/sportainment/uploads/" + row.pas_foto,
+                    row.status_seleksi || "Pending",
+                    row.divisi_diterima || "-"
+                ];
+
+                csvContent += rowData.map(escapeCsv).join(",") + "\n";
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "Data_Volunteer_SevenCo.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function logout() {
+            localStorage.removeItem('adminToken');
+            window.location.href = 'login.html';
+        }
+
+        // Initialize
+        fetchVolunteers();
+    </script>
+</body>
+</html>

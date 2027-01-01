@@ -1,0 +1,4 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^qr-ticket-(.*)\.png$ qr_image.php?code=$1 [L,QSA]
+</IfModule>

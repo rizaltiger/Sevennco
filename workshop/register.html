@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Workshop OSIS - Seven&Co</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ws-bg: #133774;
+            --ws-yellow: #F3A712;
+            --ws-white: #FFFFFF;
+            --ws-text: #F8F9FA;
+        }
+
+        body {
+            background-color: var(--ws-bg);
+            color: var(--ws-text);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .checkerboard {
+            width: 100%;
+            height: 40px;
+            background-image: 
+                linear-gradient(45deg, var(--ws-yellow) 25%, transparent 25%), 
+                linear-gradient(-45deg, var(--ws-yellow) 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, var(--ws-yellow) 75%), 
+                linear-gradient(-45deg, transparent 75%, var(--ws-yellow) 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+            background-color: var(--ws-white);
+        }
+
+        .header-bar {
+            background: var(--ws-yellow);
+            color: var(--ws-white);
+            text-align: center;
+            padding: 10px 0;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 1.2rem;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+        }
+
+        /* Form Styling */
+        .form-section {
+            background: var(--ws-white);
+            color: var(--c-black);
+            padding: 80px 20px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--ws-bg);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 20px 20px 0px var(--ws-yellow);
+            border: 4px solid #000;
+        }
+
+        .form-container h2 {
+            color: var(--ws-white);
+            font-family: 'Paytone One', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group label {
+            color: var(--ws-yellow);
+            font-weight: 700;
+        }
+        .form-control {
+            border: 2px solid var(--ws-yellow);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.9);
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        
+        .participant-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--ws-yellow);
+            color: var(--c-black);
+            font-family: 'Paytone One', sans-serif;
+            font-size: 1.5rem;
+            padding: 15px;
+            border: 3px solid #000;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+        .btn-submit:hover {
+            transform: scale(1.02);
+        }
+
+    </style>
+    <link rel="icon" type="image/png" href="/favicon.png?v=2">
+    <link rel="shortcut icon" href="/favicon.png?v=2">
+    <link rel="apple-touch-icon" href="/favicon.png?v=2">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar-brutal" style="background: var(--ws-bg); border-bottom: 2px solid rgba(255,255,255,0.1);">
+        <a href="index.html" class="logo" style="color: var(--ws-white);">SEVEN<span style="color: var(--ws-yellow);">&</span>CO.</a>
+        <div class="nav-links">
+            <a href="index.html" style="color: var(--ws-white);"><i class="fas fa-arrow-left"></i> Kembali ke Info Workshop</a>
+        </div>
+    </nav>
+
+    <!-- Top Pattern -->
+    <div class="header-bar">Registrasi Workshop</div>
+    <div class="checkerboard"></div>
+
+    <!-- FORM SECTION -->
+    <section class="form-section">
+        <div class="form-container">
+            <h2>FORM DELEGASI OSIS</h2>
+            <form id="workshopForm" onsubmit="submitWorkshop(event)">
+                
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label class="form-label">Email Peserta (Untuk Tanda Terima)</label>
+                    <input type="email" id="email" class="form-control" required placeholder="email@sekolah.sch.id">
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 30px;">
+                    <label class="form-label">Nama Instansi Sekolah (SMA/Sederajat)</label>
+                    <input type="text" id="sekolah" class="form-control" required placeholder="Contoh: SMAN 1 Wonogiri">
+                </div>
+
+                <div class="participant-box">
+                    <h3 style="color: var(--ws-yellow); margin-bottom: 15px; border-bottom: 1px solid var(--ws-yellow); padding-bottom: 5px;">Peserta 1</h3>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label class="form-label" style="color: var(--ws-text);">Nama Lengkap Peserta 1</label>
+                        <input type="text" id="nama1" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label class="form-label" style="color: var(--ws-text);">Nomor WhatsApp Peserta 1</label>
+                        <input type="tel" id="wa1" class="form-control" required placeholder="Contoh: 08123456789">
+                    </div>
+                </div>
+
+                <div class="participant-box">
+                    <h3 style="color: var(--ws-yellow); margin-bottom: 15px; border-bottom: 1px solid var(--ws-yellow); padding-bottom: 5px;">Peserta 2</h3>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label class="form-label" style="color: var(--ws-text);">Nama Lengkap Peserta 2</label>
+                        <input type="text" id="nama2" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label class="form-label" style="color: var(--ws-text);">Nomor WhatsApp Peserta 2</label>
+                        <input type="tel" id="wa2" class="form-control" required placeholder="Contoh: 08123456789">
+                    </div>
+                </div>
+
+                <button type="submit" id="btnSubmit" class="btn-submit">KIRIM PENDAFTARAN</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background: var(--c-black); padding: 40px 0; text-align: center; color: var(--ws-white);">
+        <img src="/logo_sportainment.png" alt="Seven&Co Event & Tour Organizer" style="max-width: 250px;">
+    </footer>
+
+    <script>
+        async function submitWorkshop(event) {
+            event.preventDefault();
+            const btn = document.getElementById('btnSubmit');
+            btn.innerHTML = 'MEMPROSES... <i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            try {
+                // Susun detail pendaftaran dalam JSON string
+                const detailsObj = {
+                    "Instansi Sekolah": document.getElementById('sekolah').value,
+                    "Peserta 1": document.getElementById('nama1').value,
+                    "WA Peserta 1": document.getElementById('wa1').value,
+                    "Peserta 2": document.getElementById('nama2').value,
+                    "WA Peserta 2": document.getElementById('wa2').value
+                };
+
+                const formData = new FormData();
+                formData.append('category', 'workshop');
+                formData.append('email', document.getElementById('email').value);
+                formData.append('details', JSON.stringify(detailsObj));
+
+                const response = await fetch('/api/register.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    Swal.fire({
+                        title: 'Pendaftaran Sukses!',
+                        html: 'Data sekolah Anda berhasil dikirim ke sistem kami.<br><br>Silakan cek email Anda setelah diverifikasi oleh panitia <b>(maksimal 2 x 24 jam)</b>.<br><br><span style="color: #64748b; font-size: 0.9em;">Silakan konfirmasi ke CP apabila belum mendapatkan email konfirmasi.</span>',
+                        icon: 'success',
+                        confirmButtonColor: '#1A448A',
+                        confirmButtonText: 'Kembali ke Beranda',
+                        allowOutsideClick: false
+                    }).then(() => {
+                        window.location.href = 'index.html';
+                    });
+                } else {
+                    alert('Gagal: ' + result.message);
+                    btn.innerHTML = 'KIRIM PENDAFTARAN';
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                console.error(error);
+                alert('Terjadi kesalahan jaringan.');
+                btn.innerHTML = 'KIRIM PENDAFTARAN';
+                btn.disabled = false;
+            }
+        }
+    </script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

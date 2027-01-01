@@ -1,0 +1,2532 @@
+
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>API Reference</title>
+	
+	
+	<style type="text/css">@font-face {font-family:'Poppins';font-style:normal;font-weight:500;src:url(/cf-fonts/s/poppins/5.2.7/latin/500/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:500;src:url(/cf-fonts/s/poppins/5.2.7/latin-ext/500/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Poppins';font-style:normal;font-weight:500;src:url(/cf-fonts/s/poppins/5.2.7/devanagari/500/normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;font-display:swap;}</style>
+  <link rel="shortcut icon" href="favicon.ico">
+
+    <style>
+      .highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight .gh {
+  color: #999999;
+}
+.highlight .sr {
+  color: #f6aa11;
+}
+.highlight .go {
+  color: #888888;
+}
+.highlight .gp {
+  color: #555555;
+}
+.highlight .gs {
+}
+.highlight .gu {
+  color: #aaaaaa;
+}
+.highlight .nb {
+  color: #f6aa11;
+}
+.highlight .cm {
+  color: #75715e;
+}
+.highlight .cp {
+  color: #75715e;
+}
+.highlight .c1 {
+  color: #75715e;
+}
+.highlight .cs {
+  color: #75715e;
+}
+.highlight .c, .highlight .cd {
+  color: #75715e;
+}
+.highlight .err {
+  color: #960050;
+}
+.highlight .gr {
+  color: #960050;
+}
+.highlight .gt {
+  color: #960050;
+}
+.highlight .gd {
+  color: #49483e;
+}
+.highlight .gi {
+  color: #49483e;
+}
+.highlight .ge {
+  color: #49483e;
+}
+.highlight .kc {
+  color: #66d9ef;
+}
+.highlight .kd {
+  color: #66d9ef;
+}
+.highlight .kr {
+  color: #66d9ef;
+}
+.highlight .no {
+  color: #66d9ef;
+}
+.highlight .kt {
+  color: #66d9ef;
+}
+.highlight .mf {
+  color: #ae81ff;
+}
+.highlight .mh {
+  color: #ae81ff;
+}
+.highlight .il {
+  color: #ae81ff;
+}
+.highlight .mi {
+  color: #ae81ff;
+}
+.highlight .mo {
+  color: #ae81ff;
+}
+.highlight .m, .highlight .mb, .highlight .mx {
+  color: #ae81ff;
+}
+.highlight .sc {
+  color: #ae81ff;
+}
+.highlight .se {
+  color: #ae81ff;
+}
+.highlight .ss {
+  color: #ae81ff;
+}
+.highlight .sd {
+  color: #e6db74;
+}
+.highlight .s2 {
+  color: #e6db74;
+}
+.highlight .sb {
+  color: #e6db74;
+}
+.highlight .sh {
+  color: #e6db74;
+}
+.highlight .si {
+  color: #e6db74;
+}
+.highlight .sx {
+  color: #e6db74;
+}
+.highlight .s1 {
+  color: #e6db74;
+}
+.highlight .s {
+  color: #e6db74;
+}
+.highlight .na {
+  color: #a6e22e;
+}
+.highlight .nc {
+  color: #a6e22e;
+}
+.highlight .nd {
+  color: #a6e22e;
+}
+.highlight .ne {
+  color: #a6e22e;
+}
+.highlight .nf {
+  color: #a6e22e;
+}
+.highlight .vc {
+  color: #ffffff;
+}
+.highlight .nn {
+  color: #ffffff;
+}
+.highlight .nl {
+  color: #ffffff;
+}
+.highlight .ni {
+  color: #ffffff;
+}
+.highlight .bp {
+  color: #ffffff;
+}
+.highlight .vg {
+  color: #ffffff;
+}
+.highlight .vi {
+  color: #ffffff;
+}
+.highlight .nv {
+  color: #ffffff;
+}
+.highlight .w {
+  color: #ffffff;
+}
+.highlight {
+  color: #ffffff;
+}
+.highlight .n, .highlight .py, .highlight .nx {
+  color: #ffffff;
+}
+.highlight .ow {
+  color: #f92672;
+}
+.highlight .nt {
+  color: #f92672;
+}
+.highlight .k, .highlight .kv {
+  color: #f92672;
+}
+.highlight .kn {
+  color: #f92672;
+}
+.highlight .kp {
+  color: #f92672;
+}
+.highlight .o {
+  color: #f92672;
+}
+    </style>
+    <link href="stylesheets/screen-a6c86b6a.css" rel="stylesheet" media="screen" />
+    <link href="stylesheets/print-80cac1e9.css" rel="stylesheet" media="print" />
+      <script src="javascripts/all-baa72545.js" type="14c9610ef19560d567bcf008-text/javascript"></script>
+	
+    <script type="14c9610ef19560d567bcf008-text/javascript">
+      $(function() { setupCodeCopy(); });
+    </script>
+  </head>
+
+  <body class="index" data-languages="[&quot;json&quot;,&quot;php&quot;,&quot;shell&quot;]"><a href="https://docs.duitku.com/cdn-cgi/content?id=PFHO.sslMD6SX29sahqtOgy6ft2hnvlvk3z4hf5wdys-1789370515.64012-1.2.1.1-Lpuaw8JgsgzTq9pCrTowLOqu6Gc2S2LFMz4JxI2HrEEdkB6avFK2zR5Hq7syteGU" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+    <a href="#" id="nav-button">
+      <span>
+        NAV
+        <img src="images/navbar-cad8cdcb.png" alt="Navbar" />
+      </span>
+    </a>
+    <div class="toc-wrapper">
+      <img src="images/logo-586e2fb4.png" class="logo" alt="Logo" />
+        <div class="lang-selector">
+              <a href="#" data-language-name="json">json</a>
+              <a href="#" data-language-name="php">php</a>
+              <a href="#" data-language-name="shell">shell</a>
+        </div>
+        <div class="search">
+          <input type="text" class="search" id="input-search" placeholder="Pencarian">
+        </div>
+        <ul class="search-results"></ul>
+      <ul id="toc" class="toc-list-h1">
+          <li>
+            <a href="#pendahuluan" class="toc-h1 toc-link" data-title="Pendahuluan">Pendahuluan</a>
+              <ul class="toc-list-h2">
+                  <li>
+                    <a href="#pratinjau" class="toc-h2 toc-link" data-title="Pratinjau">Pratinjau</a>
+                  </li>
+                  <li>
+                    <a href="#langkah-integrasi" class="toc-h2 toc-link" data-title="Langkah Integrasi">Langkah Integrasi</a>
+                  </li>
+                  <li>
+                    <a href="#flowchart" class="toc-h2 toc-link" data-title="Flowchart">Flowchart</a>
+                  </li>
+                  <li>
+                    <a href="#browser-yang-kompatibel" class="toc-h2 toc-link" data-title="Browser Yang Kompatibel"><em>Browser</em> Yang Kompatibel</a>
+                  </li>
+                  <li>
+                    <a href="#library" class="toc-h2 toc-link" data-title="Library">Library</a>
+                  </li>
+              </ul>
+          </li>
+          <li>
+            <a href="#integrasi-backend-atau-server" class="toc-h1 toc-link" data-title="Integrasi Backend atau Server">Integrasi <em>Backend</em> atau <em>Server</em></a>
+              <ul class="toc-list-h2">
+                  <li>
+                    <a href="#create-invoice" class="toc-h2 toc-link" data-title="Create Invoice"><em>Create Invoice</em></a>
+                  </li>
+                  <li>
+                    <a href="#obyek-json" class="toc-h2 toc-link" data-title="Obyek JSON">Obyek JSON</a>
+                  </li>
+                  <li>
+                    <a href="#callback" class="toc-h2 toc-link" data-title="Callback"><em>Callback</em></a>
+                  </li>
+              </ul>
+          </li>
+          <li>
+            <a href="#integrasi-frontend-atau-view" class="toc-h1 toc-link" data-title="Integrasi Frontend atau View">Integrasi <em>Frontend</em> atau <em>View</em></a>
+              <ul class="toc-list-h2">
+                  <li>
+                    <a href="#tinjauan-umum" class="toc-h2 toc-link" data-title="Tinjauan Umum">Tinjauan Umum</a>
+                  </li>
+                  <li>
+                    <a href="#duitku-js" class="toc-h2 toc-link" data-title="Duitku JS">Duitku JS</a>
+                  </li>
+                  <li>
+                    <a href="#js-callback" class="toc-h2 toc-link" data-title="JS Callback">JS Callback</a>
+                  </li>
+                  <li>
+                    <a href="#window-redirection" class="toc-h2 toc-link" data-title="Window Redirection"><em>Window Redirection</em></a>
+                  </li>
+                  <li>
+                    <a href="#redirect" class="toc-h2 toc-link" data-title="Redirect"><em>Redirect</em></a>
+                  </li>
+              </ul>
+          </li>
+          <li>
+            <a href="#payment-method" class="toc-h1 toc-link" data-title="Payment Method">Payment Method</a>
+          </li>
+          <li>
+            <a href="#daftar-issuer-qris" class="toc-h1 toc-link" data-title="Daftar Issuer (QRIS)">Daftar <em>Issuer</em> (QRIS)</a>
+          </li>
+          <li>
+            <a href="#errors" class="toc-h1 toc-link" data-title="Errors">Errors</a>
+              <ul class="toc-list-h2">
+                  <li>
+                    <a href="#respon-http" class="toc-h2 toc-link" data-title="Respon HTTP">Respon HTTP</a>
+                  </li>
+                  <li>
+                    <a href="#respon-api" class="toc-h2 toc-link" data-title="Respon API">Respon API</a>
+                  </li>
+              </ul>
+          </li>
+          <li>
+            <a href="#uji-coba" class="toc-h1 toc-link" data-title="Uji Coba">Uji Coba</a>
+              <ul class="toc-list-h2">
+                  <li>
+                    <a href="#kartu-kredit" class="toc-h2 toc-link" data-title="Kartu Kredit">Kartu Kredit</a>
+                  </li>
+                  <li>
+                    <a href="#virtual-akun" class="toc-h2 toc-link" data-title="Virtual Akun">Virtual Akun</a>
+                  </li>
+                  <li>
+                    <a href="#e-money" class="toc-h2 toc-link" data-title="E-Money">E-Money</a>
+                  </li>
+                  <li>
+                    <a href="#qris" class="toc-h2 toc-link" data-title="QRIS">QRIS</a>
+                  </li>
+                  <li>
+                    <a href="#paylater" class="toc-h2 toc-link" data-title="Paylater">Paylater</a>
+                  </li>
+                  <li>
+                    <a href="#e-banking" class="toc-h2 toc-link" data-title="E-Banking">E-Banking</a>
+                  </li>
+                  <li>
+                    <a href="#e-commerce" class="toc-h2 toc-link" data-title="E-Commerce">E-Commerce</a>
+                  </li>
+                  <li>
+                    <a href="#pop-api-demo" class="toc-h2 toc-link" data-title="Pop API Demo">Pop API Demo</a>
+                  </li>
+                  <li>
+                    <a href="#contoh-proyek" class="toc-h2 toc-link" data-title="Contoh Proyek">Contoh Proyek</a>
+                  </li>
+              </ul>
+          </li>
+          <li>
+            <a href="#changelog" class="toc-h1 toc-link" data-title="Changelog">Changelog</a>
+          </li>
+      </ul>
+        <ul class="toc-footer">
+            <li><span style="font-style:underline"><u>Bahasa Indonesia</u></span> / <a href='../en'>English</a></li>
+            <li><a href='https://passport.duitku.com/merchant'>Daftar akun merchant</a></li>
+            <li><a href="https://docs.duitku.com/">Kembali ke halaman utama dokumentasi Duitku</a></li>
+        </ul>
+    </div>
+    <div class="page-wrapper">
+      <div class="dark-box"></div>
+      <div class="content">
+        <h1 id='pendahuluan'>Pendahuluan</h1>
+<p>Duitku membuat proses integrasi semudah mungkin. Memungkinkan halaman pembayaran Duitku tampil di halaman <em>web</em>/aplikasi anda setelah <em>checkout</em>, dengan proses integrasi yang sangat mudah.
+    Serahkan pembayaran anda pada Duitku Pop. Memberikan opsional pembayaran dan konfirmasi pembayaran yang di lakukan oleh <em>customer</em> pada halaman anda. Hanya dengan anda memunculkan Duitku pop di halaman anda.</p>
+<h2 id='pratinjau'>Pratinjau</h2>
+<blockquote>
+<ol>
+<li>Pelanggan melakukan <em>checkout</em> pembayaran.</li>
+<li>Server <em>merchant</em> melakukan <em>request</em> transaksi ke API Duitku untuk mendapatkan 
+DUITKU_REFERENCE.</li>
+<li>API Duitku merespon request dengan memberikan DUITKU_REFERENCE.</li>
+<li>Server <em>merchant</em> menampilkan halaman pembayaran pada situs mereka untuk ditampilkan 
+pada pelanggan.</li>
+<li>Pelanggan memverifikasi detail transaksi dan klik tombol pembayaran. Sistem <em>merchant</em> 
+memanggil fungsi checkout.process(DUITKU_REFERENCE, options).</li>
+<li>Sistem pembayaran Duitku memproses transaksi dan merespon status pembayaran.
+Duitku JS lalu melakukan <em>callback</em> yang telah disediakan di sisi <em>merchant</em>.</li>
+<li>Sistem pembayaran Duitku memberikan notifikasi status transaksi pada <em>server merchant</em>.</li>
+</ol>
+</blockquote>
+
+<p><video autoplay loop muted width="900">
+        <source src="./images/flow_duitku_payment.webm" type="video/webm">
+        Sorry, your browser doesn&#39;t support embedded videos.
+    </video></p>
+<h2 id='langkah-integrasi'>Langkah Integrasi</h2>
+<p><img src="images/flowchart-pop-5905d358.jpg" loading="lazy" alt="Flowchart pop" /></p>
+
+<p>Untuk menghubungkan dengan API Duitku, ada beberapa hal yang perlu diketahui sebagai berikut.</p>
+<h3 id='kode-merchant'>Kode <em>Merchant</em></h3>
+<p>Kode <em>merchant</em> adalah kode proyek yang didapatkan dari halaman <em>merchant</em> Duitku. Kode ini berguna sebagai pengenal proyek anda di setiap transaksinya nanti.
+    Kode ini bisa anda dapatkan pada setiap proyek yang anda daftarkan di <a href="https://passport.duitku.com/merchant/Project" target="_blank"><em>merchant</em> portal</a>. Langkah atau cara pembuatan proyek dapat anda lihat <a href="https://docs.duitku.com/account#integrasi-akun--mendapatkan-api-key" target="_blank">disini</a>.</p>
+<h3 id='api-key-merchant-key'>API <em>Key</em> (<em>Merchant Key</em>)</h3>
+<p>API merupakan singkatan dari <em>Application Programming Interface</em>. API <em>key</em> disini adalah kode otentikasi untuk dapat mengakses API Duitku. API <em>key</em> digunakan untuk mencegah penyalahgunaan atau pengguna berbahaya.
+    Seperti kode <em>merchant</em>, API <em>key</em> bisa anda dapatkan pada setiap proyek yang anda daftarkan di <a href="https://passport.duitku.com/merchant/Project" target="_blank"><em>merchant</em> portal</a> bersamaan dengan kode <em>merchant</em>.</p>
+<h2 id='flowchart'>Flowchart</h2><h3 id='membuat-invoice-atau-transaction'>Membuat Invoice atau Transaction</h3>
+<p><img src="images/flowchart-create-invoice-724f2935.png" loading="lazy" alt="Flowchart create invoice" /></p>
+<h3 id='menampilkan-payment-page'>Menampilkan Payment Page</h3>
+<p><img src="images/flowchart-display-payment-page-790266ed.png" loading="lazy" alt="Flowchart display payment page" /></p>
+<h3 id='proses-pembayaran-flow-ini-hanya-berdasarkan-user-journey-duitku'>Proses Pembayaran (Flow ini hanya berdasarkan user journey Duitku)</h3>
+<p><img src="images/flowchart-payment-process-89e37bea.png" loading="lazy" alt="Flowchart payment process" /></p>
+<h3 id='callback-notifikasi-pembayaran'>Callback (Notifikasi Pembayaran)</h3>
+<p><img src="images/flowchart-callback-2041a809.png" loading="lazy" alt="Flowchart callback" /></p>
+<h2 id='browser-yang-kompatibel'><em>Browser</em> Yang Kompatibel</h2>
+<table><thead>
+<tr>
+<th><em>Platform</em></th>
+<th><em>Browser</em></th>
+<th>Versi</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><strong><em>Web</em></strong></td>
+<td>Chrome</td>
+<td>26 dan terbaru</td>
+</tr>
+<tr>
+<td></td>
+<td>Firefox</td>
+<td>29 dan terbaru</td>
+</tr>
+<tr>
+<td></td>
+<td>Internet Explorer</td>
+<td>10 dan terbaru</td>
+</tr>
+<tr>
+<td></td>
+<td>Safari</td>
+<td>6 dan terbaru</td>
+</tr>
+<tr>
+<td><strong><em>Mobile</em></strong></td>
+<td>Chrome</td>
+<td>32 dan terbaru</td>
+</tr>
+<tr>
+<td></td>
+<td>Android</td>
+<td>4.4 dan terbaru</td>
+</tr>
+<tr>
+<td></td>
+<td>Safari</td>
+<td>8 dan terbaru</td>
+</tr>
+</tbody></table>
+<h2 id='library'>Library</h2>
+<p>Anda dapat mengintegrasikan menggunakan <em>Library</em> Duitku untuk memulai transaksi menggunakan Duitku pada <em>web</em> atau aplikasi anda. <em>Library</em> akan membantu anda pada saat integrasi dengan Duitku. Untuk mengenal lebih lanjut anda dapat melihat <em>Library</em> Duitku pada <em>package repository</em> masing-masing <em>library</em> yang telah tersedia berikut ini.</p>
+
+<p><a href="https://packagist.org/packages/duitkupg/duitku-php"><img src="images/composer-fce820ad.png" width="50vw" style="margin-right:1vw"></a>
+    <a href="https://www.npmjs.com/package/duitku"><img src="images/npm-7d1dc9cd.png" width="50vw"></a></p>
+<h1 id='integrasi-backend-atau-server'>Integrasi <em>Backend</em> atau <em>Server</em></h1>
+<p>Tujuan dari Integrasi <em>Backend</em> adalah untuk mendapat <code>DUITKU_REFERENCE</code> dengan mengirimkan informasi pembayaran yang dibutuhkan. Kami menyediakan HTTP API untuk melakukannya.</p>
+<h2 id='create-invoice'><em>Create Invoice</em></h2>
+<p>API <em>Create Invoice</em> digunakan untuk mendapatkan nomor referensi Duitku dengan mengirimkan parameter yang dibutuhkan ke API. <em>Merchant</em> akan mendapatkan nomor referensi Duitku, URL pembayaran, dan lainnya dari respon API <em>Create Invoice</em>.</p>
+<h3 id='endpoint'><em>Endpoint</em></h3>
+<p>Method: <code>HTTP POST</code></p>
+
+<p>Type : <code>application/json</code></p>
+
+<p>Production: <code>https://api-prod.duitku.com/api/merchant/createInvoice</code></p>
+
+<p>Sandbox: <code>https://api-sandbox.duitku.com/api/merchant/createInvoice</code></p>
+<h3 id='request-headers'><em>Request Headers</em></h3>
+<p>Otentikasi dasar yang digunakan Duitku adalah <em>signature</em>, <em>timestamp</em>, dan <em>merchant code</em> yang di kirim pada bagian <em>header</em>.
+Untuk membuat HTTP <em>request</em>, <em>merchant</em> harus menyertakan <em>header</em> seperti berikut:</p>
+
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Tipe</th>
+<th>Wajib</th>
+<th>Deskripsi</th>
+<th>Contoh</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Content-Type</td>
+<td>string</td>
+<td><p>&#x2713;<p></td>
+<td>String yang menunjukkan jenis media.</td>
+<td>application/json</td>
+</tr>
+<tr>
+<td>x-duitku-timestamp</td>
+<td>string</td>
+<td><p>&#x2713;<p></td>
+<td><em>Timestamp</em> adalah <em>timestamp</em> UNIX dalam milidetik dalam zona waktu kami (Jakarta). <em>Timestamp</em> UNIX adalah cara untuk melacak waktu sebagai total detik yang berjalan.</td>
+<td>1773728479616</td>
+</tr>
+<tr>
+<td>x-duitku-signature</td>
+<td>string</td>
+<td><p>&#x2713;<p></td>
+<td><em>Signature</em> adalah kode identifikasi transaksi. Berisi parameter transaksi yang menggunakan metode HMAC SHA256. Parameter yang berisi <em>hash</em> adalah <em>merchant code</em>, <em>timestamp</em>, kemudian API <em>key</em> dan harus berurutan.</br> Formula: </br><code>stringToSign = merchantCode + timestamp</code> </br> <code>signature = HMAC_SHA256(stringToSign, apiKey)</code></td>
+<td>f40731428e7c3669bed8669b660afa4ef619754af46dfb2ad58b3ce223209bcf</td>
+</tr>
+<tr>
+<td>x-duitku-merchantcode</td>
+<td>string</td>
+<td><p>&#x2713;<p></td>
+<td><a href="#kode-merchant">Merchant code</a> adalah ID proyek yang telah dibuat dan didaftarkan di halaman <em>merchant</em> Duitku.</td>
+<td>DXXXX</td>
+</tr>
+</tbody></table>
+<h3 id='request-parameter'><em>Request</em> Parameter</h3><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"paymentAmount"</span><span class="p">:</span><span class="w"> </span><span class="mi">40000</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"merchantOrderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1648542419"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"productDetails"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Test Pay with duitku"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"additionalParam"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"merchantUserInfo"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"paymentMethod"</span><span class="p">:</span><span class="s2">""</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"customerVaName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John Doe"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1f6b7a6c6b5f6b7a6c6b317c7072">[email&#160;protected]</a>"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"phoneNumber"</span><span class="p">:</span><span class="w"> </span><span class="s2">"08123456789"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"itemDetails"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+        </span><span class="s2">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Test Item 1"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
+    </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="s2">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Test Item 2"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">30000</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w">
+    </span><span class="p">}],</span><span class="w">
+    </span><span class="s2">"customerDetail"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="s2">"firstName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"lastName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="87f3e2f4f3c7f3e2f4f3a9e4e8ea">[email&#160;protected]</a>"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"phoneNumber"</span><span class="p">:</span><span class="w"> </span><span class="s2">"08123456789"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"merchantCustomerId"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"billingAddress"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="s2">"firstName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"lastName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jl. Kembangan Raya"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"city"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jakarta"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"postalCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11530"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"phone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"08123456789"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"countryCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ID"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="s2">"shippingAddress"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="s2">"firstName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"lastName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jl. Kembangan Raya"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"city"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jakarta"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"postalCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11530"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"phone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"08123456789"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"countryCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ID"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="s2">"creditCardDetail"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="s2">"saveCardToken"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="s2">"callbackUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https:</span><span class="se">\/\/</span><span class="s2">example.com</span><span class="se">\/</span><span class="s2">api-pop</span><span class="se">\/</span><span class="s2">backend</span><span class="se">\/</span><span class="s2">callback.php"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"returnUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https:</span><span class="se">\/\/</span><span class="s2">example.com</span><span class="se">\/</span><span class="s2">api-pop</span><span class="se">\/</span><span class="s2">backend</span><span class="se">\/</span><span class="s2">redirect.php"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"expiryPeriod"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre><pre class="highlight php tab-php"><code><span class="cp">&lt;?php</span>
+    <span class="nv">$merchantCode</span> <span class="o">=</span> <span class="s1">'DXXXX'</span><span class="p">;</span> <span class="c1">// dari duitku
+</span>    <span class="nv">$merchantKey</span> <span class="o">=</span> <span class="s1">'XXXXXXXCX17XXXX5XX5XXXXXX0X3XXAF'</span><span class="p">;</span> <span class="c1">// dari duitku
+</span>
+    <span class="nv">$timestamp</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="nb">microtime</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">);</span> <span class="c1">//in milisecond
+</span>    <span class="nv">$paymentAmount</span> <span class="o">=</span> <span class="mi">40000</span><span class="p">;</span>
+    <span class="nv">$merchantOrderId</span> <span class="o">=</span> <span class="nb">time</span><span class="p">()</span> <span class="o">.</span> <span class="s1">''</span><span class="p">;</span> <span class="c1">// dari merchant, unique
+</span>    <span class="nv">$productDetails</span> <span class="o">=</span> <span class="s1">'Test Pay with duitku'</span><span class="p">;</span>
+    <span class="nv">$email</span> <span class="o">=</span> <span class="s1">'<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b2c6d7c1c6f2c6d7c1c69cd1dddf">[email&#160;protected]</a>'</span><span class="p">;</span> <span class="c1">// email pelanggan merchant
+</span>    <span class="nv">$phoneNumber</span> <span class="o">=</span> <span class="s1">'08123456789'</span><span class="p">;</span> <span class="c1">// nomor tlp pelanggan merchant (opsional)
+</span>    <span class="nv">$additionalParam</span> <span class="o">=</span> <span class="s1">''</span><span class="p">;</span> <span class="c1">// opsional
+</span>    <span class="nv">$merchantUserInfo</span> <span class="o">=</span> <span class="s1">''</span><span class="p">;</span> <span class="c1">// opsional
+</span>    <span class="nv">$customerVaName</span> <span class="o">=</span> <span class="s1">'John Doe'</span><span class="p">;</span> <span class="c1">// menampilkan nama pelanggan pada tampilan konfirmasi bank
+</span>    <span class="nv">$callbackUrl</span> <span class="o">=</span> <span class="s1">'http://example.com/api-pop/backend/callback.php'</span><span class="p">;</span> <span class="c1">// url untuk callback
+</span>    <span class="nv">$returnUrl</span> <span class="o">=</span> <span class="s1">'http://example.com/api-pop/backend/redirect.php'</span><span class="p">;</span><span class="c1">//'http://example.com/return'; // url untuk redirect
+</span>    <span class="nv">$expiryPeriod</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span> <span class="c1">// untuk menentukan waktu kedaluarsa dalam menit
+</span>
+    <span class="nv">$stringToSign</span> <span class="o">=</span> <span class="nv">$merchantCode</span> <span class="o">.</span> <span class="nv">$timestamp</span><span class="p">;</span>
+
+    <span class="c1">// Generate HMAC SHA256 (output hex lowercase)
+</span>    <span class="nv">$signature</span> <span class="o">=</span> <span class="nb">hash_hmac</span><span class="p">(</span><span class="s1">'sha256'</span><span class="p">,</span> <span class="nv">$stringToSign</span><span class="p">,</span> <span class="nv">$merchantKey</span><span class="p">);</span>
+
+    <span class="c1">//$paymentMethod = 'VC'; //digunakan untuk direksional pembayaran
+</span>
+    <span class="c1">// Detail pelanggan
+</span>    <span class="nv">$firstName</span> <span class="o">=</span> <span class="s2">"John"</span><span class="p">;</span>
+    <span class="nv">$lastName</span> <span class="o">=</span> <span class="s2">"Doe"</span><span class="p">;</span>
+
+    <span class="c1">// Detail Alamat
+</span>    <span class="nv">$alamat</span> <span class="o">=</span> <span class="s2">"Jl. Kembangan Raya"</span><span class="p">;</span>
+    <span class="nv">$city</span> <span class="o">=</span> <span class="s2">"Jakarta"</span><span class="p">;</span>
+    <span class="nv">$postalCode</span> <span class="o">=</span> <span class="s2">"11530"</span><span class="p">;</span>
+    <span class="nv">$countryCode</span> <span class="o">=</span> <span class="s2">"ID"</span><span class="p">;</span>
+
+    <span class="c1">// Khusus untuk pembayaran tokenisasi
+</span>    <span class="c1">// $merchantCustomerId = "your_merchant_customer_id";
+</span>    <span class="c1">// $saveCardToken = 1; // 
+</span>
+    <span class="nv">$address</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span>
+        <span class="s1">'firstName'</span> <span class="o">=&gt;</span> <span class="nv">$firstName</span><span class="p">,</span>
+        <span class="s1">'lastName'</span> <span class="o">=&gt;</span> <span class="nv">$lastName</span><span class="p">,</span>
+        <span class="s1">'address'</span> <span class="o">=&gt;</span> <span class="nv">$alamat</span><span class="p">,</span>
+        <span class="s1">'city'</span> <span class="o">=&gt;</span> <span class="nv">$city</span><span class="p">,</span>
+        <span class="s1">'postalCode'</span> <span class="o">=&gt;</span> <span class="nv">$postalCode</span><span class="p">,</span>
+        <span class="s1">'phone'</span> <span class="o">=&gt;</span> <span class="nv">$phoneNumber</span><span class="p">,</span>
+        <span class="s1">'countryCode'</span> <span class="o">=&gt;</span> <span class="nv">$countryCode</span>
+    <span class="p">);</span>
+
+    <span class="nv">$customerDetail</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span>
+       <span class="s1">'firstName'</span> <span class="o">=&gt;</span> <span class="nv">$firstName</span><span class="p">,</span> 
+        <span class="s1">'lastName'</span> <span class="o">=&gt;</span> <span class="nv">$lastName</span><span class="p">,</span> 
+        <span class="s1">'email'</span> <span class="o">=&gt;</span> <span class="nv">$email</span><span class="p">,</span> 
+        <span class="s1">'phoneNumber'</span> <span class="o">=&gt;</span> <span class="nv">$phoneNumber</span><span class="p">,</span>
+        <span class="c1">//'merchantCustomerId' =&gt; $merchantCustomerId,
+</span>        <span class="s1">'billingAddress'</span> <span class="o">=&gt;</span> <span class="nv">$address</span><span class="p">,</span>
+        <span class="s1">'shippingAddress'</span> <span class="o">=&gt;</span> <span class="nv">$address</span>
+    <span class="p">);</span>
+
+
+    <span class="nv">$item1</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span>
+        <span class="s1">'name'</span> <span class="o">=&gt;</span> <span class="s1">'Test Item 1'</span><span class="p">,</span>
+        <span class="s1">'price'</span> <span class="o">=&gt;</span> <span class="mi">10000</span><span class="p">,</span>
+        <span class="s1">'quantity'</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">);</span>
+
+    <span class="nv">$item2</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span>
+        <span class="s1">'name'</span> <span class="o">=&gt;</span> <span class="s1">'Test Item 2'</span><span class="p">,</span>
+        <span class="s1">'price'</span> <span class="o">=&gt;</span> <span class="mi">30000</span><span class="p">,</span>
+        <span class="s1">'quantity'</span> <span class="o">=&gt;</span> <span class="mi">3</span><span class="p">);</span>
+
+    <span class="nv">$itemDetails</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span>
+        <span class="nv">$item1</span><span class="p">,</span> <span class="nv">$item2</span>
+    <span class="p">);</span>
+
+    <span class="cm">/*Khusus untuk metode pembayaran Kartu Kredit
+    $creditCardDetail = array (
+        'saveCardToken' =&gt; $saveCardToken,
+        'acquirer' =&gt; '014',
+        'binWhitelist' =&gt; array (
+            '014',
+            '400000'
+        )
+    );*/</span>
+
+    <span class="nv">$params</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span>
+        <span class="s1">'paymentAmount'</span> <span class="o">=&gt;</span> <span class="nv">$paymentAmount</span><span class="p">,</span>
+        <span class="s1">'merchantOrderId'</span> <span class="o">=&gt;</span> <span class="nv">$merchantOrderId</span><span class="p">,</span>
+        <span class="s1">'productDetails'</span> <span class="o">=&gt;</span> <span class="nv">$productDetails</span><span class="p">,</span>
+        <span class="s1">'additionalParam'</span> <span class="o">=&gt;</span> <span class="nv">$additionalParam</span><span class="p">,</span>
+        <span class="s1">'merchantUserInfo'</span> <span class="o">=&gt;</span> <span class="nv">$merchantUserInfo</span><span class="p">,</span>
+        <span class="s1">'customerVaName'</span> <span class="o">=&gt;</span> <span class="nv">$customerVaName</span><span class="p">,</span>
+        <span class="s1">'email'</span> <span class="o">=&gt;</span> <span class="nv">$email</span><span class="p">,</span>
+        <span class="s1">'phoneNumber'</span> <span class="o">=&gt;</span> <span class="nv">$phoneNumber</span><span class="p">,</span>
+        <span class="s1">'itemDetails'</span> <span class="o">=&gt;</span> <span class="nv">$itemDetails</span><span class="p">,</span>
+        <span class="s1">'customerDetail'</span> <span class="o">=&gt;</span> <span class="nv">$customerDetail</span><span class="p">,</span>
+        <span class="c1">//'creditCardDetail' =&gt; $creditCardDetail,
+</span>        <span class="s1">'callbackUrl'</span> <span class="o">=&gt;</span> <span class="nv">$callbackUrl</span><span class="p">,</span>
+        <span class="s1">'returnUrl'</span> <span class="o">=&gt;</span> <span class="nv">$returnUrl</span><span class="p">,</span>
+        <span class="s1">'expiryPeriod'</span> <span class="o">=&gt;</span> <span class="nv">$expiryPeriod</span>
+        <span class="c1">//'paymentMethod' =&gt; $paymentMethod
+</span>    <span class="p">);</span>
+
+    <span class="nv">$params_string</span> <span class="o">=</span> <span class="nb">json_encode</span><span class="p">(</span><span class="nv">$params</span><span class="p">);</span>
+    <span class="c1">//echo $params_string;
+</span>    <span class="nv">$url</span> <span class="o">=</span> <span class="s1">'https://api-sandbox.duitku.com/api/merchant/createinvoice'</span><span class="p">;</span> <span class="c1">// Sandbox
+</span>    <span class="c1">// $url = 'https://api-prod.duitku.com/api/merchant/createinvoice'; // Production
+</span>
+    <span class="c1">//log transaksi untuk debug 
+</span>    <span class="c1">// file_put_contents('log_createInvoice.txt', "* log *\r\n", FILE_APPEND | LOCK_EX);
+</span>    <span class="c1">// file_put_contents('log_createInvoice.txt', $params_string . "\r\n\r\n", FILE_APPEND | LOCK_EX);
+</span>    <span class="c1">// file_put_contents('log_createInvoice.txt', 'x-duitku-signature:' . $signature . "\r\n\r\n", FILE_APPEND | LOCK_EX);
+</span>    <span class="c1">// file_put_contents('log_createInvoice.txt', 'x-duitku-timestamp:' . $timestamp . "\r\n\r\n", FILE_APPEND | LOCK_EX);
+</span>    <span class="c1">// file_put_contents('log_createInvoice.txt', 'x-duitku-merchantcode:' . $merchantCode . "\r\n\r\n", FILE_APPEND | LOCK_EX);
+</span>    <span class="nv">$ch</span> <span class="o">=</span> <span class="nb">curl_init</span><span class="p">();</span>
+
+
+    <span class="nb">curl_setopt</span><span class="p">(</span><span class="nv">$ch</span><span class="p">,</span> <span class="nx">CURLOPT_URL</span><span class="p">,</span> <span class="nv">$url</span><span class="p">);</span> 
+    <span class="nb">curl_setopt</span><span class="p">(</span><span class="nv">$ch</span><span class="p">,</span> <span class="nx">CURLOPT_CUSTOMREQUEST</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">);</span>                                                                     
+    <span class="nb">curl_setopt</span><span class="p">(</span><span class="nv">$ch</span><span class="p">,</span> <span class="nx">CURLOPT_POSTFIELDS</span><span class="p">,</span> <span class="nv">$params_string</span><span class="p">);</span>                                                                  
+    <span class="nb">curl_setopt</span><span class="p">(</span><span class="nv">$ch</span><span class="p">,</span> <span class="nx">CURLOPT_RETURNTRANSFER</span><span class="p">,</span> <span class="kc">true</span><span class="p">);</span>                                                                      
+    <span class="nb">curl_setopt</span><span class="p">(</span><span class="nv">$ch</span><span class="p">,</span> <span class="nx">CURLOPT_HTTPHEADER</span><span class="p">,</span> <span class="k">array</span><span class="p">(</span>                                                                          
+        <span class="s1">'Content-Type: application/json'</span><span class="p">,</span>                                                                                
+        <span class="s1">'Content-Length: '</span> <span class="o">.</span> <span class="nb">strlen</span><span class="p">(</span><span class="nv">$params_string</span><span class="p">),</span>
+        <span class="s1">'x-duitku-signature:'</span> <span class="o">.</span> <span class="nv">$signature</span> <span class="p">,</span>
+        <span class="s1">'x-duitku-timestamp:'</span> <span class="o">.</span> <span class="nv">$timestamp</span> <span class="p">,</span>
+        <span class="s1">'x-duitku-merchantcode:'</span> <span class="o">.</span> <span class="nv">$merchantCode</span>    
+        <span class="p">)</span>                                                                       
+    <span class="p">);</span>   
+    <span class="nb">curl_setopt</span><span class="p">(</span><span class="nv">$ch</span><span class="p">,</span> <span class="nx">CURLOPT_SSL_VERIFYPEER</span><span class="p">,</span> <span class="k">FALSE</span><span class="p">);</span>
+
+    <span class="c1">//execute post
+</span>    <span class="nv">$request</span> <span class="o">=</span> <span class="nb">curl_exec</span><span class="p">(</span><span class="nv">$ch</span><span class="p">);</span>
+    <span class="nv">$httpCode</span> <span class="o">=</span> <span class="nb">curl_getinfo</span><span class="p">(</span><span class="nv">$ch</span><span class="p">,</span> <span class="nx">CURLINFO_HTTP_CODE</span><span class="p">);</span>
+
+    <span class="k">if</span><span class="p">(</span><span class="nv">$httpCode</span> <span class="o">==</span> <span class="mi">200</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="nv">$result</span> <span class="o">=</span> <span class="nb">json_decode</span><span class="p">(</span><span class="nv">$request</span><span class="p">,</span> <span class="kc">true</span><span class="p">);</span>
+        <span class="c1">//header('location: '. $result['paymentUrl']);
+</span>        <span class="nb">print_r</span><span class="p">(</span><span class="nv">$result</span><span class="p">,</span> <span class="kc">false</span><span class="p">);</span>
+        <span class="c1">// echo "paymentUrl :". $result['paymentUrl'] . "&lt;br /&gt;";
+</span>        <span class="c1">// echo "reference :". $result['reference'] . "&lt;br /&gt;";
+</span>        <span class="c1">// echo "statusCode :". $result['statusCode'] . "&lt;br /&gt;";
+</span>        <span class="c1">// echo "statusMessage :". $result['statusMessage'] . "&lt;br /&gt;";
+</span>    <span class="p">}</span>
+    <span class="k">else</span>
+    <span class="p">{</span>
+        <span class="c1">// echo $httpCode . " " . $request ;
+</span>        <span class="k">echo</span> <span class="nv">$request</span> <span class="p">;</span>
+    <span class="p">}</span>
+<span class="cp">?&gt;</span>
+</code></pre><pre class="highlight shell tab-shell"><code>curl --location --request POST <span class="s1">'https://api-sandbox.duitku.com/api/merchant/createInvoice'</span> <span class="se">\</span>
+--header <span class="s1">'x-duitku-signature: f40731428e7c3669bed8669b660afa4ef619754af46dfb2ad58b3ce223209bcf'</span> <span class="se">\</span>
+--header <span class="s1">'x-duitku-timestamp: 1629219840000'</span> <span class="se">\</span>
+--header <span class="s1">'x-duitku-merchantcode: DXXXX'</span> <span class="se">\</span>
+--header <span class="s1">'Content-Type: application/json'</span> <span class="se">\</span>
+--data-raw
+<span class="o">{</span> 
+   <span class="s2">"paymentAmount"</span>:40000,
+   <span class="s2">"merchantOrderId"</span>:<span class="s2">"1579838431"</span>,
+   <span class="s2">"productDetails"</span>:<span class="s2">"Test Pay with duitku"</span>,
+   <span class="s2">"additionalParam"</span>:<span class="s2">""</span>,
+   <span class="s2">"merchantUserInfo"</span>:<span class="s2">""</span>,
+   <span class="s2">"paymentMethod"</span>:<span class="s2">""</span>,
+   <span class="s2">"customerVaName"</span>:<span class="s2">"John Doe"</span>,
+   <span class="s2">"email"</span>:<span class="s2">"<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="82f6e7f1f6c2f6e7f1f6ace1edef">[email&#160;protected]</a>"</span>,
+   <span class="s2">"phoneNumber"</span>:<span class="s2">"08123456789"</span>,
+   <span class="s2">"itemDetails"</span>:[ 
+      <span class="o">{</span> 
+         <span class="s2">"name"</span>:<span class="s2">"Test Item 1"</span>,
+         <span class="s2">"price"</span>:10000,
+         <span class="s2">"quantity"</span>:1
+      <span class="o">}</span>,
+      <span class="o">{</span> 
+         <span class="s2">"name"</span>:<span class="s2">"Test Item 2"</span>,
+         <span class="s2">"price"</span>:30000,
+         <span class="s2">"quantity"</span>:3
+      <span class="o">}</span>
+   <span class="o">]</span>,
+   <span class="s2">"customerDetail"</span>:<span class="o">{</span> 
+      <span class="s2">"firstName"</span>:<span class="s2">"John"</span>,
+      <span class="s2">"lastName"</span>:<span class="s2">"Doe"</span>,
+      <span class="s2">"email"</span>:<span class="s2">"<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="92e6f7e1e6d2e6f7e1e6bcf1fdff">[email&#160;protected]</a>"</span>,
+      <span class="s2">"phoneNumber"</span>:<span class="s2">"08123456789"</span>,
+      <span class="s2">"billingAddress"</span>:<span class="o">{</span> 
+         <span class="s2">"firstName"</span>:<span class="s2">"John"</span>,
+         <span class="s2">"lastName"</span>:<span class="s2">"Doe"</span>,
+         <span class="s2">"address"</span>:<span class="s2">"Jl. Kembangan Raya"</span>,
+         <span class="s2">"city"</span>:<span class="s2">"Jakarta"</span>,
+         <span class="s2">"postalCode"</span>:<span class="s2">"11530"</span>,
+         <span class="s2">"phone"</span>:<span class="s2">"08123456789"</span>,
+         <span class="s2">"countryCode"</span>:<span class="s2">"ID"</span>
+      <span class="o">}</span>,
+      <span class="s2">"shippingAddress"</span>:<span class="o">{</span> 
+         <span class="s2">"firstName"</span>:<span class="s2">"John"</span>,
+         <span class="s2">"lastName"</span>:<span class="s2">"Doe"</span>,
+         <span class="s2">"address"</span>:<span class="s2">"Jl. Kembangan Raya"</span>,
+         <span class="s2">"city"</span>:<span class="s2">"Jakarta"</span>,
+         <span class="s2">"postalCode"</span>:<span class="s2">"11530"</span>,
+         <span class="s2">"phone"</span>:<span class="s2">"08123456789"</span>,
+         <span class="s2">"countryCode"</span>:<span class="s2">"ID"</span>
+      <span class="o">}</span>,
+      <span class="s2">"merchantCustomerId"</span>:<span class="s2">""</span>
+   <span class="o">}</span>,
+   <span class="s2">"creditCardDetail"</span>: <span class="o">{</span>
+        <span class="s2">"saveCardToken"</span>: 0
+   <span class="o">}</span>,
+   <span class="s2">"callbackUrl"</span>:<span class="s2">"http:</span><span class="se">\/\/</span><span class="s2">example.com</span><span class="se">\/</span><span class="s2">api-pop</span><span class="se">\/</span><span class="s2">backend</span><span class="se">\/</span><span class="s2">callback.php"</span>,
+   <span class="s2">"returnUrl"</span>:<span class="s2">"http:</span><span class="se">\/\/</span><span class="s2">example.com</span><span class="se">\/</span><span class="s2">api-pop</span><span class="se">\/</span><span class="s2">backend</span><span class="se">\/</span><span class="s2">redirect.php"</span>,
+   <span class="s2">"expiryPeriod"</span>:10
+<span class="o">}</span>
+</code></pre>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Tipe</th>
+<th>Wajib</th>
+<th>Deskripsi</th>
+<th>Contoh</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>paymentAmount</td>
+<td>integer</td>
+<td><p>&#x2713;<p></td>
+<td>Nominal pembayaran.</td>
+<td>150000</td>
+</tr>
+<tr>
+<td>merchantOrderId</td>
+<td>string(50)</td>
+<td><p>&#x2713;<p></td>
+<td><em>Order</em> ID dari <em>merchant</em>.</td>
+<td>abcde12345</td>
+</tr>
+<tr>
+<td>productDetails</td>
+<td>string(255)</td>
+<td><p>&#x2713;<p></td>
+<td>Detail produk.</td>
+<td>Pembayaran untuk Toko Contoh</td>
+</tr>
+<tr>
+<td>email</td>
+<td>string(255)</td>
+<td><p>&#x2713;<p></td>
+<td><em>Email</em> pelanggan <em>merchant</em>.</td>
+<td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bfc6d0cacde0dccacccbd0d2dacdffdad2ded6d391dcd0d2">[email&#160;protected]</a></td>
+</tr>
+<tr>
+<td>additionalParam</td>
+<td>string(255)</td>
+<td><p>✗<p></td>
+<td>Parameter tambahan (opsional).</td>
+<td></td>
+</tr>
+<tr>
+<td>merchantUserInfo</td>
+<td>string(255)</td>
+<td><p>✗<p></td>
+<td><em>Username</em> atau <em>email</em> pelanggan (opsional).</td>
+<td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bbcfdec8cffbdec3dad6cbd7de95d8d4d6">[email&#160;protected]</a></td>
+</tr>
+<tr>
+<td>customerVaName</td>
+<td>string(20)</td>
+<td><p>✗<p></td>
+<td>Nama yang akan muncul pada halaman konfirmasi pembayaran.</td>
+<td>John Doe</td>
+</tr>
+<tr>
+<td>phoneNumber</td>
+<td>string(50)</td>
+<td><p>✗<p></td>
+<td>Nomor telepon pelanggan (opsional).</td>
+<td>08123456789</td>
+</tr>
+<tr>
+<td>itemDetails</td>
+<td><a href="#item-details">itemDetails</a></td>
+<td><p>✗<p></td>
+<td>Informasi detail barang (opsional).</td>
+<td></td>
+</tr>
+<tr>
+<td>customerDetail</td>
+<td><a href="#customer-detail">customerDetail</a></td>
+<td><p>✗<p></td>
+<td>Informasi detail pelanggan (opsional).</td>
+<td></td>
+</tr>
+<tr>
+<td>callbackUrl</td>
+<td>string(255)</td>
+<td><p>&#x2713;<p></td>
+<td>URL untuk transaksi <em>callback</em>.</td>
+<td>http://example.com/api-pop/backend/callback.php</td>
+</tr>
+<tr>
+<td>returnUrl</td>
+<td>string(255)</td>
+<td><p>&#x2713;<p></td>
+<td>URL untuk redirect apabila transaksi telah selesai atau dibatalkan.</td>
+<td>http://example.com/api-pop/backend/redirect.php</td>
+</tr>
+<tr>
+<td>expiryPeriod</td>
+<td>integer</td>
+<td><p>✗<p></td>
+<td>Masa berlaku transaksi sebelum kedaluarsa.</td>
+<td>5, 10 or 60 (dalam menit)</td>
+</tr>
+<tr>
+<td>paymentMethod</td>
+<td>string</td>
+<td><p>✗<p></td>
+<td><a href="#payment-method">Payment Method</a> adalah sebuah kode metode pembayaran.</td>
+<td>VC</td>
+</tr>
+<tr>
+<td>creditCardDetail</td>
+<td><a href="#credit-card-detail">creditCardDetail</a></td>
+<td><p>✗</p></td>
+<td>Detail parameter untuk pembayaran kartu kredit (opsional).</td>
+<td></td>
+</tr>
+</tbody></table>
+
+<p>Duitku menggunakan <code>merchantCode</code> dan <code>apiKey</code> untuk memberi akses API. Anda dapat membuat <code>merchantCode</code> pada <a href="https://passport.duitku.com/merchant/Project/" target="_blank"><i>Merchant Portal</i></a>.</p>
+
+<aside class="success">
+Berikut ini yang dapat anda lakukan:
+    <ul>
+        <li><code>productDetails</code> dapat anda isikan dengan keterangan produk barang atau jasa yang anda sediakan. Anda juga dapat menyisipkan
+        nama toko atau merek anda untuk lebih jelasnya. Lalu, pada <code>itemDetails</code>  sebagai contohnya dapat anda isi variant dari produk atau detail model produk, 
+        dan hal lainnya yang mendetail tentang produk/jasa yang tercantum pada transaksi tersebut.</li>
+        <li>Pastikan nominal <code>paymentAmount</code> setara dengan jumlah dari nominal <code>itemDetails</code> yang ada.</li>
+        <li><code>merchantOrderId</code> adalah ID transaksi yang terdapat di setiap <em>request</em> transaksi. Setiap <em>request</em> untuk transaksi baru harus menggunakan ID yang baru.</li>
+        <li>Jika anda menggunakan <code>additionalParam</code>, mohon pastikan parameter yang anda kirim di dalamnya berbentuk URL <em>encode</em>.</li>
+        <li>Untuk transaksi Tokenise (VC or MG), parameter <code>email</code>, <code>customerDetail.email</code>, <code>customerDetail.merchantCustomerId</code>, dan <code>creditCardDetail.saveCardToken</code> menjadi wajib.</li> 
+    </ul>
+</aside>
+
+<aside class="warning">
+    Metode <code>signature</code> sebelumnya yang menggunakan SHA256 sudah usang (obsolete).
+</aside>
+<h3 id='respon-parameter'>Respon Parameter</h3><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"merchantCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DXXXX"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DXXXXS875LXXXX32IJZ7"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"paymentUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://app-sandbox.duitku.com/redirect_checkout?reference=DXXXXS875LXXXX32IJZ7"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"statusCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"statusMessage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SUCCESS"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Tipe</th>
+<th>Deskripsi</th>
+<th>Contoh</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>merchantCode</td>
+<td>string</td>
+<td><a href="#kode-merchant"><em>Merchant code</em></a> dari Duitku.</td>
+<td>DXXXX</td>
+</tr>
+<tr>
+<td>reference</td>
+<td>string</td>
+<td>Referensi dari Duitku (perlu disimpan pada system).</td>
+<td>DXXXXS875LXXXX32IJZ7</td>
+</tr>
+<tr>
+<td>paymentUrl</td>
+<td>string</td>
+<td>URL pembayaran jika anda ingin menggunakan halaman pembayaran Duitku.</td>
+<td>https://app-sandbox.duitku.com/redirect_checkout?reference=DXXXXS875LXXXX32IJZ7</td>
+</tr>
+<tr>
+<td>statusCode</td>
+<td>string</td>
+<td>Respon kode status.</td>
+<td>00</td>
+</tr>
+<tr>
+<td>statusMessage</td>
+<td>string</td>
+<td>Respon status.</td>
+<td>Success</td>
+</tr>
+</tbody></table>
+
+<aside class="notice">
+    Anda akan memiliki response yang sama selama 5 menit pada <i>request</i> dengan <i>order ID</i> yang sama. Jika, terdapat perubahan pada pesanan, mohon untuk menunggu sekitar 5 menit lalu <i>request</i> ulang kembali. Jika anda melakukan <i>request</i> yang banyak ke API <i>create invoice</i> API di satu waktu dengan <i>order ID</i> yang sama. Hal ini akan memberikanmu respon <i>error</i> seperti <code>The transaction is still in progress</code> atau <code>Amount is different please try again later</code>. <a href="#errors">lihat lainnya</a>.
+</aside>
+<h2 id='obyek-json'>Obyek JSON</h2>
+<p>Koleksi obyek JSON.</p>
+<h3 id='item-details'><em>Item Details</em></h3><pre class="highlight json tab-json"><code><span class="s2">"itemDetails"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+    </span><span class="s2">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Apel"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">50000</span><span class="w">
+</span><span class="p">}]</span><span class="w">
+</span></code></pre>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Tipe</th>
+<th>Wajib</th>
+<th>Deskripsi</th>
+<th>Contoh</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>name</td>
+<td>string(50)</td>
+<td><p>&#x2713;<p></td>
+<td>Nama barang.</td>
+<td>Apel</td>
+</tr>
+<tr>
+<td>quantity</td>
+<td>integer</td>
+<td><p>&#x2713;<p></td>
+<td>Banyaknya barang.</td>
+<td>2</td>
+</tr>
+<tr>
+<td>price</td>
+<td>integer</td>
+<td><p>&#x2713;<p></td>
+<td>Harga barang. </br>Catatan: Tidak diperkenankan menggunakan desimal.</td>
+<td>50000</td>
+</tr>
+</tbody></table>
+
+<aside class="notice">
+Total dari semua <code>price</code> yang berada di detail barang harus sama dengan <code>paymentAmount</code>.
+</aside>
+<h3 id='customer-detail'><em>Customer Detail</em></h3><pre class="highlight json tab-json"><code><span class="s2">"customerDetail"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="s2">"firstName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"lastName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3c48594f487c48594f48125f5351">[email&#160;protected]</a>"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"phoneNumber"</span><span class="p">:</span><span class="w"> </span><span class="s2">"081234567890"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"billingAddress"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="s2">"firstName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"lastName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"St Panjang"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"city"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jakarta"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"postalCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"41011"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"phone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"081234567890"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"countryCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ID"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="s2">"shippingAddress"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="s2">"firstName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"lastName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"St Panjang"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"city"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jakarta"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"postalCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"41011"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"phone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"081234567890"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"countryCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ID"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="s2">"merchantCustomerId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"id_customer"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Tipe</th>
+<th>Wajib</th>
+<th>Deskripsi</th>
+<th>Contoh</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>firstName</td>
+<td>string(50)</td>
+<td><p>✗<p></td>
+<td>Nama depan pelanggan.</td>
+<td>John</td>
+</tr>
+<tr>
+<td>lastName</td>
+<td>string(50)</td>
+<td><p>✗<p></td>
+<td>Nama belakang pelanggan.</td>
+<td>Doe</td>
+</tr>
+<tr>
+<td>email</td>
+<td>string(50)</td>
+<td><p>✗<p></td>
+<td>Email pelanggan.</td>
+<td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b5c1d0c6c1f5c1d0c6c19bd6dad8">[email&#160;protected]</a></td>
+</tr>
+<tr>
+<td>phoneNumber</td>
+<td>string(50)</td>
+<td><p>✗<p></td>
+<td>Nomor telepon pelanggan.</td>
+<td>081234567890</td>
+</tr>
+<tr>
+<td>billingAddress</td>
+<td><a href="#address">Address</a></td>
+<td><p>✗<p></td>
+<td>Alamat tagihan pelanggan.</td>
+<td></td>
+</tr>
+<tr>
+<td>shippingAddress</td>
+<td><a href="#address">Address</a></td>
+<td><p>✗<p></td>
+<td>Alamat pengiriman pelanggan.</td>
+<td></td>
+</tr>
+<tr>
+<td>merchantCustomerId</td>
+<td>String(100)</td>
+<td><p>✗</p></td>
+<td>ID unik pelanggan milik merchant, wajib untuk fitur tokenisasi.</td>
+<td>id_customer</td>
+</tr>
+</tbody></table>
+<h3 id='address'>Address</h3><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="s2">"firstName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"lastName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"St Panjang"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"city"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jakarta"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"postalCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"41011"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"phone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"081234567890"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"countryCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ID"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Tipe</th>
+<th>Wajib</th>
+<th>Deskripsi</th>
+<th>Contoh</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>firstName</td>
+<td>string(50)</td>
+<td><p>✗<p></td>
+<td>Nama depan pelanggan.</td>
+<td>John</td>
+</tr>
+<tr>
+<td>lastName</td>
+<td>string(50)</td>
+<td><p>✗<p></td>
+<td>Nama belakang pelanggan.</td>
+<td>Doe</td>
+</tr>
+<tr>
+<td>address</td>
+<td>string(50)</td>
+<td><p>✗<p></td>
+<td>Alamat tagihan atau pengiriman.</td>
+<td>St Panjang</td>
+</tr>
+<tr>
+<td>city</td>
+<td>string(50)</td>
+<td><p>✗<p></td>
+<td>Kota pada alamat.</td>
+<td>Jakarta</td>
+</tr>
+<tr>
+<td>postalCode</td>
+<td>string(50)</td>
+<td><p>✗<p></td>
+<td>Kode pos alamat.</td>
+<td>41011</td>
+</tr>
+<tr>
+<td>phone</td>
+<td>string(50)</td>
+<td><p>✗<p></td>
+<td>Nomor telepon untuk pengiriman atau tagihan.</td>
+<td>081234567890</td>
+</tr>
+<tr>
+<td>countryCode</td>
+<td>string(50)</td>
+<td><p>✗<p></td>
+<td>ISO 3166-1 alpha-3.</td>
+<td>ID</td>
+</tr>
+</tbody></table>
+<h3 id='credit-card-detail'><em>Credit Card Detail</em></h3>
+<p>Berikut ini adalah parameter tambahan untuk request transaksi menggunakan channel kartu kredit bersifat opsional.</p>
+<pre class="highlight json tab-json"><code><span class="s2">"creditCardDetail"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+  </span><span class="s2">"saveCardToken"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"acquirer"</span><span class="p">:</span><span class="s2">"014"</span><span class="p">,</span><span class="w">
+  </span><span class="s2">"binWhitelist"</span><span class="p">:[</span><span class="s2">"014"</span><span class="p">,</span><span class="s2">"022"</span><span class="p">,</span><span class="w"> </span><span class="s2">"400000"</span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Tipe</th>
+<th>Wajib</th>
+<th>Keterangan</th>
+<th>Contoh</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>saveCardToken</td>
+<td>int(1)</td>
+<td><p>✗<p></td>
+<td>Parameter ini menentukan jenis token yang akan dibuat:<br> • <code>1</code> – Menghasilkan token kartu kredit untuk transaksi 3-D Secure (3DS). Gunakan opsi ini ketika token dibutuhkan khusus untuk proses pembayaran yang aman dan memerlukan autentikasi pemegang kartu.<br> • <code>2</code> – Menghasilkan token kartu kredit yang ditujukan untuk transaksi berulang atau otomatis, seperti penagihan langganan. Gunakan opsi ini ketika token perlu mendukung transaksi di masa depan tanpa autentikasi tambahan dari pemegang kartu.</td>
+<td>2</td>
+</tr>
+<tr>
+<td>acquirer</td>
+<td>string(3)</td>
+<td><p>✗</p></td>
+<td>Anda dapat menentukan acquirer bank yang akan digunakan pada transaksi yang akan dilakukan.<br> • <code>014</code> untuk BCA. <br> • <code>022</code> untuk CIMB.</td>
+<td>014</td>
+</tr>
+<tr>
+<td>binWhitelist</td>
+<td>array string(6)</td>
+<td><p>✗</p></td>
+<td>Parameter untuk membatasi kartu kredit yang diizinkan pada transaksi. Menggunakan kode bank(3 digit) atau nomor bin kartu kredit(6 digit). Maksimal 25 list bin.</td>
+<td>014, 022, 400000</td>
+</tr>
+</tbody></table>
+<h2 id='callback'><em>Callback</em></h2><pre class="highlight php tab-php"><code><span class="cp">&lt;?php</span>
+    <span class="nv">$apiKey</span> <span class="o">=</span> <span class="s1">'XXXXXXXCX17XXXX5XX5XXXXXX0X3XXAF'</span><span class="p">;</span> <span class="c1">// API key anda
+</span>    <span class="nv">$merchantCode</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'merchantCode'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'merchantCode'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$amount</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'amount'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'amount'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$merchantOrderId</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'merchantOrderId'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'merchantOrderId'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$productDetail</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'productDetail'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'productDetail'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$additionalParam</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'additionalParam'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'additionalParam'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$paymentCode</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'paymentCode'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'paymentCode'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$resultCode</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'resultCode'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'resultCode'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$merchantUserId</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'merchantUserId'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'merchantUserId'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$reference</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'reference'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'reference'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$signature</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'signature'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'signature'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$publisherOrderId</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'publisherOrderId'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'publisherOrderId'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$spUserHash</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'spUserHash'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'spUserHash'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$settlementDate</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'settlementDate'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'settlementDate'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$issuerCode</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'issuerCode'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'issuerCode'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$bankAppCode</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'bankAppCode'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'bankAppCode'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$bankOrderId</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'bankOrderId'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'bankOrderId'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$bankRespCode</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'bankRespCode'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'bankRespCode'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$bankRespMsg</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'bankRespMsg'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'bankRespMsg'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$cardName</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'cardName'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'cardName'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$cardType</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'cardType'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'cardType'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$maskedNumber</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'maskedNumber'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'maskedNumber'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$tokenId</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'tokenId'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'tokenId'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$transactionState</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'transactionState'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'transactionState'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span>  
+    <span class="nv">$transactionStateStatus</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'transactionStateStatus'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'transactionStateStatus'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$merchantCustomerId</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'merchantCustomerId'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'merchantCustomerId'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$expiryDate</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'expiryDate'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'expiryDate'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+    <span class="nv">$customerName</span> <span class="o">=</span> <span class="nb">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">'customerName'</span><span class="p">])</span> <span class="o">?</span> <span class="nv">$_POST</span><span class="p">[</span><span class="s1">'customerName'</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span> 
+
+    <span class="c1">//log callback untuk debug 
+</span>    <span class="c1">// file_put_contents('callback.txt', "* Callback *\r\n", FILE_APPEND | LOCK_EX);
+</span>
+    <span class="k">if</span><span class="p">(</span><span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$merchantCode</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$amount</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$merchantOrderId</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="k">empty</span><span class="p">(</span><span class="nv">$signature</span><span class="p">))</span>
+    <span class="p">{</span>   
+        <span class="c1">// Generate signature
+</span>        <span class="nv">$stringToSign</span> <span class="o">=</span> <span class="nv">$merchantCode</span> <span class="o">.</span> <span class="nv">$amount</span> <span class="o">.</span> <span class="nv">$merchantOrderId</span><span class="p">;</span>
+        <span class="nv">$calcSignature</span> <span class="o">=</span> <span class="nb">hash_hmac</span><span class="p">(</span><span class="s1">'sha256'</span><span class="p">,</span> <span class="nv">$stringToSign</span><span class="p">,</span> <span class="nv">$apiKey</span><span class="p">);</span>
+
+        <span class="k">if</span><span class="p">(</span><span class="nv">$signature</span> <span class="o">==</span> <span class="nv">$calcSignature</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="c1">//Callback tervalidasi
+</span>            <span class="c1">//Silahkan rubah status transaksi anda disini
+</span>            <span class="c1">// file_put_contents('callback.txt', "* Berhasil *\r\n\r\n", FILE_APPEND | LOCK_EX);
+</span>
+        <span class="p">}</span>
+        <span class="k">else</span>
+        <span class="p">{</span>
+            <span class="c1">// file_put_contents('callback.txt', "* Bad Signature *\r\n\r\n", FILE_APPEND | LOCK_EX);
+</span>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">Exception</span><span class="p">(</span><span class="s1">'Bad Signature'</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">else</span>
+    <span class="p">{</span>
+        <span class="c1">// file_put_contents('callback.txt', "* Bad Parameter *\r\n\r\n", FILE_APPEND | LOCK_EX);
+</span>        <span class="k">throw</span> <span class="k">new</span> <span class="nx">Exception</span><span class="p">(</span><span class="s1">'Bad Parameter'</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="cp">?&gt;</span>
+</code></pre><pre class="highlight shell tab-shell"><code>curl --location --request POST <span class="s1">'http://example.com/api-pop/backend/callback.php'</span> <span class="se">\</span>
+--header <span class="s1">'Content-Type: application/x-www-form-urlencoded'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'merchantOrderId=abcde12345'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'amount=150000'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'merchantCode=DXXXX'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'productDetails=Pembayaran untuk Toko Contoh'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'additionalParam=contoh param'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'paymentCode=VA'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'resultCode=00'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="630e0611000b020d17361006112a075e1706101723061b020e130f064d000c0e">[email&#160;protected]</a>'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'reference=DXXXXCX80TXXX5Q70QCI'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'signature=d842db69f70501fe69487b3d957611c2d4e47335f390a5895b0a762a1bf1f1a0'</span><span class="se">\</span>
+--data-urlencode <span class="s1">'publisherOrderId=MGUHWKJX3M1KMSQN5'</span><span class="se">\</span>
+--data-urlencode <span class="s1">'spUserHash=xxxyyyzzz'</span><span class="se">\</span>
+--data-urlencode <span class="s1">'settlementDate=2023-07-25'</span><span class="se">\</span>
+--data-urlencode <span class="s1">'issuerCode=93600523'</span><span class="se">\</span>
+--data-urlencode <span class="s1">'customerName=Bam**** Maul***'</span><span class="se">\</span>
+--data-urlencode <span class="s1">'bankAppCode=571996'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'bankOrderId=30000001409'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'bankRespCode=00'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'bankRespMsg=Approved'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'cardName=John Doe'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'cardType=Master Card'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'maskedNumber=557781xxxxxx0004'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'tokenId=7bd2XXX119ab4645abcdXXXa63b119b2'</span><span class="se">\</span>
+--data-urlencode <span class="s1">'transactionState=AUTHORIZED'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'transactionStateStatus=Success'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'merchantCustomerId=id_customer'</span> <span class="se">\</span>
+--data-urlencode <span class="s1">'expiryDate=05/28'</span> <span class="se">\</span>
+</code></pre>
+<p>Pada saat pelanggan melakukan pembayaran. Duitku akan mengirimkan HTTP POST yang menyertakan hasil pembayaran suatu tagihan dari pelanggan.
+Merchant perlu menyediakan halaman untuk menerima callback tersebut. Supaya dapat memproses hasil transaksi yang telah dilakukan oleh pelanggan.</p>
+
+<aside class="notice">
+    Silahkan untuk menambahkan IP outgoing Duitku berikut untuk kebutuhan whitelist.
+    <br></br>
+    Production : <strong><code>182.23.85.14</code></strong>, <strong><code>103.177.101.190</code></strong>, <code>182.23.85.8</code>, <code>182.23.85.9</code>, <code>182.23.85.10</code>, <code>182.23.85.13</code>, <code>103.177.101.184</code>, <code>103.177.101.185</code>, <code>103.177.101.186</code>, <code>103.177.101.189</code>
+    <br></br> 
+    Sandbox : <code>182.23.85.11</code>, <code>182.23.85.12</code>, <code>103.177.101.187</code>, <code>103.177.101.188</code>
+</aside>
+
+<aside class="success">
+    <strong>Requirements:</strong>
+    <ul>
+        <li>PORT: 80 atau 443</li>
+        <li>URL: Harus dapat diakses secara publik</li>
+        <li>POST Response: Mengembalikan HTTP 200 OK</li>
+    </ul>
+</aside>
+<h3 id='parameter'>Parameter</h3>
+<p>Method : <code>HTTP POST</code></p>
+
+<p>Type : <code>x-www-form-urlencoded</code></p>
+
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Deskripsi</th>
+<th>Contoh</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>merchantCode</td>
+<td><a href="#create-invoice"><em>merchant code</em></a> dari Duitku.</td>
+<td>D0010</td>
+</tr>
+<tr>
+<td>amount</td>
+<td>Nominal pembayaran.</td>
+<td>150000</td>
+</tr>
+<tr>
+<td>merchantOrderId</td>
+<td>Order ID dari <em>merchant</em>.</td>
+<td>abcde12345</td>
+</tr>
+<tr>
+<td>productDetail</td>
+<td>Detail produk.</td>
+<td>Pembayaran untuk Toko Contoh</td>
+</tr>
+<tr>
+<td>additionalParam</td>
+<td>Parameter tambahan (opsional).</td>
+<td></td>
+</tr>
+<tr>
+<td>paymentCode</td>
+<td>Metode pembayaran.</td>
+<td>VC</td>
+</tr>
+<tr>
+<td>resultCode</td>
+<td>Status pembayaran.</td>
+<td>00 - Success </br> 01 - Failed</td>
+</tr>
+<tr>
+<td>merchantUserId</td>
+<td><em>User</em> ID dari <em>merchant</em>.</td>
+<td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="196d7c6a6d597c61787469757c377a7674">[email&#160;protected]</a></td>
+</tr>
+<tr>
+<td>reference</td>
+<td>Nomor referensi dari Duitku, harap disimpan untuk melakukan pengecekan transaksi.</td>
+<td>DXXXXS875LXXXX32IJZ7</td>
+</tr>
+<tr>
+<td>signature</td>
+<td>Kode identifikasi transaksi. Berisikan parameter keamanan sebagai acuan bahwa request yang diterima berasal dari server Duitku. Signature dihasilkan menggunakan metode HMAC SHA256.</br> Formula: </br><code>stringToSign = merchantcode + amount + merchantOrderId</code> </br> <code>signature = HMAC_SHA256(stringToSign, merchantKey)</code></td>
+<td>f40731428e7c3669bed8669b660afa4ef619754af46dfb2ad58b3ce223209bcf</td>
+</tr>
+<tr>
+<td>publisherOrderId</td>
+<td>Nomor unik pembayaran transaksi dari Duitku. Mohon disimpan untuk keperluan pencatatan atau pelacakan transaksi.</td>
+<td>MGUHWKJX3M1KMSQN5</td>
+</tr>
+<tr>
+<td>spUserHash</td>
+<td>Akan dikirimkan melalui callback jika metode pembayaran menggunakan ShopeePay(QRIS, App, and Account Link). Jika, nilai parameter berikut ini mengandung alphabet dan numeric. Maka, kemungkinan telah dibayarkan menggunakan Shopee.</td>
+<td>xxxyyyzzz</td>
+</tr>
+<tr>
+<td>settlementDate</td>
+<td>Informasi waktu estimasi penyelesaian. </br>Format: <code>YYYY-MM-DD</code></td>
+<td>2023-07-25</td>
+</tr>
+<tr>
+<td>issuerCode</td>
+<td>Informasi kode issuer dari QRIS.</br>lihat daftar <em>issuer</em> <a href="#daftar-issuer-qris">disini</a>.</td>
+<td>93600523</td>
+</tr>
+<tr>
+<td>customerName</td>
+<td>Pengidentifikasi akun <em>issuer</em> QRIS. Tergantung pada <em>issuer</em>-nya, nilainya dapat berupa nama akun atau nomor telepon. Nilai yang dikembalikan mungkin sebagian disembunyikan. Hanya berlaku pada metode pembayaran Nobu QRIS (NQ) dan Nusapay QRIS (SQ).</td>
+<td>Bam**** Maul***</td>
+</tr>
+<tr>
+<td>bankAppCode</td>
+<td><em>Authorization</em> ID dari bank.</td>
+<td>571996</td>
+</tr>
+<tr>
+<td>bankOrderId</td>
+<td><em>Order</em> ID transaksi pembayaran yang teregistrasi pada sisi bank.</td>
+<td>571996</td>
+</tr>
+<tr>
+<td>bankRespCode</td>
+<td>Kode respon dari bank.</td>
+<td>00</td>
+</tr>
+<tr>
+<td>bankRespMsg</td>
+<td>Pesan respon dari bank.</td>
+<td>Approved</td>
+</tr>
+<tr>
+<td>cardName</td>
+<td>Nama pemilik kartu kredit.</td>
+<td>John Doe</td>
+</tr>
+<tr>
+<td>cardType</td>
+<td>Jenis kartu kredit yang di gunakan oleh pelanggan.</td>
+<td>Master Card</td>
+</tr>
+<tr>
+<td>maskedNumber</td>
+<td>Nomor kartu yang di sensor. Dapat di gunakan untuk memberikan informasi kartu yang di gunakan oleh pelanggan ke palanggan tersebut.</td>
+<td>557781xxxxxx0004</td>
+</tr>
+<tr>
+<td>tokenId</td>
+<td>Token untuk identifikasi. Dapat digunakan sebagai pengganti data kartu kredit untuk transaksi selanjutnya sehingga Anda tidak perlu memberikan data kartu apapun.</td>
+<td>7bd2XXX119ab4645abcdXXXa63b119b2</td>
+</tr>
+<tr>
+<td>transactionState</td>
+<td>kondisi dari proses transaksi yang telah dilakukan merchant saat ini.</td>
+<td>AUTHORIZED</td>
+</tr>
+<tr>
+<td>transactionStateStatus</td>
+<td>Informasi dari status <em>TransactionState</em> yang telah dilakukan saat ini. </br>• Success</br>• Failed</td>
+<td>Success</td>
+</tr>
+<tr>
+<td>merchantCustomerId</td>
+<td>Id unik pelanggan milik merchant</td>
+<td>id_customer</td>
+</tr>
+<tr>
+<td>expiryDate</td>
+<td>Waktu kedaluwarsa kartu</td>
+<td>05/28</td>
+</tr>
+</tbody></table>
+
+<aside class="notice">
+    Untuk cek <i>callback</i> anda, dapat menggunakan contoh kode <i>shell</i> untuk melakukan <em>request</em> nya. Sementara itu, jika anda ingin mencoba menerima <i>callback</i> dari server kami, anda mungkin memerlukan URL publik yang dapat diakses melalui internet. Server kami akan mengirim ulang <i>callback</i> jika server belum menangkap HTTP 200. Ketika <i>callback</i> telah dikirim pada upaya maksimum(5 kali), server kami akan mengirimkan pemberitahuan <i>callback</i> gagal melalui email Anda. Anda dapat mengirimkan ulang <i>callback</i> melalui fitur <i>resend</i> yang ada di <a href="https://sandbox.duitku.com/merchant/Report" target="_blank">menu report dashboard duitku</a>.
+</aside>
+
+<aside class="warning">
+    Metode <code>signature</code> sebelumnya yang menggunakan MD5 sudah usang (obsolete).
+</aside>
+<h1 id='integrasi-frontend-atau-view'>Integrasi <em>Frontend</em> atau <em>View</em></h1><h2 id='tinjauan-umum'>Tinjauan Umum</h2>
+<p>Tujuan dari Integrasi <em>Frontend</em> adalah untuk menampilkan halaman pembayaran Duitku di dalam situs <em>merchant</em>.</p>
+
+<p>Sertakan <code>duitku.js</code> pada halaman situs anda, sehingga modul <code>checkout</code> Duitku dapat digunakan.</p>
+
+<p><em>Merchant</em> dapat memulai proses pembayaran dengan memanggil fungsi <code>checkout.process</code> menggunakan <code>DUITKU_REFERENCE</code> yang didapat dari <a href="#integrasi-backend-atau-server">integrasi <em>backend</em></a> sebagai parameter.</p>
+<h3 id='lokasi-modul-duitku-js'>Lokasi Modul Duitku JS</h3>
+<p>Anda dapat menambahkan <em>tag</em> berikut pada bagian <em>head</em> HTML anda.</p>
+
+<ul>
+<li><em>Production</em>: </li>
+</ul>
+
+<p><code>&lt;script src=&quot;https://app-prod.duitku.com/lib/js/duitku.js&quot;&gt;&lt;/script&gt;</code></p>
+
+<ul>
+<li><em>Sandbox</em>: </li>
+</ul>
+
+<p><code>&lt;script src=&quot;https://app-sandbox.duitku.com/lib/js/duitku.js&quot;&gt;&lt;/script&gt;</code></p>
+<h2 id='duitku-js'>Duitku JS</h2>
+<p>Setelah anda menambahkan <em>library</em> Duitku pada HTML anda. Anda dapat menggunakan method <code>checkout.process</code> seperti berikut.</p>
+<h3 id='process-duitkureference-options'>process(duitkuReference, options)</h3><pre class="highlight javascript tab-javascript"><code><span class="nx">checkout</span><span class="p">.</span><span class="nx">process</span><span class="p">(</span><span class="s2">"DXXXXS875LXXXX32IJZ7"</span><span class="p">,</span> <span class="p">{</span>
+    <span class="na">defaultLanguage</span><span class="p">:</span> <span class="s2">"id"</span><span class="p">,</span> <span class="c1">//opsional pengaturan bahasa</span>
+    <span class="na">currency</span><span class="p">:</span> <span class="s2">"USD"</span><span class="p">,</span> <span class="c1">//optional to set rate estimation</span>
+    <span class="na">successEvent</span><span class="p">:</span> <span class="kd">function</span><span class="p">(</span><span class="nx">result</span><span class="p">){</span>
+    <span class="c1">// tambahkan fungsi sesuai kebutuhan anda</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'success'</span><span class="p">);</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">result</span><span class="p">);</span>
+        <span class="nx">alert</span><span class="p">(</span><span class="s1">'Payment Success'</span><span class="p">);</span>
+    <span class="p">},</span>
+    <span class="na">pendingEvent</span><span class="p">:</span> <span class="kd">function</span><span class="p">(</span><span class="nx">result</span><span class="p">){</span>
+    <span class="c1">// tambahkan fungsi sesuai kebutuhan anda</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'pending'</span><span class="p">);</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">result</span><span class="p">);</span>
+        <span class="nx">alert</span><span class="p">(</span><span class="s1">'Payment Pending'</span><span class="p">);</span>
+    <span class="p">},</span>
+    <span class="na">errorEvent</span><span class="p">:</span> <span class="kd">function</span><span class="p">(</span><span class="nx">result</span><span class="p">){</span>
+    <span class="c1">// tambahkan fungsi sesuai kebutuhan anda</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'error'</span><span class="p">);</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">result</span><span class="p">);</span>
+        <span class="nx">alert</span><span class="p">(</span><span class="s1">'Payment Error'</span><span class="p">);</span>
+    <span class="p">},</span>
+    <span class="na">closeEvent</span><span class="p">:</span> <span class="kd">function</span><span class="p">(</span><span class="nx">result</span><span class="p">){</span>
+    <span class="c1">// tambahkan fungsi sesuai kebutuhan anda</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'customer closed the popup without finishing the payment'</span><span class="p">);</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">result</span><span class="p">);</span>
+        <span class="nx">alert</span><span class="p">(</span><span class="s1">'customer closed the popup without finishing the payment'</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">});</span> 
+</code></pre>
+<p>Mulai halaman pembayaran Duitku.</p>
+
+<p>Parameter:</p>
+
+<table><thead>
+<tr>
+<th>Nama</th>
+<th>Tipe</th>
+<th>Deskripsi</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>duitkuReference</td>
+<td>string</td>
+<td>Nomor referensi Duitku didapat pada integrasi <em>backend</em>.</td>
+</tr>
+<tr>
+<td>options.defaultLanguage</td>
+<td>string (opsional)</td>
+<td>Pengaturan bahasa dengan code.<br/> en - inggris. <br> id - indonesia.</td>
+</tr>
+<tr>
+<td>options.currency</td>
+<td>string (opsional)</td>
+<td>Pengaturan untuk estimasi perhitungan mata uang asing. <br/> USD - Dolar amerika. <br> EUR - Euro.</td>
+</tr>
+<tr>
+<td>options.successEvent</td>
+<td>function (opsional)</td>
+<td><em>Callback</em> pembayaran sukses (00).</td>
+</tr>
+<tr>
+<td>options.pendingEvent</td>
+<td>function (opsional)</td>
+<td><em>Callback</em> pembayaran pending (01).</td>
+</tr>
+<tr>
+<td>options.errorEvent</td>
+<td>function (opsional)</td>
+<td><em>Callback</em> pembayaran <em>error</em>.</td>
+</tr>
+<tr>
+<td>options.closeEvent</td>
+<td>function (opsional)</td>
+<td>Digunakan ketika pelanggan menutup <em>popup</em> pembayaran tanpa menyelesaikan pembayaran (02).</td>
+</tr>
+</tbody></table>
+
+<aside class="warning">
+PERHATIAN: parameter <code>currency</code> hanya bersifat estimasi. Pembayaran tetap dilakukan dalam rupiah (IDR). Rate currency sewaktu-waktu dapat berubah.
+</aside>
+<h2 id='js-callback'>JS Callback</h2><h3 id='respon-transaksi'>Respon Transaksi</h3><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="s2">"resultCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"merchantOrderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abcde12345"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qwerty12345"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre>
+<p>Obyek yang mewakili respon transaksi dari <em>callback</em> Duitku.</p>
+
+<table><thead>
+<tr>
+<th>Name</th>
+<th>Tipe</th>
+<th>Deskripsi</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>resultCode</td>
+<td>string</td>
+<td><em>Result code</em> dari Duitku.</td>
+</tr>
+<tr>
+<td>merchantOrderId</td>
+<td>string</td>
+<td><em>Order</em> ID dari <em>merchant</em>.</td>
+</tr>
+<tr>
+<td>reference</td>
+<td>string</td>
+<td><em>Reference</em> dari Duitku.</td>
+</tr>
+</tbody></table>
+
+<aside class="warning">
+Untuk keamanan transaksi, respon dari JS callback hanya bisa dipergunakan untuk notifikasi pembayaran kepada pelanggan dan tidak diperkenankan untuk merubah status pada sistem anda. Duitku menyediakan <a href="#callback">HTTP Callback</a> untuk keperluan tersebut.
+</aside>
+<h2 id='window-redirection'><em>Window Redirection</em></h2>
+<p>Duitku menyediakan alternatif lain untuk menampilkan halaman transaksi selain menggunakan <code>duitku.js</code>, yaitu <em>window redirection</em>. <em>Merchant</em> dapat menggunakan <em>response value</em> <code>paymentUrl</code> dari API <code>CreateInvoice</code>. <em>Merchant</em> tidak perlu menyertakan duitku.js pada halaman situs, sehingga pelanggan langsung diarahkan pada halaman pembayaran di situs Duitku. Untuk konfigurasi bahasa anda dapat menambahkan <code>&amp;lang=id</code> <em>query</em> pada <code>paymentUrl</code> sebagai berikut.</p>
+
+<p><code>https://app-sandbox.duitku.com/redirect_checkout?reference=DXXXXS875LXXXX32IJZ7&amp;lang=id</code></p>
+
+<ul>
+<li>id - Bahasa Indonesia</li>
+<li>en - Bahasa Inggris</li>
+</ul>
+
+<p>Selain dari pengaturan bahasa duitku memiliki pengaturan dalam konversi mata uang. Anda dapat menambahkan <code>&amp;currency=USD</code> <em>query</em>. Duitku mendukung 2 konversi yaitu :</p>
+
+<ul>
+<li>USD - (dolar amerika) </li>
+<li>EUR - (Euro)
+<br/><span style="color:red;font-size:0.875em">*Konversi berikut hanya bersifat estimasi. Rate dapat berubah sewaktu waktu.</span></li>
+</ul>
+
+<p>Dengan menggunakan metode ini, <em>merchant</em> dapat langsung menampilkan halaman pembayaran secara penuh seperti berikut ini:</p>
+
+<p><video autoplay loop muted>
+        <source src="./images/front_end_integration/checkout.webm" type="video/webm">
+        Sorry, your browser doesn&#39;t support embedded videos.
+    </video></p>
+<h2 id='redirect'><em>Redirect</em></h2>
+<p>Setelah request transaksi dan tagihan terbentuk, dari halaman pembayaran Duitku(<a href="#window-redirection"><em>Window Redirection</em></a>) akan redirect ke alamat yang diberikan di parameter <a href="#create-invoice"><em>Create Invoice</em></a>(<code>returnUrl</code>) pada saat setelah pembayaran atau melalui tombol <strong>kembali</strong>.
+Dan pada saat redirect tersebut Duitku akan menyertakan beberapa parameter tagihan yang bersangkutan.
+Anda harus membuat halaman <em>landing</em> di alamat <em>return</em> URL ini.</p>
+<h3 id='contoh'>Contoh</h3>
+<p><code>GET: http://www.merchantweb.com/redirect.php?merchantOrderId=abcde12345&amp;resultCode=00&amp;reference=DXXXXS875LXXXX32IJZ7</code></p>
+<h3 id='parameter'>Parameter</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Deskripsi</th>
+<th>Contoh</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>merchantOrderId</td>
+<td><em>Order</em> ID dari <em>merchant</em>.</td>
+<td>abcde12345</td>
+</tr>
+<tr>
+<td>reference</td>
+<td>Nomor referensi dari Duitku.</td>
+<td>DXXXXS875LXXXX32IJZ7</td>
+</tr>
+<tr>
+<td>resultCode</td>
+<td>Kode informasi hasil proses.</td>
+<td>00</td>
+</tr>
+</tbody></table>
+
+<aside class="notice">
+    Jangan menggunakan <code>resultCode</code> untuk mengupdate status pembayaran di aplikasi atau website anda. Anda dapat menggunakan parameter sebagai dasar informasi pembayaran. Mohon untuk diperhatikan URL dapat diubah secara manual oleh pelanggan. 
+</aside>
+<h1 id='payment-method'>Payment Method</h1>
+<p>Berikut ini <em>payment method</em> yang tersedia di Duitku dan dapat anda gunakan. Anda dapat memasukan <em>payment method</em>(<code>paymentMethod</code>) pada parameter <a href="#create-invoice"><em>create invoice</em></a>, sebagai langkah pembayaran langsung ke satu pembayaran tertentu.
+Pelanggan akan langsung di arahkan pada pembayaran yang dituju tanpa memilih. </p>
+
+<table><thead>
+<tr>
+<th>Jenis Pembayaran</th>
+<th>Kode Pembayaran</th>
+<th>Keterangan</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Credit Card</td>
+<td><p>VC</p></td>
+<td>(Visa / Master Card / JCB)</td>
+</tr>
+<tr>
+<td>Virtual Account</td>
+<td><p>BC</p></td>
+<td>BCA Virtual Account</td>
+</tr>
+<tr>
+<td></td>
+<td><p>M2</p></td>
+<td>Mandiri Virtual Account</td>
+</tr>
+<tr>
+<td></td>
+<td><p>VA</p></td>
+<td>Maybank Virtual Account</td>
+</tr>
+<tr>
+<td></td>
+<td><p>I1</p></td>
+<td>BNI Virtual Account</td>
+</tr>
+<tr>
+<td></td>
+<td><p>B1</p></td>
+<td>CIMB Niaga Virtual Account</td>
+</tr>
+<tr>
+<td></td>
+<td><p>BT</p></td>
+<td>Permata Bank Virtual Account</td>
+</tr>
+<tr>
+<td></td>
+<td><p>A1</p></td>
+<td>ATM Bersama</td>
+</tr>
+<tr>
+<td></td>
+<td><p>AG</p></td>
+<td>Bank Artha Graha</td>
+</tr>
+<tr>
+<td></td>
+<td><p>NC</p></td>
+<td>Bank Neo Commerce/BNC</td>
+</tr>
+<tr>
+<td></td>
+<td><p>BR</p></td>
+<td>BRIVA</td>
+</tr>
+<tr>
+<td></td>
+<td><p>S1</p></td>
+<td>Bank Sahabat Sampoerna</td>
+</tr>
+<tr>
+<td></td>
+<td><p>DM</p></td>
+<td>Danamon Virtual Account</td>
+</tr>
+<tr>
+<td></td>
+<td><p>BV</p></td>
+<td>BSI Virtual Account</td>
+</tr>
+<tr>
+<td>Ritel</td>
+<td><p>FT</p></td>
+<td>Pegadaian/ALFA/Pos</td>
+</tr>
+<tr>
+<td></td>
+<td><p>IR</p></td>
+<td>Indomaret</td>
+</tr>
+<tr>
+<td>E-Wallet</td>
+<td><p>OV</p></td>
+<td>OVO (Support Void)</td>
+</tr>
+<tr>
+<td></td>
+<td><p>SA</p></td>
+<td>ShopeePay Apps (Support Void)</td>
+</tr>
+<tr>
+<td></td>
+<td><p>LF</p></td>
+<td>LinkAja Apps (Fixed Fee)</td>
+</tr>
+<tr>
+<td></td>
+<td><p>LA</p></td>
+<td>LinkAja Apps (Percentage Fee)</td>
+</tr>
+<tr>
+<td></td>
+<td><p>DA</p></td>
+<td>DANA</td>
+</tr>
+<tr>
+<td></td>
+<td><p>SL</p></td>
+<td>ShopeePay Account Link</td>
+</tr>
+<tr>
+<td></td>
+<td><p>OL</p></td>
+<td>OVO Account Link</td>
+</tr>
+<tr>
+<td>QRIS</td>
+<td><p>SP</p></td>
+<td>ShopeePay</td>
+</tr>
+<tr>
+<td></td>
+<td><p>NQ</p></td>
+<td>Nobu</td>
+</tr>
+<tr>
+<td></td>
+<td><p>GQ</p></td>
+<td>Gudang Voucher</td>
+</tr>
+<tr>
+<td></td>
+<td><p>SQ</p></td>
+<td>Nusapay</td>
+</tr>
+<tr>
+<td>Credit</td>
+<td><p>DN</p></td>
+<td>Indodana Paylater</td>
+</tr>
+<tr>
+<td></td>
+<td><p>AT</p></td>
+<td>ATOME</td>
+</tr>
+<tr>
+<td>E-Banking</td>
+<td><p>JP</p></td>
+<td>Jenius Pay</td>
+</tr>
+<tr>
+<td>E-Commerce</td>
+<td><p>T1</p></td>
+<td>Tokopedia Card Payment</td>
+</tr>
+<tr>
+<td></td>
+<td><p>T2</p></td>
+<td>Tokopedia E-Wallet</td>
+</tr>
+<tr>
+<td></td>
+<td><p>T3</p></td>
+<td>Tokopedia Others</td>
+</tr>
+</tbody></table>
+
+<aside class="warning">Requirements<br>
+    <ul>
+        <li>Untuk metode pembayaran kredit parameter <code>customerDetail</code> dan <code>itemDetails</code> menjadi wajib.</li>
+        <li>Untuk metode pembayaran E-Commerce, parameter <code>customerVaName</code> menjadi wajib.</li>
+    </ul>
+</aside>
+
+<!-- ## *Expiry Period*
+Daftar value dari parameter expiryPeriod jika Default atau NULL. Berbentuk satuan angka dalam menit.
+
+Jenis Pembayaran  |Default Expiry Period| Duitku Expired Page   |
+------------------|-------------|---------------|
+Credit Card       | 10 menit    |               |
+Virtual Account   | 1440 menit  | > 1440 menit  |
+Retail            | 1440 menit  | > 1440 menit  |
+OVO               | 10 menit*   | 1440 menit    |
+Shopee Pay Apps   | 10 menit    | 60 menit      |
+LinkAja Apps      | 10 menit    | 1440 menit    |
+DANA              | 1440 menit  |               |
+Shopee Pay Account Link | 30 menit|             |
+OVO Account Link  | 15 menit    |               |
+QRIS Payment      | 10 menit    | 60 menit      |
+Indodana Paylater | 1440 menit  |               |
+ATOME             | 720 menit   |               |  -->
+
+<!-- <aside class="notice">
+    <strong>Catatan:</strong><br />
+     Nilai dari <code>expiryPeriod</code> yang digunakan akan menyesuaikan dengan yang digunakan oleh merchant saat request.<br /><br />
+     <b>*</b> Nilai dari <code>expiryPeriod</code> yang digunakan untuk pembayaran melalui channel OVO pada halaman checkout duitku sebelum klik tombol <b>paynow</b>. 
+     <br/><br/>
+     Jenis pembayaran <strong>retail</strong> memiliki minimum <code>expiryPeriod</code> dalam 15 menit. Jika, parameter yang dikirimkan di bawah nilai tersebut maka akan otomatis menjadi nilai minimum.
+</aside>             -->
+<h1 id='daftar-issuer-qris'>Daftar <em>Issuer</em> (QRIS)</h1>
+<table><thead>
+<tr>
+<th>Kode</th>
+<th><em>Issuer</em></th>
+</tr>
+</thead><tbody>
+<tr>
+<td>93600999</td>
+<td>AHDI</td>
+</tr>
+<tr>
+<td>93600947</td>
+<td>Aladin Syariah</td>
+</tr>
+<tr>
+<td>93600567</td>
+<td>Allo Bank Indonesia</td>
+</tr>
+<tr>
+<td>93600531</td>
+<td>Amar</td>
+</tr>
+<tr>
+<td>93600822</td>
+<td>Astrapay</td>
+</tr>
+<tr>
+<td>93600116</td>
+<td>Bank Aceh Syariah</td>
+</tr>
+<tr>
+<td>93600037</td>
+<td>Bank Artha Graha Internasional</td>
+</tr>
+<tr>
+<td>93600133</td>
+<td>Bank BPD Bengkulu</td>
+</tr>
+<tr>
+<td>93600124</td>
+<td>Bank BPD Kalimantan Timur dan Kalimantan Utara</td>
+</tr>
+<tr>
+<td>93600161</td>
+<td>Bank Ganesha</td>
+</tr>
+<tr>
+<td>93600513</td>
+<td>Bank Ina Perdana</td>
+</tr>
+<tr>
+<td>93600113</td>
+<td>Bank Jateng</td>
+</tr>
+<tr>
+<td>93600123</td>
+<td>Bank Kalbar</td>
+</tr>
+<tr>
+<td>93600122</td>
+<td>Bank Kalsel</td>
+</tr>
+<tr>
+<td>93600441</td>
+<td>Bank KB Bukopin</td>
+</tr>
+<tr>
+<td>93600121</td>
+<td>Bank Lampung</td>
+</tr>
+<tr>
+<td>93600157</td>
+<td>Bank Maspion</td>
+</tr>
+<tr>
+<td>93600553</td>
+<td>Bank Mayora</td>
+</tr>
+<tr>
+<td>93600548</td>
+<td>Bank Multiarta Sentosa</td>
+</tr>
+<tr>
+<td>93600490</td>
+<td>Bank Neo Commerce</td>
+</tr>
+<tr>
+<td>93600128</td>
+<td>Bank NTB Syariah</td>
+</tr>
+<tr>
+<td>93600019</td>
+<td>Bank Panin</td>
+</tr>
+<tr>
+<td>93600132</td>
+<td>Bank Papua</td>
+</tr>
+<tr>
+<td>93600115</td>
+<td>Bank Pembangunan Daerah Jambi</td>
+</tr>
+<tr>
+<td>93600494</td>
+<td>Bank Raya</td>
+</tr>
+<tr>
+<td>93600119</td>
+<td>Bank Riau Kepri</td>
+</tr>
+<tr>
+<td>93600523</td>
+<td>Bank Sahabat Sampoerna</td>
+</tr>
+<tr>
+<td>93600152</td>
+<td>Bank Shinhan</td>
+</tr>
+<tr>
+<td>93600126</td>
+<td>Bank Sulsel</td>
+</tr>
+<tr>
+<td>93600120</td>
+<td>Bank Sumselbabel</td>
+</tr>
+<tr>
+<td>93600023</td>
+<td>Bank UOB Indonesia</td>
+</tr>
+<tr>
+<td>93600808</td>
+<td>Bayarind</td>
+</tr>
+<tr>
+<td>93600014</td>
+<td>BCA</td>
+</tr>
+<tr>
+<td>93600536</td>
+<td>BCA Syariah</td>
+</tr>
+<tr>
+<td>93600501</td>
+<td>BCAD</td>
+</tr>
+<tr>
+<td>93600815</td>
+<td>Bimasakti Multi Sinergi</td>
+</tr>
+<tr>
+<td>93600110</td>
+<td>BJB</td>
+</tr>
+<tr>
+<td>93600425</td>
+<td>BJB Syariah</td>
+</tr>
+<tr>
+<td>93600919</td>
+<td>BluePay</td>
+</tr>
+<tr>
+<td>93600009</td>
+<td>BNI</td>
+</tr>
+<tr>
+<td>93600129</td>
+<td>BPD Bali</td>
+</tr>
+<tr>
+<td>93600112</td>
+<td>BPD DIY</td>
+</tr>
+<tr>
+<td>93600130</td>
+<td>BPD NTT</td>
+</tr>
+<tr>
+<td>93600114</td>
+<td>BPD-JATIM</td>
+</tr>
+<tr>
+<td>93600002</td>
+<td>BRI</td>
+</tr>
+<tr>
+<td>93600422</td>
+<td>BRIS Pay</td>
+</tr>
+<tr>
+<td>93600200</td>
+<td>BTN</td>
+</tr>
+<tr>
+<td>93600076</td>
+<td>Bumi Arta</td>
+</tr>
+<tr>
+<td>93600031</td>
+<td>Citibank</td>
+</tr>
+<tr>
+<td>93600950</td>
+<td>Commonwealth</td>
+</tr>
+<tr>
+<td>93600915</td>
+<td>Dana</td>
+</tr>
+<tr>
+<td>93600011</td>
+<td>Danamon</td>
+</tr>
+<tr>
+<td>93600046</td>
+<td>DBS MAX QRIS</td>
+</tr>
+<tr>
+<td>93600111</td>
+<td>DKI</td>
+</tr>
+<tr>
+<td>93600899</td>
+<td>Doku</td>
+</tr>
+<tr>
+<td>93600998</td>
+<td>DSP</td>
+</tr>
+<tr>
+<td>93600827</td>
+<td>Fello</td>
+</tr>
+<tr>
+<td>93600777</td>
+<td>Finpay</td>
+</tr>
+<tr>
+<td>93600813</td>
+<td>GAJA</td>
+</tr>
+<tr>
+<td>93600914</td>
+<td>Go-Pay</td>
+</tr>
+<tr>
+<td>93600916</td>
+<td>Gudang Voucher</td>
+</tr>
+<tr>
+<td>93600484</td>
+<td>Hana bank</td>
+</tr>
+<tr>
+<td>93600789</td>
+<td>IMkas</td>
+</tr>
+<tr>
+<td>93600920</td>
+<td>Isaku</td>
+</tr>
+<tr>
+<td>93600542</td>
+<td>JAGO</td>
+</tr>
+<tr>
+<td>93600213</td>
+<td>Jenius</td>
+</tr>
+<tr>
+<td>93600812</td>
+<td>Kaspro</td>
+</tr>
+<tr>
+<td>93600911</td>
+<td>LinkAja</td>
+</tr>
+<tr>
+<td>93600008</td>
+<td>Mandiri Pay</td>
+</tr>
+<tr>
+<td>93600016</td>
+<td>Maybank</td>
+</tr>
+<tr>
+<td>93600426</td>
+<td>Mega</td>
+</tr>
+<tr>
+<td>93600821</td>
+<td>Midazpay</td>
+</tr>
+<tr>
+<td>93600485</td>
+<td>Motion Banking</td>
+</tr>
+<tr>
+<td>93600147</td>
+<td>Muamalat</td>
+</tr>
+<tr>
+<td>93600118</td>
+<td>Nagari</td>
+</tr>
+<tr>
+<td>93600814</td>
+<td>Netzme</td>
+</tr>
+<tr>
+<td>93600022</td>
+<td>Niaga</td>
+</tr>
+<tr>
+<td>93600503</td>
+<td>Nobu</td>
+</tr>
+<tr>
+<td>93600028</td>
+<td>OCBC</td>
+</tr>
+<tr>
+<td>93600811</td>
+<td>OTTOCASH</td>
+</tr>
+<tr>
+<td>93600912</td>
+<td>OVO</td>
+</tr>
+<tr>
+<td>93600820</td>
+<td>PAC Cash</td>
+</tr>
+<tr>
+<td>93600818</td>
+<td>Paydia</td>
+</tr>
+<tr>
+<td>93600917</td>
+<td>Paytrend</td>
+</tr>
+<tr>
+<td>93600013</td>
+<td>Permata</td>
+</tr>
+<tr>
+<td>93608161</td>
+<td>POS Indonesia</td>
+</tr>
+<tr>
+<td>93600167</td>
+<td>QNB Indonesia</td>
+</tr>
+<tr>
+<td>93600921</td>
+<td>Saldomu</td>
+</tr>
+<tr>
+<td>93600535</td>
+<td>Seabank</td>
+</tr>
+<tr>
+<td>93600918</td>
+<td>ShopeePay</td>
+</tr>
+<tr>
+<td>93600153</td>
+<td>Sinarmas</td>
+</tr>
+<tr>
+<td>93600816</td>
+<td>SPIN</td>
+</tr>
+<tr>
+<td>93600451</td>
+<td>Syariah Indonesia</td>
+</tr>
+<tr>
+<td>93600898</td>
+<td>T-Money</td>
+</tr>
+<tr>
+<td>93600828</td>
+<td>TrueMoney</td>
+</tr>
+<tr>
+<td>93600835</td>
+<td>Virgo</td>
+</tr>
+<tr>
+<td>93600830</td>
+<td>YODU</td>
+</tr>
+<tr>
+<td>93600817</td>
+<td>Yukk</td>
+</tr>
+<tr>
+<td>93600825</td>
+<td>Zipay</td>
+</tr>
+</tbody></table>
+<h1 id='errors'>Errors</h1><h2 id='respon-http'>Respon HTTP</h2>
+<table><thead>
+<tr>
+<th>Kode Error</th>
+<th>Nama Error</th>
+<th>Keterangan</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>400</td>
+<td><em>Bad Request</em></td>
+<td>Ada kesalahan pada saat mengirimkan permohonan pada API.</td>
+</tr>
+<tr>
+<td>400</td>
+<td><em>Amount is different please try again later.</em></td>
+<td><em>Error</em> berikut ini terjadi karena anda mencoba untuk mengirim request ulang atau membuat ulang <em>invoice</em> di satu waktu yang sama dan dengan <em>order ID</em> yang sama namun nominal yang berbeda.</td>
+</tr>
+<tr>
+<td></td>
+<td><em>SaveCardToken is not available.</em></td>
+<td><em>Error</em> berikut ini terjadi karena akun anda belum mendukung fitur tokenisasi.</td>
+</tr>
+<tr>
+<td>401</td>
+<td><em>Unauthorized</em></td>
+<td>Akses di tolak batasan kewenangan.</td>
+</tr>
+<tr>
+<td>404</td>
+<td><em>Not Found</em></td>
+<td>Halaman atau API yang di <em>request</em> tidak di temukan.</td>
+</tr>
+<tr>
+<td>409</td>
+<td><em>The transaction is still in progress.</em></td>
+<td><em>Error</em> berikut ini terjadi karena anda mencoba untuk mengirim request ulang atau membuat ulang <em>invoice</em> di satu waktu yang sama dan dengan <em>order ID</em> yang sama. (Disaat request pertama masih dalam proses).</td>
+</tr>
+<tr>
+<td>500</td>
+<td><em>Internal Server Error</em></td>
+<td>Error pada saat melakukan proses permohonan.</td>
+</tr>
+</tbody></table>
+<h2 id='respon-api'>Respon API</h2><h3 id='callback'>Callback</h3>
+<table><thead>
+<tr>
+<th>Kode</th>
+<th>Nama</th>
+<th>Keterangan</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>00</td>
+<td>Success</td>
+<td>Transaksi telah sukses terbayarkan.</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Failed</td>
+<td>Transaksi gagal terbayarkan.</td>
+</tr>
+</tbody></table>
+<h3 id='redirect'>Redirect</h3>
+<table><thead>
+<tr>
+<th>Kode</th>
+<th>Nama</th>
+<th>Keterangan</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>00</td>
+<td>Success</td>
+<td>Transaksi telah terbayar.</td>
+</tr>
+<tr>
+<td>01</td>
+<td>Process</td>
+<td>Transaksi belum terbayar.</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Canceled/Failed</td>
+<td>Transaksi dibatalkan atau tidak terbayar.</td>
+</tr>
+</tbody></table>
+<h1 id='uji-coba'>Uji Coba</h1>
+<p>Berikut adalah daftar kredensial transaksi <em>dummy</em> yang dapat digunakan untuk melakukan transaksi di <em>sandbox</em>.</p>
+<h2 id='kartu-kredit'>Kartu Kredit</h2><h3 id='3d-secure-transaction'>3D <em>Secure Transaction</em></h3>
+<table><thead>
+<tr>
+<th>Tipe Kartu</th>
+<th>Nomor Kartu Kredit</th>
+<th>Masa Berlaku</th>
+<th>CVV</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>VISA</td>
+<td>4000 0000 0000 0044</td>
+<td>03/33</td>
+<td>123</td>
+</tr>
+<tr>
+<td>MASTERCARD</td>
+<td>5500 0000 0000 0004</td>
+<td>03/33</td>
+<td>123</td>
+</tr>
+</tbody></table>
+<h2 id='virtual-akun'>Virtual Akun</h2>
+<p>Demo <em>transaction virtual account sandbox</em> <a href="https://sandbox.duitku.com/payment/demo/demosuccesstransaction.aspx" target="_blank">klik-disini</a>.</p>
+<h2 id='e-money'>E-Money</h2><h3 id='shopee'>Shopee</h3>
+<p>Untuk pengetesan transaksi shopee dapat mengunduh shopeeapp <em>staging apk</em> <a href="https://drive.google.com/drive/folders/1yYfpPZ__-fdvQpUr7Zjs4-GGC0Z_XYs7?usp=drive_link" target="_blank">disini</a>.</p>
+<h2 id='qris'>QRIS</h2><h3 id='shopeepay'>Shopeepay</h3>
+<p>Untuk pengetesan transaksi Shopee QRIS gunakan <a href="https://drive.google.com/drive/folders/1yYfpPZ__-fdvQpUr7Zjs4-GGC0Z_XYs7?usp=drive_link" target="_blank">Shopeeapp</a> seperti shopee e-money.</p>
+<h3 id='gudang-voucher'>Gudang Voucher</h3>
+<p>Untuk pengetesan transaksi Gudang Voucher dapat menggunakan <a href="https://sandbox.duitku.com/payment/demo/demosuccesstransaction.aspx">demo sukses virtual account</a>.</p>
+<h3 id='nusapay'>Nusapay</h3>
+<table><thead>
+<tr>
+<th>Nomor Telepon</th>
+<th>PIN</th>
+<th>OTP</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>08188886666</td>
+<td>123789</td>
+<td>123456</td>
+</tr>
+</tbody></table>
+
+<p>Untuk pengetesan transaksi Nusapay QRIS dapat mengunduh Nusapay <em>staging apk</em> <a href="https://drive.google.com/drive/folders/1bMAoU75z9RUJkw6Z93MaeuE2Vee5grP5" target="_blank">disini</a>.</p>
+<h2 id='paylater'>Paylater</h2><h3 id='indodana'>Indodana</h3>
+<table><thead>
+<tr>
+<th>Nomor Telepon</th>
+<th>PIN</th>
+<th>OTP</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>081282325566</td>
+<td>000000</td>
+<td></td>
+</tr>
+<tr>
+<td>0838499610</td>
+<td>123654</td>
+<td>999999</td>
+</tr>
+<tr>
+<td>085780110019</td>
+<td>123654</td>
+<td>999999</td>
+</tr>
+</tbody></table>
+<h3 id='atome'>Atome</h3>
+<p><strong>Transaksi Berhasil</strong></p>
+
+<table><thead>
+<tr>
+<th><em>Country Code</em></th>
+<th>Nomor Telepon</th>
+<th>OTP</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>ID</td>
+<td>+62811000122</td>
+<td>7524</td>
+</tr>
+</tbody></table>
+
+<p><strong>Transaksi Gagal</strong></p>
+
+<table><thead>
+<tr>
+<th><em>Country Code</em></th>
+<th>Nomor Telepon</th>
+<th>OTP</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>ID</td>
+<td>+62810000001500</td>
+<td>1111</td>
+</tr>
+</tbody></table>
+<h2 id='e-banking'>E-Banking</h2><h3 id='jenius-pay'>Jenius Pay</h3>
+<table><thead>
+<tr>
+<th>E-mail</th>
+<th>Password</th>
+<th>CashTag</th>
+<th>OTP</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4f3b2a3c3b252a213f2e367b0f36203f222e2623612c2022">[email&#160;protected]</a></td>
+<td>P@ssw0rd123</td>
+<td>$testjenpay4</td>
+<td>6 digit angka acak</td>
+</tr>
+</tbody></table>
+
+<p>Untuk pengetesan transaksi Jenius Pay, hanya ada dalam <em>website</em> Jenius yang dapat diakses <a href="https://uat-jeniuspay-partners.surge.sh/#/authentication/login" target="_blank">di sini</a></p>
+<h2 id='e-commerce'>E-Commerce</h2><h3 id='tokopedia'>Tokopedia</h3>
+<p>Untuk uji coba tokopedia bisa menggunakan <a href="https://sandbox.duitku.com/payment/demo/demosuccesstransaction.aspx" target="_blank"><em>virtual account demo success</em></a>.</p>
+<h2 id='pop-api-demo'>Pop API Demo</h2>
+<p>Pop API Demo <a href="https://api-sandbox.duitku.com/demoduitku/" target="_blank">klik-disini</a>.</p>
+<h2 id='contoh-proyek'>Contoh Proyek</h2>
+<p>Untuk contoh proyek, anda dapat mengakses tautan Github <a href="https://github.com/duitkupg/sample-project-duitku-pop" target="_blank">disini</a>.</p>
+<h1 id='changelog'>Changelog</h1>
+<p>Jun 2026</p>
+
+<ul>
+<li>Penambahan parameter <code>customerName</code> informasi akun issuer pada callback</li>
+</ul>
+
+<p>Feb 2026</p>
+
+<ul>
+<li>Penambahan Payment channel Tokopedia Card Payment.</li>
+<li>Penambahan Payment channel Tokopedia E-Wallet.</li>
+<li>Penambahan Payment channel Tokopedia Others.</li>
+<li>Penambahan testing untuk E-Commerce.</li>
+</ul>
+
+<p>Dec 2025</p>
+
+<ul>
+<li>Penambahan <strong>requirement</strong> untuk callback.</li>
+</ul>
+
+<p><em>Oct 2025</em></p>
+
+<ul>
+<li>Penambahan parameter <code>customerDetail.merchantCustomerId</code> dan <code>creditCardDetail.saveCardToken</code> pada <em>Create Invoice</em></li>
+<li>Penambahan <em>object</em> <code>customerDetail.merchantCustomerId</code> dan <code>creditCardDetail.saveCardToken</code> pada JSON <em>Object</em></li>
+<li>Penambahan catatan untuk fitur <em>tokenise</em></li>
+<li>Penambahan parameter <code>merchantCustomerId</code> dan <code>tokenId</code> pada <em>Callback</em></li>
+</ul>
+
+<p><em>Aug 2025</em></p>
+
+<ul>
+<li>Pengurangan payment channel QRIS Dana</li>
+<li>Fix Jenius staging demo payment URL</li>
+</ul>
+
+<p><em>Okt 2022</em></p>
+
+<ul>
+<li>Parameter CreditCardDetail ditambahkan pada inquiry request</li>
+<li>CreditCardDetail ditambahkan pada JSON Object</li>
+<li>Penambahan tabel detail informasi expiryPeriod </li>
+</ul>
+
+<p><em>Jan 2020</em></p>
+
+<ul>
+<li>Parameter CustomerDetail ditambahkan pada inquiry request</li>
+<li>CustomerDetail ditambahkan pada JSON Object</li>
+<li>Address ditambahkan pada JSON Object</li>
+</ul>
+
+<p><em>Jan 2019</em></p>
+
+<ul>
+<li>Parameter customerVaName dan expiryPerion ditambahkan pada inquiry request</li>
+<li>Respon parameter vaNumber, amount, statusCode dan statusMessage ditambahkan pada inquiryResponse</li>
+</ul>
+
+      </div>
+      <div class="dark-box">
+          <div class="lang-selector">
+                <a href="#" data-language-name="json">json</a>
+                <a href="#" data-language-name="php">php</a>
+                <a href="#" data-language-name="shell">shell</a>
+          </div>
+      </div>
+    </div>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="14c9610ef19560d567bcf008-|49" defer></script><script>window.__CF$cv$params={r:'a3ada33abaae203d',t:'MTc4OTM3MDUxNQ==',u:'01a09ecb40ff79a0aa60a5eb87c5a68a',ut:'9gChXV30hcokEC55Lo0OsxEKg9GuNNpMHa_8cgY5xxM-1789370515-1.2.1.1-Rzb32Pl23WMs7WwRv7_nqc_cX.uFXVcSS95dvSzwU4zzW9z8UrNf9wtsyMA8etD9YYiA5Y.v_UokNTOr72jjw0z4PWdgaEh.Ev2xMQT4dAU',i:60};(function(){if(!document.body)return;var s=document.createElement('script');s.src='/cdn-cgi/challenge-platform/scripts/precursor/main.js';document.head.appendChild(s);})();</script></body>
+</html>

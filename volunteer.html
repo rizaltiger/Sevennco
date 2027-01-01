@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Volunteer - Seven&Co Sportainment Week</title>
+    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #0b1221;
+            color: var(--c-white);
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            background-image: linear-gradient(135deg, rgba(11,18,33,1) 0%, rgba(20,40,80,1) 100%);
+            min-height: 100vh;
+        }
+
+        .volunteer-header {
+            text-align: center;
+            padding: 80px 20px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shape-lime {
+            position: absolute;
+            background: var(--c-neon-lime);
+            width: 400px;
+            height: 200px;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-30%) rotate(5deg);
+            z-index: 0;
+            opacity: 0.9;
+        }
+
+        .shape-blue {
+            position: absolute;
+            background: #0033cc;
+            width: 500px;
+            height: 250px;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-55%) rotate(-5deg);
+            z-index: 1;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            margin-top: 250px;
+        }
+
+        .img-logo {
+            width: 180px; /* Diperkecil sesuai instruksi */
+            margin-bottom: 20px;
+        }
+
+        .title-sport {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .title-week {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--c-blue-dark);
+            margin-top: -10px;
+        }
+
+        .title-open {
+            font-size: 4.5rem;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: var(--c-neon-lime);
+            margin: 20px 0;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+        }
+
+        .subtitle-categories {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto 80px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            border-radius: 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .form-section-title {
+            font-size: 1.5rem;
+            color: var(--c-neon-lime);
+            margin: 40px 0 20px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .form-section-title:first-child {
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--c-white);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: white;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--c-neon-lime);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .form-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-check input[type="radio"],
+        .form-check input[type="checkbox"] {
+            margin-top: 5px;
+            transform: scale(1.2);
+        }
+        
+        select.form-control {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d9ff00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+        
+        select.form-control optgroup { background: #111; color: #d9ff00; font-weight: bold; }
+        select.form-control option { background: #222; color: white; font-weight: normal; }
+
+        .btn-submit {
+            background: #0033cc;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 40px;
+            text-transform: uppercase;
+            box-shadow: 5px 5px 0px var(--c-neon-lime);
+            transition: all 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 3px 3px 0px var(--c-neon-lime);
+        }
+
+        .status-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-align: center;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .shape-blue { width: 90%; top: 10%; transform: translateX(-50%) rotate(-5deg); }
+            .shape-lime { width: 80%; top: 15%; transform: translateX(-40%) rotate(5deg); }
+            .header-content { margin-top: 200px; }
+            .title-open { font-size: 3rem; }
+            .form-container { padding: 30px 20px; width: 90%; margin-top: 30px; }
+            .title-sport { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar-brutal" style="background: rgba(0,0,0,0.8); backdrop-filter: blur(10px);">
+        <a href="index.html" class="logo"><img src="logo_sportainment.png" alt="Logo" style="height:75px;"></a>
+        <div class="nav-links">
+            <a href="index.html" style="color:white;">Beranda</a>
+        </div>
+    </nav>
+
+    <header class="volunteer-header">
+        <div class="header-content" style="margin-top: 50px;">
+            <img src="logo_sportainment.png" alt="SEVEN&CO Sportainment Week" style="max-width: 100%; height: auto; max-height:50px; display: block; margin: 0 auto 20px;">
+            <h1 class="title-open" style="margin-top: 10px;">Open Volunteer</h1>
+            <div class="subtitle-categories">NIGHT FUN RUN • FUTSAL COMPETITION • DANCE COMPETITION</div>
+            <p style="font-size: 1.1rem; font-weight: 600; opacity: 0.8;">31 OKT - 1 NOV 2026</p>
+        </div>
+    </header>
+
+    <section class="container">
+        <div class="form-container">
+            <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 40px;">Formulir Pendaftaran</h2>
+            
+<div style="text-align: center; padding: 40px; background: rgba(0,0,0,0.5); border-radius: 10px; border: 2px solid var(--c-neon-lime);">
+    <h3 style="color: var(--c-neon-lime); font-size: 2rem; margin-bottom: 20px;">Pendaftaran Ditutup</h3>
+    <p style="color: white; font-size: 1.2rem; line-height: 1.6;">Terima kasih atas antusiasme Anda. Pendaftaran Volunteer SEVEN&CO Sportainment Week saat ini sudah ditutup.</p>
+    <p style="color: white; font-size: 1.2rem; margin-top: 10px;">Nantikan informasi selanjutnya di Instagram kami!</p>
+    <a href="index.html" class="btn-submit" style="display: inline-block; margin-top: 30px; text-decoration: none; width: auto; font-size: 1rem;">Kembali ke Beranda</a>
+</div>
+
+        </div>
+    </section>
+
+    <footer style="background: var(--c-black); color: var(--c-white); padding: 40px 20px; text-align: center; border-top: 5px solid #0033cc;">
+        <div class="container">
+            <img src="logo_sportainment.png" alt="SEVEN&CO" style="height:75px; margin-bottom: 10px;">
+            <p style="font-size: 1.05rem; opacity: 0.7;">Copyright &copy; 2026 seven.co.pro</p>
+        </div>
+    </footer>
+
+</body>
+</html>

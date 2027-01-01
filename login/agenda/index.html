@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalender Agenda — Great Team Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><img src="../logo great team putih.png" alt="Logo" style="height:32px;"></div>
+      <div>
+        <div class="brand-name">Kalender Agenda</div>
+        <div class="brand-sub">Team Collaboration</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" id="nav-board" onclick="switchView('board')">
+        <span class="nav-icon">📋</span> To Do List
+      </a>
+      <a href="#" class="nav-item" id="nav-calendar" onclick="switchView('calendar')">
+        <span class="nav-icon">📅</span> Calendar View
+      </a>
+      <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:16px 0;">
+      <a href="../dashboard.html" class="nav-item">
+        <span class="nav-icon">⬅️</span> Back to Portal
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div>
+          <h1 class="topbar-title">Kalender Agenda & Tugas</h1>
+          <p class="topbar-sub">Kelola dan pantau progres kerja tim</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-primary" onclick="showTaskModal()">+ Buat Tugas</button>
+      </div>
+    </header>
+
+    <!-- BOARD VIEW -->
+    <section id="view-board" class="view-section active">
+      <div class="board-container">
+        <!-- Kolom: To Do -->
+        <div class="board-column">
+          <div class="column-header">
+            <div class="column-title">To Do <span class="task-count" id="count-todo">0</span></div>
+          </div>
+          <div class="task-list" id="list-todo" ondragover="allowDrop(event)" ondrop="drop(event, 'todo')">
+            <!-- Tasks injected via JS -->
+          </div>
+        </div>
+
+        <!-- Kolom: In Progress -->
+        <div class="board-column">
+          <div class="column-header">
+            <div class="column-title" style="color:var(--orange)">In Progress <span class="task-count" id="count-inprogress">0</span></div>
+          </div>
+          <div class="task-list" id="list-inprogress" ondragover="allowDrop(event)" ondrop="drop(event, 'inprogress')">
+            <!-- Tasks injected via JS -->
+          </div>
+        </div>
+
+        <!-- Kolom: Done -->
+        <div class="board-column">
+          <div class="column-header">
+            <div class="column-title" style="color:var(--green)">Done <span class="task-count" id="count-done">0</span></div>
+          </div>
+          <div class="task-list" id="list-done" ondragover="allowDrop(event)" ondrop="drop(event, 'done')">
+            <!-- Tasks injected via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR VIEW -->
+    <section id="view-calendar" class="view-section">
+      <div class="calendar-wrapper">
+        <div class="calendar-header">
+          <button class="btn-outline" onclick="changeMonth(-1)">◀ Prev</button>
+          <h2 id="calendar-month-year">May 2026</h2>
+          <button class="btn-outline" onclick="changeMonth(1)">Next ▶</button>
+        </div>
+        <div class="calendar-grid-header">
+          <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+        </div>
+        <div class="calendar-grid" id="calendar-grid">
+          <!-- Calendar days injected via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: TASK -->
+  <div class="modal-overlay" id="taskModalOverlay" onclick="closeTaskModal()"></div>
+  <div class="modal" id="taskModal">
+    <div class="modal-header">
+      <h3 id="taskModalTitle">Buat Tugas Baru</h3>
+      <button class="modal-close" onclick="closeTaskModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        <div class="form-group">
+          <label class="form-label">Tipe Tugas</label>
+          <select id="taskType" class="form-input" onchange="toggleContentPlanFields()">
+            <option value="general">Tugas Umum</option>
+            <option value="content_plan">Content Plan (Perencanaan Konten)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nama Tugas / Judul Konten <span class="text-danger">*</span></label>
+          <input type="text" id="taskTitle" class="form-input" placeholder="Contoh: Meeting evaluasi RAB" required>
+        </div>
+        
+        <!-- Content Plan Extra Fields -->
+        <div id="contentPlanFields" style="display: none; padding: 12px; background: #f9fafb; border-radius: 8px; margin-bottom: 16px; border: 1px solid var(--border);">
+          <div class="form-row">
+            <div class="form-group" style="flex:1">
+              <label class="form-label">Platform</label>
+              <select id="cpPlatform" class="form-input">
+                <option value="">-- Pilih --</option>
+                <option value="TIKTOK">TikTok</option>
+                <option value="INSTAGRAM">Instagram</option>
+                <option value="YOUTUBE">YouTube</option>
+                <option value="MIRROR">Mirror</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex:1">
+              <label class="form-label">Jenis Konten</label>
+              <select id="cpJenis" class="form-input">
+                <option value="">-- Pilih --</option>
+                <option value="VIDEO">Video</option>
+                <option value="FOTO">Foto</option>
+                <option value="CAROUSEL">Carousel</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Brief / Konsep</label>
+            <textarea id="cpBrief" class="form-input" rows="2" placeholder="Konsep dasar konten..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Script / Naskah</label>
+            <textarea id="cpScript" class="form-input" rows="3" placeholder="Tulis script disini..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Referensi Video (Link)</label>
+            <input type="url" id="cpReferensi" class="form-input" placeholder="https://tiktok.com/...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">File Jadi (Google Drive Link)</label>
+            <input type="url" id="cpFileJadi" class="form-input" placeholder="https://drive.google.com/...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Caption</label>
+            <textarea id="cpCaption" class="form-input" rows="2" placeholder="Caption untuk diposting..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Deskripsi / Catatan</label>
+          <textarea id="taskDesc" class="form-input" rows="3" placeholder="Rincian tugas umum..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Link Umum (Opsional)</label>
+          <input type="url" id="taskLink" class="form-input" placeholder="https://...">
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="flex:1">
+            <label class="form-label">Assignee (Ditugaskan Ke)</label>
+            <select id="taskAssignee" class="form-input">
+              <option value="">-- Pilih Anggota --</option>
+              <!-- Injected by JS from users.js -->
+            </select>
+          </div>
+          <div class="form-group" style="flex:1">
+            <label class="form-label">Tenggat Waktu (Due Date) <span class="text-danger">*</span></label>
+            <input type="date" id="taskDueDate" class="form-input" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="taskStatus" class="form-input">
+            <option value="todo">To Do</option>
+            <option value="inprogress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer" style="justify-content: space-between;">
+      <button class="btn-delete" id="btnDeleteTask" style="display:none;" onclick="deleteTask()">Hapus</button>
+      <div>
+        <button class="btn-outline" onclick="closeTaskModal()">Batal</button>
+        <button class="btn-primary" onclick="saveTask()">Simpan Tugas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast-notification" id="toastNotification">
+    <div class="toast-icon">🔔</div>
+    <div class="toast-content">
+      <div class="toast-title" id="toastTitle">Pemberitahuan</div>
+      <div class="toast-message" id="toastMessage">Ada tugas baru!</div>
+    </div>
+    <button class="toast-close" onclick="closeToast()">✕</button>
+  </div>
+
+  <!-- Shared users.js import for user data -->
+  <script src="../js/users.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#291800",
+                    "primary-container": "#292a2d",
+                    "on-secondary-fixed-variant": "#624000",
+                    "secondary-container": "#fec572",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#eeedf1",
+                    "primary": "#151618",
+                    "primary-fixed-dim": "#c7c6ca",
+                    "inverse-on-surface": "#f1f0f4",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "secondary": "#5757ed", 
+                    "primary-fixed": "#e3e2e6",
+                    "on-surface": "#1a1c1e",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e3e2e6",
+                    "surface-container-highest": "#e3e2e6",
+                    "outline-variant": "#c6c6ca",
+                    "tertiary-container": "#282a2a",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "tertiary-fixed": "#e2e2e2",
+                    "surface": "#faf9fd",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#1a1c1e",
+                    "on-background": "#1a1c1e",
+                    "secondary-fixed": "#ffddb2",
+                    "surface-tint": "#5e5e61",
+                    "on-surface-variant": "#45474a",
+                    "surface-container-low": "#f4f3f7",
+                    "secondary-fixed-dim": "#f5bd6a",
+                    "tertiary": "#141616",
+                    "on-primary-container": "#919194",
+                    "inverse-primary": "#c7c6ca",
+                    "inverse-surface": "#2f3033",
+                    "on-primary-fixed-variant": "#46474a",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#faf9fd",
+                    "background": "#faf9fd",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#dad9dd",
+                    "surface-container-high": "#e9e7eb",
+                    "outline": "#76777b",
+                    "on-secondary-container": "#785002",
+                    "on-tertiary-container": "#909191",
+                    "brand-blue": "#0047FF"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #faf9fd; }
+        h1, h2, h3, .headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .tonal-transition-bottom { box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.03); }
+        .editorial-image-mask { clip-path: inset(0 0 0 0); transition: clip-path 0.4s ease-in-out; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-secondary/30">
+<!-- TopNavBar (Identical to SCREEN_4) -->
+<nav class="sticky top-0 w-full z-50 bg-white shadow-sm shadow-neutral-200/50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<img loading="lazy" alt="Seven&amp;Co" class="h-8 w-auto" src="logo/sevennco-logo.png" style="">
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="index.html" style="">Home</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="service.html" style="">Services</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="portfolio.html" style="">Portfolio</a>
+<a class="text-[#0047FF] border-b-2 border-[#0047FF] pb-1 transition-colors text-sm font-medium tracking-wide" href="news.html" style="">News</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="about.html" style="">About</a>
+                <a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="career.html" style="">Careers</a>
+<a class="text-neutral-600 hover:text-[#0047FF] transition-colors text-sm font-medium tracking-wide" href="contact.html" style="">Contact</a>
+</div>
+<a href="connect.html" class="bg-[#0047FF] text-white px-6 py-2.5 rounded-lg font-bold text-sm hover:opacity-90 active:scale-95 transition-all duration-200 flex items-center justify-center" style="">
+            Book Now
+        </a>
+</div>
+</nav>
+<main class="">
+<!-- Hero Section -->
+<section class="px-6 md:px-12 py-12 max-w-7xl mx-auto">
+<div class="relative group overflow-hidden bg-surface-container-low">
+<div class="flex flex-col lg:flex-row items-stretch">
+<div class="lg:w-7/12 overflow-hidden">
+<img loading="lazy" class="w-full h-[500px] lg:h-[700px] object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Minimalist luxury event space with dramatic architectural lighting, clean lines, and sophisticated floral arrangements in a high-end gallery setting" src="logo/foto/FIN02677.webp" style="">
+</div>
+<div class="lg:w-5/12 p-8 lg:p-16 flex flex-col justify-center bg-white">
+<span class="text-secondary font-bold uppercase tracking-[0.2em] text-xs mb-6" style="">Featured Narrative</span>
+<h1 class="text-4xl lg:text-6xl font-extrabold tracking-tighter leading-[0.9] text-primary mb-8" style="">The Art of the Event</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed mb-10 font-body" style="">Exploring the intersection of architectural precision and emotional resonance in modern high-end event curation. Discover how space defines experience.</p>
+<a class="inline-flex items-center gap-4 text-blue-600 font-bold uppercase tracking-widest text-sm group/link" href="#" style="">
+                        Read the Feature 
+                        <span class="material-symbols-outlined transition-transform group-hover/link:translate-x-2" style="">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Category Filter -->
+<section class="bg-surface-container-low py-4 px-6 md:px-12 mb-16">
+<div class="max-w-7xl mx-auto flex gap-8 overflow-x-auto no-scrollbar py-2">
+<button class="whitespace-nowrap text-xs font-bold uppercase tracking-widest text-primary border-b-2 border-primary" style="">All Stories</button>
+<button class="whitespace-nowrap text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" style="">Concert Highlights</button>
+<button class="whitespace-nowrap text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" style="">Tour Diaries</button>
+<button class="whitespace-nowrap text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" style="">Industry Trends</button>
+<button class="whitespace-nowrap text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" style="">Collaborations</button>
+</div>
+</section>
+<!-- Bento Grid Articles -->
+<section class="px-6 md:px-12 pb-24 max-w-7xl mx-auto">
+<div id="wp-news-container" class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Large Card 1 -->
+<article class="md:col-span-8 bg-surface-container-lowest p-6 rounded-xl flex flex-col md:flex-row gap-8 hover:bg-white transition-colors">
+<div class="md:w-1/2 overflow-hidden rounded-lg">
+<img loading="lazy" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" data-alt="Energetic concert crowd in a sleek modern stadium with blue atmospheric lighting and professional stage production" src="logo/foto/IMG_9662.webp" style="">
+</div>
+<div class="md:w-1/2 flex flex-col justify-center">
+<span class="text-secondary font-bold uppercase tracking-widest text-[10px] mb-3" style="">Concert Highlights</span>
+<h3 class="text-2xl font-bold tracking-tight mb-4 text-primary" style="">Resonance: The Winter Solstice Tour</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed" style="">A retrospective on the sound design and lighting architecture that defined this year's most ambitious sonic journey.</p>
+<a class="text-blue-600 font-bold uppercase tracking-widest text-xs inline-flex items-center gap-2" href="#" style="">
+                        Read More <span class="material-symbols-outlined text-sm" style="">north_east</span>
+</a>
+</div>
+</article>
+<!-- Small Card 1 -->
+<article class="md:col-span-4 bg-surface-container-lowest p-6 rounded-xl flex flex-col hover:bg-white transition-colors">
+<div class="overflow-hidden rounded-lg mb-6">
+<img loading="lazy" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-500" data-alt="Editorial close-up of a high-end camera lens on a travel set with soft morning light and blurred urban background" src="logo/foto/DSC00193.webp" style="">
+</div>
+<span class="text-secondary font-bold uppercase tracking-widest text-[10px] mb-3" style="">Tour Diaries</span>
+<h3 class="text-xl font-bold tracking-tight mb-3 text-primary" style="">Through the Lens: Tokyo</h3>
+<p class="text-on-surface-variant text-xs mb-6 leading-relaxed" style="">Behind the scenes with our lead documentarian as we navigate the neon landscape of Shibuya's night life.</p>
+<a class="mt-auto text-blue-600 font-bold uppercase tracking-widest text-xs inline-flex items-center gap-2" href="#" style="">
+                    Read More <span class="material-symbols-outlined text-sm" style="">north_east</span>
+</a>
+</article>
+<!-- Small Card 2 -->
+<article class="md:col-span-4 bg-surface-container-lowest p-6 rounded-xl flex flex-col hover:bg-white transition-colors">
+<div class="overflow-hidden rounded-lg mb-6">
+<img loading="lazy" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-500" data-alt="Technological interface projected onto a clean white surface in a futuristic office environment with indigo accents" src="logo/foto/IMG_9995.webp" style="">
+</div>
+<span class="text-secondary font-bold uppercase tracking-widest text-[10px] mb-3" style="">Industry Trends</span>
+<h3 class="text-xl font-bold tracking-tight mb-3 text-primary" style="">The Future of Hybrid Hosting</h3>
+<p class="text-on-surface-variant text-xs mb-6 leading-relaxed" style="">Bridging the gap between physical intimacy and digital reach through bespoke stream-integration.</p>
+<a class="mt-auto text-blue-600 font-bold uppercase tracking-widest text-xs inline-flex items-center gap-2" href="#" style="">
+                    Read More <span class="material-symbols-outlined text-sm" style="">north_east</span>
+</a>
+</article>
+<!-- Large Card 2 -->
+<article class="md:col-span-8 bg-surface-container-lowest p-6 rounded-xl flex flex-col md:flex-row-reverse gap-8 hover:bg-white transition-colors">
+<div class="md:w-1/2 overflow-hidden rounded-lg">
+<img loading="lazy" class="w-full h-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500" data-alt="Crowd at a sophisticated outdoor festival at dusk with warm decorative lighting and a modern stage structure" src="logo/foto/FIN09992.webp" style="">
+</div>
+<div class="md:w-1/2 flex flex-col justify-center">
+<span class="text-secondary font-bold uppercase tracking-widest text-[10px] mb-3" style="">Behind the Scenes</span>
+<h3 class="text-2xl font-bold tracking-tight mb-4 text-primary" style="">Logistics of the Sublime</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed" style="">How our production team coordinates thousands of moving parts to create a singular, effortless moment for the audience.</p>
+<a class="text-blue-600 font-bold uppercase tracking-widest text-xs inline-flex items-center gap-2" href="#" style="">
+                        Read More <span class="material-symbols-outlined text-sm" style="">north_east</span>
+</a>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="mt-20 flex justify-center items-center gap-4">
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary-container disabled:opacity-30" disabled="" style="">
+<span class="material-symbols-outlined" style="">chevron_left</span>
+</button>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-primary text-white font-bold text-sm" style="">1</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high text-primary font-bold text-sm transition-colors" style="">2</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high text-primary font-bold text-sm transition-colors" style="">3</button>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary-container" style="">
+<span class="material-symbols-outlined" style="">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Newsletter Section -->
+<section class="bg-primary py-24 px-6">
+<div class="max-w-3xl mx-auto text-center">
+<h2 class="text-on-primary text-4xl font-extrabold tracking-tighter mb-6 italic" style="">The Seven&amp;Co Dispatch</h2>
+<p class="text-on-primary-container text-lg mb-12" style="">Curated insights on design, sound, and culture, delivered to your inbox every Friday.</p>
+<form class="flex flex-col md:flex-row gap-4">
+<input class="flex-1 bg-surface-container-high/10 border-none text-white p-4 focus:ring-1 focus:ring-secondary text-sm rounded-lg" placeholder="Your email address" type="email">
+<button class="bg-secondary text-white px-10 py-4 font-bold uppercase tracking-widest text-xs rounded-lg hover:brightness-110 transition-all" style="">Join the Inner Circle</button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer (Identical to SCREEN_4) -->
+<footer class="bg-neutral-50 py-12 border-t border-zinc-100">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col items-start gap-4">
+<img loading="lazy" alt="Seven&amp;Co" class="h-8 w-auto" src="logo/sevennco-logo.png" style="">
+<p class="font-['Inter'] text-sm text-neutral-500" style="">© 2026 Seven&amp;Co. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Fetch Posts from WordPress API
+    const wpApiUrl = 'https://sevenco.pro/wp-json/wp/v2/posts?_embed&per_page=5';
+
+    
+    const container = document.getElementById('wp-news-container');
+    if (!container) return;
+
+    container.innerHTML = '<div class="col-span-full text-center py-12"><p class="text-xl">Loading latest news...</p></div>';
+
+    fetch(wpApiUrl)
+        .then(response => response.json())
+        .then(posts => {
+            container.innerHTML = '';
+            posts.forEach(post => {
+                let imageUrl = 'https://via.placeholder.com/800x600?text=No+Image';
+                if (post._embedded && post._embedded['wp:featuredmedia'] && post._embedded['wp:featuredmedia'][0].source_url) {
+                    imageUrl = post._embedded['wp:featuredmedia'][0].source_url;
+                }
+                
+                const date = new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                const html = `
+                    <article class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col h-full group cursor-pointer" onclick="window.location.href='${post.link}'">
+                        <div class="relative aspect-[16/10] overflow-hidden bg-gray-100">
+                            <img loading="lazy" src="${imageUrl}" alt="News Image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="text-xs font-bold uppercase tracking-widest text-[#0047FF] mb-4">${date}</div>
+                            <h3 class="text-2xl font-headline font-bold mb-4 line-clamp-2 text-primary group-hover:text-[#0047FF] transition-colors">${post.title.rendered}</h3>
+                            <div class="text-on-surface-variant text-base mb-8 line-clamp-3 leading-relaxed">${post.excerpt.rendered.replace(/<[^>]*>?/gm, '')}</div>
+                            <div class="mt-auto flex items-center text-[#0047FF] font-bold text-sm uppercase tracking-widest group-hover:gap-2 transition-all">
+                                Read Article <span class="material-symbols-outlined ml-2 text-base transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+                container.innerHTML += html;
+            });
+        })
+        .catch(error => {
+            container.innerHTML = '<div class="col-span-full text-center py-12 text-red-500"><p>Gagal memuat berita dari WordPress. Pastikan URL API sudah benar.</p></div>';
+        });
+});
+</script>
+
+
+</body></html>

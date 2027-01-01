@@ -1,0 +1,24 @@
+# .htaccess for Apache / LiteSpeed in sevenco.pro/event/
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /event/
+
+    # Direct access to uploads and assets
+    RewriteCond %{REQUEST_URI} ^/event/(assets|uploads)/ [NC]
+    RewriteRule ^ - [L]
+
+    # Admin route
+    RewriteRule ^admin/?$ admin.php [L,QSA]
+
+    # API route
+    RewriteRule ^api/?$ api.php [L,QSA]
+    RewriteRule ^api/(.*)$ api.php?endpoint=$1 [L,QSA]
+
+    # Event slug route: /event/cikaly4surakarta -> event.php?slug=cikaly4surakarta
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-zA-Z0-9_-]+)/?$ event.php?slug=$1 [L,QSA]
+</IfModule>
+
+# Fallback security: disable directory browsing
+Options -Indexes

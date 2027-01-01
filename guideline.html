@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan & Rute - Seven&Co Sportainment Week</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-sm {
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 20px;
+            background: url('footer-bg.png') center/cover;
+            position: relative;
+            border-bottom: 4px solid var(--c-black);
+        }
+        .hero-sm::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #F4F4F4;
+            opacity: 0.95;
+            z-index: 0;
+        }
+
+        .guide-section {
+            padding: 80px 0;
+            background-color: var(--c-bg);
+        }
+
+        .guide-container {
+            background: var(--c-white);
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            margin: -80px auto 50px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .tabs-header {
+            display: flex;
+            border-bottom: 2px solid var(--c-light-blue);
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+        .tab-btn {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--c-text);
+            cursor: pointer;
+            border-bottom: 4px solid transparent;
+            margin-bottom: -2px;
+            white-space: nowrap;
+        }
+        .tab-btn.active {
+            color: var(--c-blue-dark);
+            border-bottom-color: var(--c-blue-dark);
+        }
+        
+        .tab-content { display: none; animation: fadeIn 0.5s; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rules-list {
+            list-style: none;
+        }
+        .rules-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        .rules-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--c-neon-lime);
+            background: var(--c-blue-dark);
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        /* Map styling */
+        .map-container {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(23, 42, 90, 0.1);
+            border: 4px solid var(--c-blue-vivid);
+            margin-top: 30px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            display: block;
+            border: none;
+        }
+
+        .route-info-box {
+            background: var(--c-blue-dark);
+            color: var(--c-white);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .guide-container { padding: 30px 20px; margin-top: -40px; border-radius: 20px; }
+            .tab-btn { padding: 10px 15px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar-brutal">
+        <a href="index.html" class="logo"><img src="logo_sportainment.png" alt="SEVEN&CO" style="height:75px;"></a>
+        <div class="nav-links">
+            <a href="index.html">Beranda</a>
+            <a href="registration.html">Pendaftaran</a>
+            <a href="guideline.html" class="active">Panduan</a>
+        </div>
+    </nav>
+
+    <!-- HERO SMALL (Brutalist) -->
+    <header class="hero-sm">
+        <div class="hero-brutal-content" style="max-width: 800px;">
+            <h1 class="text-huge" style="font-size: clamp(2rem, 6vw, 4.5rem);">
+                PANDUAN <span class="text-stroke-white">& RUTE</span>
+            </h1>
+            <p style="font-size: 1.1rem; font-weight: 600; color: var(--c-blue-dark); margin-top: 10px;">
+                Regulasi resmi dan peta jalur lintasan.
+            </p>
+        </div>
+    </header>
+
+    <!-- GUIDELINES SECTION -->
+    <section class="guide-section">
+        <div class="container">
+            <div class="guide-container">
+                
+                <div class="tabs-header">
+                    <button class="tab-btn active" onclick="openTab('funrun')">Lari Kuy!</button>
+                    <button class="tab-btn" onclick="openTab('futsal')">Futsal Tournament</button>
+                    <button class="tab-btn" onclick="openTab('dance')">Dance Aja Dulu!</button>
+                </div>
+
+                <!-- Tab 1: Fun Run 3K -->
+                <div id="funrun" class="tab-content active">
+                    <h2 style="font-size: 2rem; color: var(--c-blue-dark); margin-bottom: 20px;">Guidelines Lari Kuy!</h2>
+                    <ul class="rules-list">
+                        <li>Kategori lari bersifat FUN, bukan kompetisi profesional, dan terbuka untuk siapa saja.</li>
+                        <li>Rute berjarak sekitar 3 KM melewati area ikonik Kota Wonogiri.</li>
+                        <li>Flag-off pukul 19.00 WIB di GOR Giri Mandala.</li>
+                        <li>Peserta wajib mengenakan Jersey Night Fun Run dan BIB yang disediakan panitia.</li>
+                        <li>Peserta dilarang memotong rute atau menggunakan kendaraan, sepeda, dan sepatu roda.</li>
+                        <li>Water Station tersedia di beberapa titik rute.</li>
+                        <li>Peserta yang finis dalam cut-off time 1,5 jam berhak mendapatkan Medali Finisher Eksklusif.</li>
+                    </ul>
+
+                    <h3 style="font-size: 1.5rem; color: var(--c-blue-vivid); margin: 40px 0 20px;">Peta Rute & Titik Kumpul</h3>
+                    <p>Start & Finish: <strong>GOR Giri Mandala Wonogiri</strong>.</p>
+                    
+                    <div class="map-container" style="display: flex; align-items: center; justify-content: center; background: #e0e0e0; flex-direction: column;">
+                        <i class="fas fa-map-marked-alt" style="font-size: 3rem; color: var(--c-black); margin-bottom: 15px; opacity: 0.3;"></i>
+                        <h3 style="color: var(--c-black); opacity: 0.5; font-size: 1.5rem;">PETA RUTE COMING SOON</h3>
+                        <p style="color: var(--c-black); opacity: 0.5;">Sedang dalam tahap finalisasi oleh pihak berwenang.</p>
+                    </div>
+
+                    <div class="route-info-box">
+                        <h4 style="color: var(--c-neon-lime); margin-bottom: 10px; font-size: 1.2rem;"><i class="fas fa-map-signs"></i> Info Jalur</h4>
+                        <p style="opacity: 0.9; font-style: italic;">Coming Soon. Detail jalur lintasan akan segera diumumkan.</p>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Futsal -->
+                <div id="futsal" class="tab-content">
+                    <h2 style="font-size: 2rem; color: var(--c-blue-dark); margin-bottom: 20px;">Regulasi Futsal Tournament</h2>
+                    <p style="font-size: 1.1rem; margin-bottom: 30px;">Buku panduan lengkap (Technical Handbook) untuk Seven&Co Akhirnya Futsal! 2026 telah dirilis. Silakan klik tombol di bawah ini untuk membaca seluruh peraturan secara detail.</p>
+                    <a href="panduanfutsal.html" class="btn-brutal" style="display: inline-block; padding: 12px 30px; font-size: 1.1rem;">Baca Buku Panduan Lengkap <i class="fas fa-external-link-alt" style="margin-left: 8px;"></i></a>
+                </div>
+
+                <!-- Tab 3: Dance -->
+                <div id="dance" class="tab-content">
+                    <h2 style="font-size: 2rem; color: var(--c-blue-dark); margin-bottom: 20px;">Guidelines Dance Aja Dulu!</h2>
+                    <ul class="rules-list">
+                        <li>Kategori lomba untuk siswa SMA/SMK Sederajat.</li>
+                        <li>Jumlah anggota satu grup 3 - 9 orang*</li>
+                        <li>Durasi penampilan minimal 3 menit dan maksimal 7 menit</li>
+                        <li>Tema dance bebas (dilarang mengandung unsur SARA, pornografi, maupun gerakan berbahaya/akrobatik ekstrem tanpa pengaman)</li>
+                        <li>Peserta wajib mengirimkan musik iringan format MP3 paling lambat saat Technical Meeting</li>
+                        <li>Kriteria penilaian juri meliputi:<br>
+                            &nbsp;&nbsp;&bull; Koreografi (Kreativitas, Tingkat Kesulitan)<br>
+                            &nbsp;&nbsp;&bull; Teknik, Power<br>
+                            &nbsp;&nbsp;&bull; Kekompakan (Sinkronisasi)<br>
+                            &nbsp;&nbsp;&bull; Penampilan Keseluruhan (Kostum, Ekspresi)
+                        </li>
+                        <li>Keputusan Juri bersifat final dan tidak dapat diganggu gugat</li>
+                    </ul>
+                    <div style="background: var(--c-neon-lime); color: var(--c-blue-dark); padding: 10px 15px; display: inline-block; font-weight: 700; margin-top: 10px;">
+                        *Jika ada tambahan peserta dikenakan biaya tambahan 10k/orang
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo"><img src="logo_sportainment.png" alt="SEVEN&CO" style="height:75px;"></div>
+            <p style="font-size: 1.05rem;">Copyright &copy; 2026 seven.co.pro</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/sevenco.sportainment/" target="_blank" title="Instagram Sportainment"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.instagram.com/seven.co.pro" target="_blank" title="Instagram Seven&Co"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61584859583324" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.tiktok.com/@snc.sportainment" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.youtube.com/@seven.co.pro.eventorganizer" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // Remove active from buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

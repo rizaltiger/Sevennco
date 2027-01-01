@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Battle Royale Lucky Draw</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ea;
+            --neon-green: #39ff14;
+            --bg-color: #050505;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: #ffffff;
+            font-family: 'Share Tech Mono', monospace;
+            overflow: hidden; /* no scrollbar */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .header {
+            margin-top: 20px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+        }
+
+        /* Center QR Box in lobby */
+        .lobby-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border: 2px solid var(--neon-pink);
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 234, 0.3);
+            transition: opacity 0.5s;
+        }
+        .lobby-center h2 {
+            margin: 0 0 15px 0;
+            font-family: 'Outfit', sans-serif;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        .lobby-center img {
+            width: 200px;
+            height: 200px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .grid-container {
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .name-bubble {
+            position: absolute;
+            pointer-events: auto;
+            display: inline-block;
+            padding: 8px 15px;
+            margin: 8px;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+            border-radius: 30px;
+            font-size: 1.1rem;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+            transition: all 0.3s ease;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            position: relative;
+        }
+
+        .name-bubble .sub-text {
+            display: none;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .name-bubble.explode {
+            animation: explodeOut 0.4s forwards !important;
+        }
+
+        @keyframes explodeOut {
+            0% { transform: scale(1); opacity: 1; filter: brightness(1); }
+            40% { transform: scale(1.3); filter: brightness(2) hue-rotate(90deg); border-color: var(--neon-pink); }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        .name-bubble.winner {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            background: rgba(255, 0, 234, 0.2);
+            border: 4px solid var(--neon-pink);
+            box-shadow: 0 0 100px var(--neon-pink);
+            z-index: 100;
+            text-align: center;
+            padding: 30px 60px;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .name-bubble.winner .name-text {
+            font-size: 5rem;
+            letter-spacing: 5px;
+            display: block;
+        }
+        .name-bubble.winner .sub-text {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            margin-top: 15px;
+            font-family: 'Share Tech Mono', monospace;
+            letter-spacing: 2px;
+            text-shadow: none;
+            font-weight: normal;
+        }
+
+        @keyframes shakeAim {
+            0% { transform: translate(calc(-50% + 2px), calc(-50% + 1px)); }
+            20% { transform: translate(calc(-50% - 3px), calc(-50% - 2px)); }
+            40% { transform: translate(calc(-50% + 1px), calc(-50% + 3px)); }
+            60% { transform: translate(calc(-50% - 2px), calc(-50% + 1px)); }
+            80% { transform: translate(calc(-50% + 3px), calc(-50% - 2px)); }
+            100% { transform: translate(calc(-50% - 1px), calc(-50% + 2px)); }
+        }
+        
+        #crosshair {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            border: 3px solid var(--neon-pink);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: top 0.15s ease-out, left 0.15s ease-out;
+            box-shadow: 0 0 20px var(--neon-pink), inset 0 0 20px var(--neon-pink);
+            animation: shakeAim 0.1s infinite;
+        }
+        #crosshair::before, #crosshair::after {
+            content: '';
+            position: absolute;
+            background: var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+        #crosshair::before {
+            top: 50%; left: -20px; right: -20px; height: 3px; transform: translateY(-50%);
+        }
+        #crosshair::after {
+            left: 50%; top: -20px; bottom: -20px; width: 3px; transform: translateX(-50%);
+        }
+
+        .btn-start {
+            position: absolute;
+            bottom: 30px;
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            z-index: 100; /* above all */
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3) inset;
+        }
+        .btn-start:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.8);
+        }
+        .btn-start:disabled {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .status-text {
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            font-size: 0.9rem;
+            color: #666;
+            z-index: 10;
+        }
+        .btn-reset {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff4d4d;
+            border: 2px solid #ff4d4d;
+            padding: 8px 15px;
+            font-size: 1rem;
+            font-family: 'Share Tech Mono', monospace;
+            cursor: pointer;
+            z-index: 100;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .btn-reset:hover {
+            background: #ff4d4d;
+            color: #fff;
+            box-shadow: 0 0 15px red;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="btn-reset" id="btnReset" onclick="resetEliminated()">RESET WINNERS</button>
+
+    <div class="header">
+        <h1>NEON BATTLE ROYALE</h1>
+        <p style="color: #666; letter-spacing: 2px; margin-top: 5px;">WORKSHOP EKONOMI KREATIF 2026</p>
+    </div>
+
+    <!-- Kahoot style center lobby box -->
+    <div class="lobby-center" id="lobbyCenter">
+        <h2>SCAN TO JOIN!</h2>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://sevenco.pro/workshop/scan.html" alt="Scan QR">
+        <p style="color: var(--neon-blue); font-weight: bold; margin-top: 15px; letter-spacing: 1px;">Awaiting Players...</p>
+    </div>
+
+    <div class="grid-container" id="gridContainer">
+        <!-- Bubbles injected here -->
+    </div>
+    
+    <div id="crosshair"></div>
+
+    <button class="btn-start" id="btnStart" onclick="startDraw()">START DRAW</button>
+
+    <div class="status-text" id="statusText">Players: 0</div>
+
+    <!-- Audio Effects -->
+    <audio id="sfxPop" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+    <audio id="sfxSuspense" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
+    <audio id="sfxWin" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3" preload="auto"></audio>
+
+    <script>
+        let attendees = [];
+        let displayedIds = new Set();
+        let isDrawing = false;
+        let pollInterval;
+        let bubblesArray = []; // To keep track of DOM elements
+        let eliminatedIds = JSON.parse(localStorage.getItem('luckydraw_eliminated') || '[]');
+
+        const gridContainer = document.getElementById('gridContainer');
+        const lobbyCenter = document.getElementById('lobbyCenter');
+        const btnStart = document.getElementById('btnStart');
+        const btnReset = document.getElementById('btnReset');
+        const crosshair = document.getElementById('crosshair');
+        const sfxPop = document.getElementById('sfxPop');
+        const sfxSuspense = document.getElementById('sfxSuspense');
+        const sfxWin = document.getElementById('sfxWin');
+
+        // Gunshot
+        const sfxGunshot = new Audio('https://assets.mixkit.co/active_storage/sfx/2154/2154-preview.mp3'); 
+        sfxGunshot.preload = 'auto';
+
+        function resetEliminated() {
+            if(confirm('Munculkan kembali semua peserta yang sudah menang atau tereliminasi di layar?')) {
+                localStorage.removeItem('luckydraw_eliminated');
+                location.reload();
+            }
+        }
+
+        async function fetchAttendees() {
+            if (isDrawing) return;
+            
+            try {
+                const response = await fetch('/api/attendee.php');
+                const result = await response.json();
+                if (result.success) {
+                    attendees = result.data;
+
+                    if (attendees.length === 0) {
+                        localStorage.removeItem('luckydraw_eliminated');
+                        eliminatedIds = [];
+                        gridContainer.innerHTML = '';
+                        displayedIds.clear();
+                        bubblesArray = [];
+                    }
+
+                    // Count only active players
+                    let activeCount = attendees.filter(row => !eliminatedIds.includes(row.id)).length;
+                    document.getElementById('statusText').innerText = `Players: ${activeCount} | Press SPACE to start`;
+                    
+                    let newPlayersCount = 0;
+                    
+                    for (let i = attendees.length - 1; i >= 0; i--) {
+                        const row = attendees[i];
+                        if (!displayedIds.has(row.id) && !eliminatedIds.includes(row.id)) {
+                            displayedIds.add(row.id);
+                            createBubble(row);
+                            newPlayersCount++;
+                        }
+                    }
+
+                    if (newPlayersCount > 0) {
+                        sfxPop.currentTime = 0;
+                        sfxPop.play().catch(()=>{});
+                    }
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        function createBubble(data) {
+            const div = document.createElement('div');
+            div.className = 'name-bubble';
+            div.id = 'bubble-' + data.id;
+            
+            // Random positioning (avoid edges and the center QR Code area)
+            let randomTop, randomLeft;
+            let isOverlapping = true;
+            
+            while (isOverlapping) {
+                randomTop = Math.random() * 75 + 10; // 10% to 85%
+                randomLeft = Math.random() * 85 + 5; // 5% to 90%
+                
+                // QR Code is di tengah layar.
+                // Karena teks nama memanjang ke kanan, origin (left) tidak boleh terlalu dekat dari kiri QR Code.
+                // Jika posisi vertikal (Top) berada di sekitar tengah (20% - 80%):
+                if (randomTop > 20 && randomTop < 80) {
+                    // Posisi horizontal (Left) dilarang berada di antara 15% hingga 70%
+                    if (randomLeft > 15 && randomLeft < 70) {
+                        isOverlapping = true;
+                    } else {
+                        isOverlapping = false;
+                    }
+                } else {
+                    // Jika di atas 20% atau di bawah 80%, aman di mana saja secara horizontal
+                    isOverlapping = false;
+                }
+            }
+            
+            div.style.top = randomTop + '%';
+            div.style.left = randomLeft + '%';
+            
+            const safeHp = data.nomor_hp.replace(/.(?=.{4})/g, 'x');
+            div.innerHTML = `
+                <span class="name-text">${data.nama}</span>
+                <span class="sub-text">${data.asal_sekolah} - ${safeHp}</span>
+            `;
+            
+            gridContainer.appendChild(div);
+            bubblesArray.push(div);
+        }
+
+        function triggerConfetti() {
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+
+                const particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function moveCrosshairTo(element) {
+            const rect = element.getBoundingClientRect();
+            crosshair.style.left = (rect.left + rect.width / 2) + 'px';
+            crosshair.style.top = (rect.top + rect.height / 2) + 'px';
+        }
+
+        async function startDraw() {
+            if (isDrawing || bubblesArray.length === 0) return;
+            
+            isDrawing = true;
+            clearInterval(pollInterval);
+            
+            btnStart.disabled = true;
+            btnReset.style.display = 'none';
+            lobbyCenter.style.opacity = '0';
+            setTimeout(() => lobbyCenter.style.display = 'none', 500);
+            
+            sfxSuspense.currentTime = 0;
+            sfxSuspense.loop = true;
+            sfxSuspense.play().catch(()=>{});
+
+            let eliminationList = [...bubblesArray];
+            shuffleArray(eliminationList); 
+
+            crosshair.style.display = 'block';
+
+            // Cinematic async elimination
+            for (let i = 0; i < eliminationList.length - 1; i++) {
+                const bubbleToDie = eliminationList[i];
+                const survivors = eliminationList.slice(i + 1);
+                
+                let hops = 0;
+                let travelMs = 50;
+                let aimMs = 50;
+                let explodeMs = 50;
+
+                // Dynamic pacing to build suspense towards the end
+                if (survivors.length <= 3) { hops = 4; travelMs = 250; aimMs = 400; explodeMs = 400; }
+                else if (survivors.length <= 10) { hops = 2; travelMs = 150; aimMs = 200; explodeMs = 200; }
+                else if (survivors.length <= 25) { hops = 1; travelMs = 100; aimMs = 100; explodeMs = 150; }
+
+                // Hop to random survivors to fake out the audience
+                for (let j = 0; j < hops; j++) {
+                    if (survivors.length > 0) {
+                        let randomSurvivor = survivors[Math.floor(Math.random() * survivors.length)];
+                        moveCrosshairTo(randomSurvivor);
+                        await delay(travelMs);
+                    }
+                }
+
+                // Move to real victim
+                moveCrosshairTo(bubbleToDie);
+                await delay(aimMs);
+
+                // Execute
+                bubbleToDie.style.background = 'rgba(255,0,0,0.8)';
+                bubbleToDie.classList.add('explode');
+                
+                // Hack to clone audio for overlapping rapid gunshots
+                const pew = sfxGunshot.cloneNode();
+                pew.play().catch(()=>{});
+                
+                await delay(explodeMs);
+                bubbleToDie.style.display = 'none';
+            }
+
+            crosshair.style.display = 'none';
+            declareWinner(eliminationList[eliminationList.length - 1]);
+        }
+
+        function declareWinner(winnerBubble) {
+            sfxSuspense.pause();
+            sfxWin.currentTime = 0;
+            sfxWin.play().catch(()=>{});
+
+            winnerBubble.classList.add('winner');
+            triggerConfetti();
+
+            const winnerId = parseInt(winnerBubble.id.replace('bubble-', ''));
+            if (!isNaN(winnerId)) {
+                eliminatedIds.push(winnerId);
+                localStorage.setItem('luckydraw_eliminated', JSON.stringify(eliminatedIds));
+            }
+
+            setTimeout(() => {
+                isDrawing = false;
+                btnStart.innerText = "ROUND 2 (NEXT DRAW)";
+                btnStart.disabled = false;
+                btnStart.onclick = () => location.reload();
+            }, 5000);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault(); 
+                if(!btnStart.disabled) {
+                    if (btnStart.innerText === "ROUND 2 (NEXT DRAW)") location.reload();
+                    else startDraw();
+                }
+            }
+        });
+
+        fetchAttendees();
+        pollInterval = setInterval(fetchAttendees, 2000);
+
+    </script>
+</body>
+</html>

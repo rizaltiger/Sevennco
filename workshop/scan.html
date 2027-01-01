@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kehadiran & Lucky Draw - Seven&Co</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            background-color: var(--c-bg);
+            font-family: 'Outfit', sans-serif;
+            color: var(--c-text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .scan-container {
+            background: var(--c-white);
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.1);
+        }
+        .scan-header {
+            background: var(--c-black);
+            color: var(--c-white);
+            padding: 40px 20px 30px;
+            text-align: center;
+            border-bottom: 5px solid var(--c-neon-lime);
+        }
+        .scan-header h1 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .scan-header p {
+            color: #cbd5e1;
+            margin: 10px 0 0;
+            font-size: 0.95rem;
+        }
+        .scan-body {
+            padding: 30px 25px;
+            flex-grow: 1;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--c-blue-dark);
+            font-size: 1rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--c-neon-lime);
+            background: var(--c-white);
+            box-shadow: 0 0 0 4px rgba(221, 230, 24, 0.1);
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--c-blue-dark);
+            color: var(--c-white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 10px 20px rgba(26, 68, 138, 0.2);
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(26, 68, 138, 0.3);
+        }
+        .btn-submit:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .scan-footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #64748b;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scan-container">
+        <div class="scan-header">
+            <h1>SEVEN<span style="color: var(--c-neon-lime);">&</span>CO.</h1>
+            <p>Registrasi Kehadiran & Lucky Draw</p>
+        </div>
+
+        <div class="scan-body">
+            <form id="attendeeForm" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label class="form-label">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama" class="form-control" placeholder="Masukkan nama Anda" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Asal Sekolah / Instansi</label>
+                    <input type="text" id="asal_sekolah" name="asal_sekolah" class="form-control" placeholder="Contoh: SMAN 1 Wonogiri" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nomor WhatsApp</label>
+                    <input type="tel" id="nomor_hp" name="nomor_hp" class="form-control" placeholder="Contoh: 08123456789" required pattern="[0-9]{9,15}" title="Masukkan nomor HP yang valid (hanya angka)">
+                </div>
+
+                <button type="submit" id="btnSubmit" class="btn-submit">
+                    Kirim Data <i class="fas fa-paper-plane" style="margin-left: 8px;"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="scan-footer">
+            &copy; 2026 Seven&Co Event Organizer
+        </div>
+    </div>
+
+    <script>
+        async function submitForm(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const btn = document.getElementById('btnSubmit');
+            
+            // Native HTML5 Validation check
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            btn.innerHTML = 'Memproses... <i class="fas fa-spinner fa-spin" style="margin-left: 8px;"></i>';
+            btn.disabled = true;
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('/api/attendee.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    Swal.fire({
+                        title: 'Berhasil!',
+                        html: 'Data kehadiran Anda telah tercatat.<br><br><b>Semoga beruntung di sesi Lucky Draw! 🎉</b>',
+                        icon: 'success',
+                        confirmButtonColor: '#1A448A',
+                        confirmButtonText: 'Tutup',
+                        allowOutsideClick: false
+                    }).then(() => {
+                        form.reset();
+                        btn.innerHTML = 'Kirim Data <i class="fas fa-paper-plane" style="margin-left: 8px;"></i>';
+                        btn.disabled = false;
+                    });
+                } else {
+                    Swal.fire('Gagal', result.message, 'error');
+                    btn.innerHTML = 'Kirim Data <i class="fas fa-paper-plane" style="margin-left: 8px;"></i>';
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                console.error(error);
+                Swal.fire('Error', 'Terjadi kesalahan jaringan.', 'error');
+                btn.innerHTML = 'Kirim Data <i class="fas fa-paper-plane" style="margin-left: 8px;"></i>';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Asset Bank — Great Team Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><img src="../logo great team putih.png" alt="Logo" style="height:32px;"></div>
+      <div>
+        <div class="brand-name">Asset Bank</div>
+        <div class="brand-sub">Team Collaboration</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="categoryNav">
+      <!-- Injected via JS -->
+    </nav>
+    <div style="padding: 16px;">
+      <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin-bottom:16px;">
+      <a href="../dashboard.html" class="nav-item">
+        <span class="nav-icon">⬅️</span> Back to Portal
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div>
+          <h1 class="topbar-title" id="pageTitle">Semua Aset</h1>
+          <p class="topbar-sub">Akses cepat ke tautan Google Drive dan file eksternal</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-primary" onclick="showAssetModal()">+ Tambah Link</button>
+      </div>
+    </header>
+
+    <section class="view-section active">
+      <div class="assets-grid" id="assetsGrid">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: ADD ASSET -->
+  <div class="modal-overlay" id="assetModalOverlay" onclick="closeAssetModal()"></div>
+  <div class="modal" id="assetModal">
+    <div class="modal-header">
+      <h3 id="assetModalTitle">Tambah Link Asset</h3>
+      <button class="modal-close" onclick="closeAssetModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="assetForm">
+        <input type="hidden" id="assetId">
+        <div class="form-group">
+          <label class="form-label">Nama Folder / File <span class="text-danger">*</span></label>
+          <input type="text" id="assetName" class="form-input" placeholder="Contoh: Logo Seven&Co HQ" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kategori <span class="text-danger">*</span></label>
+          <select id="assetCategory" class="form-input" required>
+            <option value="Brand Identity">Brand Identity</option>
+            <option value="Dokumen Bisnis">Dokumen Bisnis</option>
+            <option value="Portfolio & Dokumentasi">Portfolio & Dokumentasi</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Link (Google Drive / Eksternal) <span class="text-danger">*</span></label>
+          <input type="url" id="assetLink" class="form-input" placeholder="https://drive.google.com/..." required>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer" style="justify-content: space-between;">
+      <button class="btn-delete" id="btnDeleteAsset" style="display:none;" onclick="deleteAsset()">Hapus</button>
+      <div>
+        <button class="btn-outline" onclick="closeAssetModal()">Batal</button>
+        <button class="btn-primary" onclick="saveAsset()">Simpan Link</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

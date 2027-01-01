@@ -1,0 +1,10 @@
+.DS_Store
+__MACOSX/
+*.zip
+*.db
+*.sqlite
+*.sqlite3
+*.log
+error_log
+node_modules/
+.env

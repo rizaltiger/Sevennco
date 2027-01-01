@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAB Event Sekolah – Kalkulator Biaya</title>
+  <meta name="description" content="Platform perhitungan Rencana Anggaran Biaya (RAB) untuk event sekolah. Hitung kebutuhan per pax secara otomatis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2.0" />
+<style>
+/* Hide all prices per user request */
+.feature-price-badge,
+.kaos-subtotal,
+.subtotal-cell,
+#fixedCostTotalDisplay,
+/* Feature Items Table: Harga is 3rd column */
+.feature-items th:nth-child(3),
+.feature-items td:nth-child(3),
+/* Extra Cost Table: Harga is 2nd column, Subtotal is 5th column. It is wrapped in .cost-table-wrapper > table */
+.cost-table th:nth-child(2):not(#fixedCostTable th),
+#extraCostBody td:nth-child(2),
+.cost-table th:nth-child(5),
+#extraCostBody td:nth-child(5),
+/* Database Table: Harga is 5th column */
+#dbTableBody td:nth-child(5),
+/* Kaos Price Inputs */
+.kaos-info .kaos-price-wrapper,
+/* Artist Price Input */
+.artist-row input.price-input {
+  display: none !important;
+}
+.artist-row.is-custom input.price-input {
+  display: inline-block !important;
+}
+
+/* Fix Database table header */
+#tab-database .cost-table th:nth-child(2) {
+  display: table-cell !important;
+}
+#tab-database .cost-table th:nth-child(5) {
+  display: none !important;
+}
+/* Fix Extra Cost Header */
+#tab-calculator .cost-table:not(#fixedCostTable) th:nth-child(2) {
+  display: none !important;
+}
+</style>
+</head>
+<body>
+
+<!-- ============================
+     SIDEBAR / NAV
+============================= -->
+<div class="app-wrapper">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><img src="../logo great team putih.png" alt="Logo" style="height:32px;"></div>
+      <div>
+        <div class="brand-name">Hitung.in</div>
+        <div class="brand-sub">School Event Planner</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-tab="calculator" onclick="switchTab('calculator',this)">
+        <span class="nav-icon">🧮</span> Kalkulator RAB
+      </a>
+      <a href="#" class="nav-item" data-tab="database" onclick="switchTab('database',this)">
+        <span class="nav-icon">🗃️</span> Database Harga
+      </a>
+      <a href="#" class="nav-item" data-tab="history" onclick="switchTab('history',this)">
+        <span class="nav-icon">📋</span> Riwayat Proposal
+      </a>
+      <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:16px 24px;">
+      <a href="../dashboard.html" class="nav-item">
+        <span class="nav-icon">⬅️</span> Back to Portal
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span>© Seven&co 2026</span>
+    </div>
+  </aside>
+
+  <!-- ============================
+       MAIN CONTENT
+  ============================= -->
+  <main class="main-content">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" onclick="toggleSidebar()" id="menuBtn">☰</button>
+        <div>
+          <h1 class="topbar-title" id="page-title">Kalkulator RAB Event Sekolah</h1>
+          <p class="topbar-sub" id="page-sub">Hitung rencana anggaran biaya dengan cepat & akurat</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-outline" onclick="resetForm()">🔄 Reset</button>
+        <button class="btn-outline" onclick="printInvoice()">🖨️ Cetak</button>
+        <button class="btn-primary" onclick="saveCurrentProposal()">💾 Simpan Proposal</button>
+      </div>
+    </header>
+
+    <!-- ==============================
+         TAB: CALCULATOR
+    ================================ -->
+    <section id="tab-calculator" class="tab-content active">
+
+      <!-- EVENT INFO -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">📝</span>
+          <div>
+            <h2 class="card-title">Informasi Event</h2>
+            <p class="card-desc">Isi data dasar event untuk memulai perhitungan</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Nama Sekolah / Client</label>
+            <input type="text" id="schoolName" class="form-input" placeholder="Contoh: SMA Negeri 1 Jakarta" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nama Event</label>
+            <input type="text" id="eventName" class="form-input" placeholder="Contoh: Pensi 2025, Wisuda, MPLS..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tanggal Event</label>
+            <input type="date" id="eventDate" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Jumlah Pax (Peserta) <span class="badge-required">*</span></label>
+            <input type="number" id="totalPax" class="form-input" value="500" min="1" oninput="calculate()" placeholder="500" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">PPN (%)</label>
+            <input type="number" id="ppn" class="form-input" value="0" min="0" max="12" oninput="calculate()" placeholder="0" />
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- VARIABLE COSTS / PAKET FITUR -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">🎛️</span>
+          <div>
+            <h2 class="card-title">Paket Fitur (Variable Cost)</h2>
+            <p class="card-desc">Aktifkan fitur sesuai kebutuhan client – biaya otomatis dihitung</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+
+          <!-- PANGGUNG -->
+          <div class="feature-card" id="fc-panggung">
+            <div class="feature-header">
+              <div class="feature-toggle-area">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggle-panggung" onchange="toggleFeature('panggung')" />
+                  <span class="slider"></span>
+                </label>
+                <div>
+                  <div class="feature-name">🎪 Panggung</div>
+                  <div class="feature-desc">Sewa panggung & dekorasi backdrop</div>
+                </div>
+              </div>
+              <div class="feature-price-badge" id="price-panggung">–</div>
+            </div>
+            <div class="feature-body collapsed" id="body-panggung">
+              <div class="feature-items" id="items-panggung"></div>
+            </div>
+          </div>
+
+          <!-- SOUND SYSTEM -->
+          <div class="feature-card" id="fc-sound">
+            <div class="feature-header">
+              <div class="feature-toggle-area">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggle-sound" onchange="toggleFeature('sound')" />
+                  <span class="slider"></span>
+                </label>
+                <div>
+                  <div class="feature-name">🔊 Sound System & Lighting</div>
+                  <div class="feature-desc">Sound system & lighting</div>
+                </div>
+              </div>
+              <div class="feature-price-badge" id="price-sound">–</div>
+            </div>
+            <div class="feature-body collapsed" id="body-sound">
+              <div class="feature-items" id="items-sound"></div>
+            </div>
+          </div>
+
+          <!-- LED SCREEN -->
+          <div class="feature-card" id="fc-led">
+            <div class="feature-header">
+              <div class="feature-toggle-area">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggle-led" onchange="toggleFeature('led')" />
+                  <span class="slider"></span>
+                </label>
+                <div>
+                  <div class="feature-name">💡 LED Screen</div>
+                  <div class="feature-desc">LED display + genset + video jockey (otomatis)</div>
+                </div>
+              </div>
+              <div class="feature-price-badge" id="price-led">–</div>
+            </div>
+            <div class="feature-body collapsed" id="body-led">
+              <div class="led-meter-control">
+                <label class="form-label">Kebutuhan LED (meter)</label>
+                <div class="meter-input-row">
+                  <button class="qty-btn" onclick="changeLEDMeter(-1)">−</button>
+                  <input type="number" id="led-meters" class="form-input meter-input" value="15" min="1" max="50" oninput="calculate()" />
+                  <button class="qty-btn" onclick="changeLEDMeter(1)">+</button>
+                  <span class="meter-label">meter</span>
+                </div>
+              </div>
+              <div class="feature-items" id="items-led"></div>
+              <div class="led-auto-note">
+                <span class="auto-badge">⚡ Auto-include</span>
+                Genset &amp; Video Jockey otomatis ditambahkan saat LED aktif
+              </div>
+            </div>
+          </div>
+
+          <!-- ARTIS / TALENT -->
+          <div class="feature-card" id="fc-artis">
+            <div class="feature-header">
+              <div class="feature-toggle-area">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggle-artis" onchange="toggleFeature('artis')" />
+                  <span class="slider"></span>
+                </label>
+                <div>
+                  <div class="feature-name">🎤 Artis / Talent</div>
+                  <div class="feature-desc">Undang artis, band, atau talent</div>
+                </div>
+              </div>
+              <div class="feature-price-badge" id="price-artis">–</div>
+            </div>
+            <div class="feature-body collapsed" id="body-artis">
+              <div class="artist-list" id="artist-list">
+                <!-- filled by JS -->
+              </div>
+              <button class="btn-add-row" onclick="addArtist()">+ Tambah Artis</button>
+            </div>
+          </div>
+
+          <!-- KATERING -->
+          <div class="feature-card" id="fc-katering">
+            <div class="feature-header">
+              <div class="feature-toggle-area">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggle-katering" onchange="toggleFeature('katering')" />
+                  <span class="slider"></span>
+                </label>
+                <div>
+                  <div class="feature-name">🍽️ Katering</div>
+                  <div class="feature-desc">Konsumsi & makan siang peserta</div>
+                </div>
+              </div>
+              <div class="feature-price-badge" id="price-katering">–</div>
+            </div>
+            <div class="feature-body collapsed" id="body-katering">
+              <div class="feature-items" id="items-katering"></div>
+            </div>
+          </div>
+
+          <!-- DOKUMENTASI -->
+          <div class="feature-card" id="fc-dokumentasi">
+            <div class="feature-header">
+              <div class="feature-toggle-area">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggle-dokumentasi" onchange="toggleFeature('dokumentasi')" />
+                  <span class="slider"></span>
+                </label>
+                <div>
+                  <div class="feature-name">📸 Dokumentasi</div>
+                  <div class="feature-desc">Foto & videografi profesional</div>
+                </div>
+              </div>
+              <div class="feature-price-badge" id="price-dokumentasi">–</div>
+            </div>
+            <div class="feature-body collapsed" id="body-dokumentasi">
+              <div class="feature-items" id="items-dokumentasi"></div>
+            </div>
+          </div>
+
+        </div><!-- /features-grid -->
+      </div><!-- /card -->
+
+      <!-- KAOS / MERCHANDISE -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">👕</span>
+          <div>
+            <h2 class="card-title">Kaos & Merchandise</h2>
+            <p class="card-desc">Tentukan jumlah kaos per kategori</p>
+          </div>
+        </div>
+        <div id="kaos-items-container">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+
+      <!-- BIAYA TAMBAHAN -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">➕</span>
+          <div>
+            <h2 class="card-title">Biaya Tambahan / Custom</h2>
+            <p class="card-desc">Tambahkan item biaya yang tidak ada di daftar</p>
+          </div>
+        </div>
+        <div class="cost-table-wrapper">
+          <table class="cost-table">
+            <thead>
+              <tr>
+                <th>Nama Item</th>
+                <th>Harga Satuan</th>
+                <th>Satuan</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="extraCostBody">
+              <!-- filled by JS -->
+            </tbody>
+          </table>
+        </div>
+        <button class="btn-add-row" onclick="addExtraCostRow()">+ Tambah Item</button>
+      </div>
+
+      <!-- FIXED COSTS -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">📌</span>
+          <div>
+            <h2 class="card-title">Biaya Tetap (Fixed Cost)</h2>
+            <p class="card-desc">Biaya yang selalu ada dalam setiap event</p>
+          </div>
+        </div>
+        <div class="cost-table-wrapper">
+          <table class="cost-table" id="fixedCostTable">
+            <thead>
+              <tr>
+                <th>Nama Item</th>
+                <th>Satuan</th>
+                <th>Qty</th>
+              </tr>
+            </thead>
+            <tbody id="fixedCostBody">
+              <!-- filled by JS -->
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2" style="text-align:right; font-weight:700; padding:12px;">Total Biaya Tetap:</td>
+                <td id="fixedCostTotalDisplay" style="font-weight:700; color:var(--green); padding:12px;">Rp 0</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+    </section><!-- /tab-calculator -->
+
+    <!-- ==============================
+         TAB: DATABASE HARGA
+    ================================ -->
+    <section id="tab-database" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">🗃️</span>
+          <div>
+            <h2 class="card-title">Database Harga Item</h2>
+            <p class="card-desc">Kelola daftar harga barang & jasa. Data ini digunakan sebagai referensi di kalkulator.</p>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:8px;">
+            <button class="btn-outline" onclick="exportDB()">📥 Export JSON</button>
+            <label class="btn-outline" style="cursor:pointer;">
+              📤 Import JSON
+              <input type="file" accept=".json" style="display:none" onchange="importDB(event)" />
+            </label>
+          </div>
+        </div>
+        <div class="db-toolbar">
+          <input type="text" id="dbSearch" class="form-input" placeholder="🔍 Cari item..." oninput="filterDB()" style="max-width:300px" />
+          <select id="dbCatFilter" class="form-input" onchange="filterDB()" style="max-width:200px">
+            <option value="">Semua Kategori</option>
+          </select>
+          <button class="btn-primary" onclick="addDBItem()">+ Tambah Item</button>
+        </div>
+        <div class="cost-table-wrapper">
+          <table class="cost-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Kategori</th>
+                <th>Nama Item</th>
+                <th>Satuan</th>
+                <th>Harga / Satuan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="dbTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         TAB: HISTORY
+    ================================ -->
+    <section id="tab-history" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">📋</span>
+          <div>
+            <h2 class="card-title">Riwayat Proposal</h2>
+            <p class="card-desc">Proposal RAB yang telah disimpan</p>
+          </div>
+          <button class="btn-primary" style="margin-left:auto" onclick="saveCurrentProposal()">💾 Simpan Proposal Sekarang</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="empty-state">
+            <div style="font-size:3rem">📭</div>
+            <p>Belum ada proposal tersimpan.<br/>Hitung RAB lalu klik "Simpan Proposal".</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============================
+     FLOATING SUMMARY PANEL
+============================= -->
+<div class="summary-panel" id="summaryPanel">
+  <div class="summary-header">
+    <span>💰 Ringkasan Biaya</span>
+    <button class="summary-collapse-btn" onclick="toggleSummary()" id="summaryCollapseBtn">▼</button>
+  </div>
+  <div class="summary-body" id="summaryBody">
+    <div class="summary-row">
+      <span>Biaya Tetap</span>
+      <span id="sum-fixed">Rp 0</span>
+    </div>
+    <div class="summary-row">
+      <span>Fitur Aktif</span>
+      <span id="sum-variable">Rp 0</span>
+    </div>
+    <div class="summary-row">
+      <span>Kaos & Merch</span>
+      <span id="sum-kaos">Rp 0</span>
+    </div>
+    <div class="summary-row">
+      <span>Biaya Tambahan</span>
+      <span id="sum-extra">Rp 0</span>
+    </div>
+    <div class="summary-divider"></div>
+    <div class="summary-row">
+      <span id="ppn-label">PPN (0%)</span>
+      <span id="sum-ppn">Rp 0</span>
+    </div>
+    <div class="summary-divider"></div>
+    <div class="summary-total">
+      <div class="summary-row total-row">
+        <span>TOTAL</span>
+        <span id="sum-total">Rp 0</span>
+      </div>
+      <div class="summary-row perpax-row">
+        <span>Per Pax (<span id="sum-pax-count">500</span> orang)</span>
+        <span id="sum-perpax">Rp 0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================
+     PRINT TEMPLATE (INVOICE)
+============================= -->
+<div id="printTemplate" style="display:none">
+  <div class="inv">
+
+    <!-- Blue accent top bar -->
+    <div class="inv-topbar"></div>
+
+    <!-- Header: Company + INVOICE -->
+    <div class="inv-header">
+      <div class="inv-company">
+        <div class="inv-company-name">Seven&Co Event Organizer</div>
+        <div class="inv-company-detail">
+          Office 1 : The Jalimbar Residence No H1. Sewon, Bantul, D.I. Yogyakarta<br>
+          Office 2 : Jl. Pudak 1, Pokoh, Wonoboyo, Wonogiri<br>
+          📞 0273 325-229 | 0813 2434 5577<br>
+          ✉ sapta.adinatasakti@gmail.com
+        </div>
+      </div>
+      <div class="inv-title-block">
+        <div class="inv-title">INVOICE</div>
+        <table class="inv-meta-table">
+          <tr><td class="inv-meta-label">Referensi</td><td class="inv-meta-value" id="pt-ref"></td></tr>
+          <tr><td class="inv-meta-label">Tanggal</td><td class="inv-meta-value" id="pt-date-print"></td></tr>
+          <tr><td class="inv-meta-label">Jatuh Tempo</td><td class="inv-meta-value" id="pt-due-date"></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Divider line -->
+    <div class="inv-divider"></div>
+
+    <!-- Client Info -->
+    <div class="inv-info-row">
+      <div class="inv-info-col">
+        <div class="inv-info-label">Dari :</div>
+        <div class="inv-info-value">Seven&Co Event Organizer</div>
+      </div>
+      <div class="inv-info-col">
+        <div class="inv-info-label">Kepada :</div>
+        <div class="inv-info-value" id="pt-school"></div>
+        <div class="inv-info-sub" id="pt-event"></div>
+      </div>
+    </div>
+
+    <!-- Pengantar -->
+    <div class="inv-intro">
+      Dengan ini kami tagihkan pembayaran kepada <strong id="pt-school-text"></strong>, dengan rincian :
+    </div>
+
+    <!-- Items Table -->
+    <table class="inv-table">
+      <thead>
+        <tr>
+          <th class="inv-th-no">No</th>
+          <th class="inv-th-desc">Deskripsi Layanan & Include Fitur</th>
+          <th class="inv-th-qty">Qty</th>
+        </tr>
+      </thead>
+      <tbody id="pt-sections"></tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="inv-totals-wrapper">
+      <table class="inv-totals">
+        <tr>
+          <td class="inv-totals-label">Jumlah</td>
+          <td class="inv-totals-value" id="pt-subtotal"></td>
+        </tr>
+        <tr>
+          <td class="inv-totals-label" id="pt-ppn-label">PPN (0%)</td>
+          <td class="inv-totals-value" id="pt-ppn"></td>
+        </tr>
+        <tr class="inv-grand-row">
+          <td class="inv-totals-label">TOTAL BIAYA EVENT</td>
+          <td class="inv-totals-value" id="pt-total"></td>
+        </tr>
+        <tr class="inv-perpax-row">
+          <td class="inv-totals-label">BIAYA PER PAX (<span id="pt-pax"></span>)</td>
+          <td class="inv-totals-value" id="pt-perpax"></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Footer group: stays together, moves to page 2 if needed -->
+    <div class="inv-footer-group">
+
+      <!-- Payment Info -->
+      <div class="inv-payment">
+        <div class="inv-payment-title">Informasi Pembayaran</div>
+        Pembayaran dapat dilakukan melalui cash atau transfer kepada rekening :<br>
+        <strong>Bank Jateng</strong> a.n CV Sapta Adinata Sakti — <strong>2011235266</strong><br>
+        <strong>BCA</strong> a.n Rizal Aditya — <strong>149 073 0075</strong><br><br>
+        NPWP : 90.692.992.2-532.000
+      </div>
+
+      <!-- Closing -->
+      <div class="inv-closing">
+        Demikian surat penagihan ini kami sampaikan, atas perhatian dan kerjasamanya kami ucapkan terimakasih.
+      </div>
+
+      <!-- Signature -->
+      <div class="inv-signature">
+        <div id="pt-sign-date">Wonogiri, </div>
+        <div class="inv-sign-space"></div>
+        <div class="inv-sign-name">Rizal Aditya R.M., S.Si</div>
+        <div class="inv-sign-role">Project Manager</div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="modal">
+  <div class="modal-header">
+    <h3 id="modal-title">Tambah Item Database</h3>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+  </div>
+  <div class="modal-body" id="modal-body"></div>
+  <div class="modal-footer">
+    <button class="btn-outline" onclick="closeModal()">Batal</button>
+    <button class="btn-primary" id="modal-confirm" onclick="confirmModal()">Simpan</button>
+  </div>
+</div>
+
+<script src="app.js?v=2.0"></script>
+</body>
+</html>

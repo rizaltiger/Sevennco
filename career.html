@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Careers | Seven&Co</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#151618",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e3e2e6",
+                    "on-surface-variant": "#45474a",
+                    "brand-blue": "#0047FF",
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "serif": ["Playfair Display"],
+                    "cursive": ["Great Vibes"],
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        
+        /* Modal transitions */
+        #flyer-modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        #flyer-modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+            display: flex !important; /* Keep it flex but hidden */
+        }
+    </style>
+</head>
+<body class="bg-neutral-50 text-neutral-900 font-body antialiased">
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 w-full z-50 bg-white shadow-sm shadow-neutral-200/50">
+        <div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+            <div class="flex items-center gap-3">
+                <img loading="lazy" alt="Seven&amp;Co" class="h-8 w-auto" src="logo/sevennco-logo.png">
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-neutral-600 hover:text-[#D4AF37] transition-colors text-sm font-medium tracking-wide" href="index.html">Home</a>
+                <a class="text-neutral-600 hover:text-[#D4AF37] transition-colors text-sm font-medium tracking-wide" href="service.html">Services</a>
+                <a class="text-neutral-600 hover:text-[#D4AF37] transition-colors text-sm font-medium tracking-wide" href="portfolio.html">Portfolio</a>
+                <a class="text-neutral-600 hover:text-[#D4AF37] transition-colors text-sm font-medium tracking-wide" href="news.html">News</a>
+                <a class="text-neutral-600 hover:text-[#D4AF37] transition-colors text-sm font-medium tracking-wide" href="about.html">About</a>
+                <a class="text-[#D4AF37] border-b-2 border-[#D4AF37] pb-1 transition-colors text-sm font-medium tracking-wide" href="career.html">Careers</a>
+                <a class="text-neutral-600 hover:text-[#D4AF37] transition-colors text-sm font-medium tracking-wide" href="contact.html">Contact</a>
+            </div>
+            <a href="connect.html" class="bg-[#0047FF] text-white px-6 py-2.5 rounded-lg font-bold text-sm hover:opacity-90 active:scale-95 transition-all duration-200 flex items-center justify-center">
+                Book Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="bg-[#1c2331] text-white py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[#D4AF37]/5"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <h1 class="font-serif text-5xl md:text-7xl font-bold mb-6">Join Our <span class="font-cursive text-[#D4AF37] font-normal text-6xl md:text-8xl">Team</span></h1>
+            <p class="text-lg md:text-xl text-white/70 max-w-2xl mx-auto font-light">Be a part of the masterminds behind the most extraordinary events and tours.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-20 bg-neutral-50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                
+                <!-- Left: Flyer -->
+                <div>
+                    <h2 class="text-3xl font-headline font-bold text-neutral-900 mb-6">Current Openings</h2>
+                    <p class="text-neutral-600 mb-8 leading-relaxed">
+                        Click the flyer below to view the detailed requirements and job description. We are always looking for passionate individuals to expand our horizon.
+                    </p>
+                    
+                    <div class="relative group cursor-pointer rounded-2xl overflow-hidden shadow-xl" onclick="openFlyerModal()">
+                        <img loading="lazy" src="logo/foto/internship.webp" alt="Career Flyer" class="w-full h-auto aspect-[4/5] object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="bg-white/20 backdrop-blur-md text-white border border-white/40 px-6 py-3 rounded-full font-bold flex items-center gap-2">
+                                <span class="material-symbols-outlined">zoom_in</span> View Details
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Application Form -->
+                <div class="bg-white p-8 md:p-12 rounded-3xl shadow-lg border border-neutral-100">
+                    <h3 class="text-2xl font-headline font-bold text-neutral-900 mb-2">Apply Now</h3>
+                    <p class="text-neutral-500 text-sm mb-8">Leave your details and our team will contact you if your profile matches our needs.</p>
+                    
+                    <form action="process-career.php" method="POST" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-neutral-700 mb-2">Full Name</label>
+                            <input type="text" name="fullname" required class="w-full px-4 py-3 rounded-xl border-neutral-200 focus:border-[#D4AF37] focus:ring-[#D4AF37] transition-colors">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-neutral-700 mb-2">Position of Interest</label>
+                            <select name="position" required class="w-full px-4 py-3 rounded-xl border-neutral-200 focus:border-[#D4AF37] focus:ring-[#D4AF37] transition-colors">
+                                <option value="">Select a position...</option>
+                                <option value="Event Planner">Event Planner</option>
+                                <option value="Marketing">Marketing / Public Relations</option>
+                                <option value="Logistics">Logistics & Operations</option>
+                                <option value="Designer">Graphic / Stage Designer</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-neutral-700 mb-2">Email Address</label>
+                                <input type="email" name="email" required class="w-full px-4 py-3 rounded-xl border-neutral-200 focus:border-[#D4AF37] focus:ring-[#D4AF37] transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-neutral-700 mb-2">WhatsApp Number</label>
+                                <input type="tel" name="phone" required class="w-full px-4 py-3 rounded-xl border-neutral-200 focus:border-[#D4AF37] focus:ring-[#D4AF37] transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-neutral-700 mb-2">Portfolio Link (Google Drive, Behance, etc)</label>
+                                <input type="url" name="portfolio_link" placeholder="https://" class="w-full px-4 py-3 rounded-xl border-neutral-200 focus:border-[#D4AF37] focus:ring-[#D4AF37] transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-neutral-700 mb-2">CV / Resume Link (Google Drive, LinkedIn, etc)</label>
+                                <input type="url" name="cv_link" placeholder="https://" required class="w-full px-4 py-3 rounded-xl border-neutral-200 focus:border-[#D4AF37] focus:ring-[#D4AF37] transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-neutral-700 mb-2">Why do you want to join us?</label>
+                            <textarea name="reason" rows="4" required class="w-full px-4 py-3 rounded-xl border-neutral-200 focus:border-[#D4AF37] focus:ring-[#D4AF37] transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-[#1c2331] text-white py-4 rounded-xl font-bold hover:bg-[#D4AF37] hover:text-[#1c2331] transition-all duration-300 shadow-lg mt-4">
+                            Submit Application
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Flyer Modal -->
+    <div id="flyer-modal" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full h-full md:h-[90vh] flex items-center justify-center">
+            <button onclick="closeFlyerModal()" class="absolute top-4 right-4 md:-right-12 md:top-0 text-white hover:text-[#D4AF37] transition-colors bg-black/50 p-2 rounded-full">
+                <span class="material-symbols-outlined text-3xl">close</span>
+            </button>
+            <img loading="lazy" src="logo/foto/internship.webp" alt="Flyer Detail" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary py-24">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+            <div>
+                <img loading="lazy" alt="Seven&amp;Co" class="h-8 w-auto mb-6 brightness-0 invert" src="logo/sevennco-logo.png">
+                <p class="text-white/60 mb-6">Masterminds behind the most extraordinary events and tours.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 font-headline">Contact</h4>
+                <ul class="space-y-4 text-white/60">
+                    <li>hello@sevenandco.com</li>
+                    <li>+62 813 2434 5577</li>
+                    <li>Jakarta, Indonesia</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openFlyerModal() {
+            const modal = document.getElementById('flyer-modal');
+            modal.classList.remove('hidden');
+        }
+        function closeFlyerModal() {
+            const modal = document.getElementById('flyer-modal');
+            modal.classList.add('hidden');
+        }
+        // Close on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeFlyerModal();
+        });
+    </script>
+</body>
+</html>

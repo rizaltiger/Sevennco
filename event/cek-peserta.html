@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Peserta - Sportainment Week 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --c-blue-dark: #1A448A;
+            --c-blue-vivid: #1C54C8;
+            --c-light-blue: #E8F0FE;
+            --c-neon-lime: #D0FF14;
+            --c-text: #334155;
+            --c-bg: #f8fafc;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--c-bg);
+            color: var(--c-text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background: var(--c-blue-dark);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            flex: 1;
+        }
+        h1 {
+            color: var(--c-blue-dark);
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+        .search-box {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            font-size: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .search-box input:focus {
+            border-color: var(--c-blue-vivid);
+            box-shadow: 0 0 0 3px rgba(28,84,200,0.1);
+        }
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        th {
+            background: var(--c-light-blue);
+            color: var(--c-blue-dark);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        tr:hover {
+            background: #f8fafc;
+        }
+        .badge {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        footer {
+            background: var(--c-blue-dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--c-blue-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar-brutal" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: white; border-bottom: 2px solid #000; position: sticky; top: 0; z-index: 1000;">
+        <a href="index.html" class="logo"><img src="logo_sportainment.png" alt="SEVEN&CO" style="height:60px;"></a>
+        <div class="nav-links" style="display: flex; gap: 25px; font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif;">
+            <a href="index.html" style="color: #333; text-decoration: none; text-transform: uppercase; font-size: 0.95rem;">BERANDA</a>
+            <a href="registration.html" style="color: #333; text-decoration: none; text-transform: uppercase; font-size: 0.95rem;">PENDAFTARAN</a>
+            <a href="cek-peserta.html" style="color: #333; text-decoration: none; text-transform: uppercase; font-size: 0.95rem;">CEK PESERTA</a>
+            <a href="guideline.html" style="color: #333; text-decoration: none; text-transform: uppercase; font-size: 0.95rem;">PANDUAN</a>
+        </div>
+    </nav>
+    <header style="background: var(--c-blue-dark); color: white; padding: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin:0; font-size: 1.8rem; font-weight:800;">SPORTAINMENT WEEK 2026</h1>
+        <p style="margin:5px 0 0 0; color:var(--c-neon-lime); font-weight:600;">Cek Status Kepesertaan Anda</p>
+    </header>
+
+    <div class="container">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+        
+        <h1>Daftar Peserta Resmi</h1>
+        <p style="text-align: center; color: #64748b; margin-bottom: 30px;">Ketik nama atau nomor peserta Anda di bawah ini untuk mencari. Hanya peserta dengan status <strong>LUNAS</strong> yang tampil di sini.</p>
+        
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Cari nama Anda atau nomor peserta..." onkeyup="filterTable()">
+        </div>
+
+        <div class="table-responsive">
+            <table id="pesertaTable">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nomor Peserta</th>
+                        <th>Nama / Tim</th>
+                        <th>Kategori</th>
+                        <th>Ukuran Jersey</th>
+                        <th>Pace</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="5" class="loading"><i class="fas fa-spinner fa-spin"></i> Memuat data peserta...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="background-color: #34415C; color: white; padding: 50px 20px 30px; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif; position: relative;">
+        <div style="position: relative; z-index: 2;">
+            <div style="background-color: #242D42; display: inline-block; padding: 25px 40px; border-radius: 12px; text-align: left; margin-bottom: 35px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+                <h3 style="color: #D0FF14; text-align: center; margin-top: 0; margin-bottom: 20px; font-size: 1.1rem;">Bantuan & Informasi</h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem;">
+                    <a href="https://wa.me/6281324345577" target="_blank" style="color: white; text-decoration: none; display: flex; align-items: center;"><i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.2rem; width: 25px; text-align: center;"></i> 0813 2434 5577 (Nimda)</a>
+                    <a href="mailto:sapta.adinatasakti@gmail.com" target="_blank" style="color: white; text-decoration: none; display: flex; align-items: center;"><i class="fas fa-envelope" style="color: #ea4335; font-size: 1.2rem; width: 25px; text-align: center;"></i> sapta.adinatasakti@gmail.com</a>
+                    <a href="https://instagram.com/sevenco.sportainment" target="_blank" style="color: white; text-decoration: none; display: flex; align-items: center;"><i class="fab fa-instagram" style="color: #E1306C; font-size: 1.2rem; width: 25px; text-align: center;"></i> @sevenco.sportainment</a>
+                    <a href="https://tiktok.com/@snc.sportainment" target="_blank" style="color: white; text-decoration: none; display: flex; align-items: center;"><i class="fab fa-tiktok" style="font-size: 1.2rem; width: 25px; text-align: center;"></i> @snc.sportainment</a>
+                    
+                    <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 5px 0;"></div>
+                    
+                    <a href="https://maps.app.goo.gl/YuKYKP9AAUhKuAVH7" target="_blank" style="display: flex; align-items: flex-start; color: white; text-decoration: none; margin-top: 5px;">
+                        <i class="fas fa-map-marker-alt" style="color: #ea4335; font-size: 1.2rem; width: 25px; text-align: center; margin-top: 2px;"></i>
+                        <span style="flex: 1; line-height: 1.5; font-size: 0.9rem;">Jl. Pudak I No.RT 3, RW.2, Pokoh, Wonoboyo,<br>Kec. Wonogiri, Kabupaten Wonogiri,<br>Jawa Tengah 57652</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 25px; font-size: 0.9rem;">
+                <a href="kebijakan-privasi.html" style="color: white; text-decoration: underline; margin: 0 12px; text-underline-offset: 4px;">Kebijakan Privasi</a>
+                <a href="ketentuan-layanan.html" style="color: white; text-decoration: underline; margin: 0 12px; text-underline-offset: 4px;">Ketentuan Layanan</a>
+                <a href="kontak.html" style="color: white; text-decoration: underline; margin: 0 12px; text-underline-offset: 4px;">Kontak Support</a>
+            </div>
+            
+            <p style="margin: 0; font-size: 0.9rem; opacity: 0.9; line-height: 1.6;">
+                Copyright &copy; 2026 seven.co.pro<br>
+                Powered by Seven&Co Event Organizer
+            </p>
+            
+            <div style="margin-top: 25px; font-size: 1.2rem; display: flex; justify-content: center; gap: 20px;">
+                <a href="https://instagram.com/sevenco.sportainment" target="_blank" style="color:white;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color:white;"><i class="fas fa-camera"></i></a>
+                <a href="#" style="color:white;"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://tiktok.com/@snc.sportainment" target="_blank" style="color:white;"><i class="fab fa-tiktok"></i></a>
+                <a href="#" style="color:white;"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let allPeserta = [];
+
+        async function loadPeserta() {
+            try {
+                const response = await fetch('/api/public_list.php'); // Menggunakan absolute path seperti registration.html
+                const text = await response.text(); // Ambil raw text dulu
+                let result;
+                try {
+                    result = JSON.parse(text);
+                } catch (e) {
+                    console.error("Bukan JSON:", text);
+                    document.getElementById('tableBody').innerHTML = `<tr><td colspan="5" style="text-align:center; color:red;">Pencarian gagal: File API tidak ditemukan atau error. Pastikan /api/public_list.php sudah di-upload.</td></tr>`;
+                    return;
+                }
+                
+                if (result.success) {
+                    // Paksa filter hanya Fun Run (berjaga-jaga jika cache API lama)
+                    allPeserta = result.data.filter(p => p.kategori && p.kategori.toLowerCase().includes('fun run') || p.kategori.toLowerCase().includes('komunitas lari'));
+                    // Urutkan berdasarkan abjad nama (A-Z)
+                    allPeserta.sort((a, b) => a.nama.localeCompare(b.nama));
+                    renderTable(allPeserta);
+                } else {
+                    document.getElementById('tableBody').innerHTML = `<tr><td colspan="5" style="text-align:center; color:red;">Gagal memuat data.</td></tr>`;
+                }
+            } catch (error) {
+                console.error(error);
+                document.getElementById('tableBody').innerHTML = `<tr><td colspan="5" style="text-align:center; color:red;">Terjadi kesalahan jaringan.</td></tr>`;
+            }
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b;">Tidak ada data yang ditemukan.</td></tr>`;
+                return;
+            }
+
+            data.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${escapeHtml(item.nomor_peserta)}</strong></td>
+                    <td>${escapeHtml(item.nama)}</td>
+                    <td style="white-space: nowrap;"><span class="badge" style="white-space: nowrap;">${escapeHtml(item.kategori)}</span></td>
+                    <td>${escapeHtml(item.jersey)}</td>
+                    <td>${escapeHtml(item.pace || '-')}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterTable() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = allPeserta.filter(item => {
+                return item.nama.toLowerCase().includes(query) || 
+                       item.nomor_peserta.toLowerCase().includes(query) ||
+                       item.kategori.toLowerCase().includes(query);
+            });
+            renderTable(filtered);
+        }
+
+        function escapeHtml(unsafe) {
+            if (!unsafe) return '-';
+            return unsafe
+                 .replace(/&/g, "&amp;")
+                 .replace(/</g, "&lt;")
+                 .replace(/>/g, "&gt;")
+                 .replace(/"/g, "&quot;")
+                 .replace(/'/g, "&#039;");
+        }
+
+        // Load data on page load
+        window.addEventListener('DOMContentLoaded', loadPeserta);
+    </script>
+</body>
+</html>
